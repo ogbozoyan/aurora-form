@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" logicalFilePath="db/changelog/settings.xml"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="create-settings" author="aurora-form">
+        <preConditions onFail="HALT">
+            <not>
+                <tableExists tableName="settings"/>
+            </not>
+        </preConditions>
+        <sql>
+            CREATE TABLE settings
+            (
+                "key"      text PRIMARY KEY,
+                "value"    jsonb       NOT NULL,
+                version    integer     NOT NULL DEFAULT 0,
+                created_at timestamptz NOT NULL DEFAULT statement_timestamp(),
+                updated_at timestamptz NOT NULL DEFAULT statement_timestamp(),
+                deleted_at timestamptz
+            )
+        </sql>
+    </changeSet>
+</databaseChangeLog>

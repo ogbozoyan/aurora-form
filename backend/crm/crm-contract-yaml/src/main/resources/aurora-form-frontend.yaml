@@ -1,0 +1,51 @@
+openapi: 3.0.1
+info:
+  title: Aurora Form
+  version: v0
+servers:
+- url: /
+tags:
+- description: Общие операции FrontApi
+  name: Frontend Common
+paths:
+  /api/v0/common/version:
+    get:
+      operationId: version
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DevVersionInfo"
+          description: Версия приложения
+      summary: Получить версию приложения
+      tags:
+      - Frontend Common
+components:
+  schemas:
+    DevVersionInfo:
+      type: object
+      properties:
+        commitHash:
+          type: string
+          nullable: true
+        commitHashShort:
+          type: string
+          nullable: true
+        configVersion:
+          type: string
+          nullable: true
+        date:
+          type: string
+          format: date-time
+          nullable: true
+        stand:
+          type: string
+          nullable: true
+        startupDate:
+          type: string
+          format: date-time
+          nullable: true
+        version:
+          type: string
+          nullable: true

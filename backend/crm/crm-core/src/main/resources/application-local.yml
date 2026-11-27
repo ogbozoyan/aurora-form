@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: ${DATABASE_JDBC_URL:jdbc:postgresql://localhost:5432/aurora}
+    username: ${DATABASE_USERNAME:aurora}
+    password: ${DATABASE_PASSWORD:aurora}

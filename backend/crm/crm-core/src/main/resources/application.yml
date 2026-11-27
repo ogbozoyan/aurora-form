@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: aurora-form
+  profiles:
+    default: local
+  liquibase:
+    change-log: classpath:database_changelog.xml
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+audit:
+  enabled: false

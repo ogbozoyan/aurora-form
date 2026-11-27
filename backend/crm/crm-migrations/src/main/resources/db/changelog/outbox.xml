@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="create-outbox" author="aurora-form">
+        <preConditions onFail="HALT">
+            <dbms type="postgresql"/>
+        </preConditions>
+        <sql>
+            CREATE TABLE outbox_task_lock
+            (
+                id uuid PRIMARY KEY
+            );
+            CREATE TABLE outbox_task
+            (
+                id             uuid PRIMARY KEY,
+                entity_id      uuid         NOT NULL REFERENCES outbox_task_lock (id),
+                type           varchar(255) NOT NULL,
+                data           jsonb        NOT NULL,
+                status         varchar(50)  NOT NULL,
+                created_at     timestamptz  NOT NULL,
+                updated_at     timestamptz  NOT NULL,
+                start_after_at timestamptz,
+                expires_at     timestamptz,
+                error_data     jsonb,
+                attempts       integer      NOT NULL DEFAULT 0,
+                version        bigint       NOT NULL DEFAULT 0
+            );
+            CREATE INDEX outbox_task_entity_type_status_idx ON outbox_task (entity_id, type, status);
+            CREATE INDEX outbox_task_status_created_at_idx ON outbox_task (status, created_at);
+            CREATE INDEX outbox_task_created_at_idx ON outbox_task (created_at);
+            CREATE
+            MATERIALIZED VIEW outbox_task_metrics AS
+            SELECT
+                type,
+                status,
+                count(*) AS count
+              FROM
+                  outbox_task
+             GROUP BY type, status;
+            CREATE UNIQUE INDEX outbox_task_metrics_type_status_uidx ON outbox_task_metrics (type, status);
+        </sql>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="create-audit-event" author="aurora-form">
+        <preConditions onFail="HALT">
+            <not>
+                <tableExists tableName="audit_event"/>
+            </not>
+        </preConditions>
+        <sql>
+            CREATE TABLE audit_event
+            (
+                id           uuid PRIMARY KEY,
+                source       text        NOT NULL,
+                tenant_id    text,
+                author_id    text,
+                http_method  text        NOT NULL,
+                entity_type  text        NOT NULL,
+                entity_id    text,
+                entity_name  text,
+                request_data jsonb       NOT NULL,
+                request_id   text,
+                created_at   timestamptz NOT NULL,
+                CHECK (source != 'CRM' OR (tenant_id IS NOT NULL AND btrim(tenant_id) != '')
+            )
+                );
+            CREATE INDEX audit_event_created_at_idx ON audit_event (created_at);
+        </sql>
+    </changeSet>
+    <changeSet id="import-retained-audit-events" author="aurora-form">
+        <preConditions onFail="HALT">
+            <tableExists tableName="outbox_task"/>
+        </preConditions>
+        <sql>
+            INSERT INTO
+                audit_event (id, source, tenant_id, author_id, http_method, entity_type, entity_id,
+                             entity_name, request_data, request_id, created_at)
+            SELECT
+                (event ->>'id')::uuid, event ->>'source', event->>'tenantId', event->>'authorId', event->>'type', event->>'entityType', event->>'changedEntityId', event->>'entityName', event->'changeRequestData', event->>'requestId', (
+                event->>'createdAt')::timestamptz
+              FROM
+                  (
+                  SELECT data ->'event' AS event FROM outbox_task WHERE type = 'AUDIT_EVENT') retained
+                ON CONFLICT (id) DO NOTHING;
+
+            UPDATE outbox_task
+               SET
+                   status     = 'SUCCESS',
+                   updated_at = statement_timestamp(),
+                   version    = version + 1
+             WHERE
+                   type = 'AUDIT_EVENT'
+               AND status IN ('NEW', 'WAITING', 'IN_PROGRESS', 'ERROR')
+               AND EXISTS (SELECT 1 FROM audit_event WHERE id = (outbox_task.data -> 'event' ->>'id')::uuid);
+        </sql>
+    </changeSet>
+</databaseChangeLog>

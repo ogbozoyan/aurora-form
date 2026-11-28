@@ -19,7 +19,7 @@
         </dependency>
         <dependency>
             <groupId>ru.auroraform</groupId>
-            <artifactId>common-api-version</artifactId>
+            <artifactId>common-api</artifactId>
         </dependency>
     </dependencies>
 </project>

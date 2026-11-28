@@ -12,7 +12,7 @@
         <module>common-test-support</module>
         <module>request-utils</module>
         <module>outbox</module>
-        <module>common-api-version</module>
+        <module>common-api</module>
         <module>audit</module>
     </modules>
 </project>

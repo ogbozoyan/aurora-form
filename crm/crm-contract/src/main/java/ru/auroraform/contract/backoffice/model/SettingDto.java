@@ -1,17 +1,21 @@
 package ru.auroraform.contract.backoffice.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Value;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import tools.jackson.databind.JsonNode;
 
 import java.time.OffsetDateTime;
 
-@Value
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Schema(name = "Setting")
 public class SettingDto {
-    String key;
-    int version;
-    OffsetDateTime createdAt;
-    OffsetDateTime updatedAt;
-    JsonNode data;
+    private String key;
+    private int version;
+    private OffsetDateTime createdAt;
+    private OffsetDateTime updatedAt;
+    private JsonNode data;
 }

@@ -54,6 +54,10 @@ public class SettingsService {
         this.validator = validator;
     }
 
+    private static OptimisticLockingFailureException conflict() {
+        return new OptimisticLockingFailureException("Settings version changed");
+    }
+
     public Optional<SettingsData> findSettings(SettingsType type) {
         return repository.findActive(type.name()).map(setting -> {
             try {
@@ -85,7 +89,7 @@ public class SettingsService {
     }
 
     public List<SettingSummaryDto> list() {
-        return repository.findByKeyInAndDeletedAtIsNullOrderByKey(Arrays.stream(SettingsType.values()).map(Enum::name).toList());
+        return repository.findActiveSummaries(Arrays.stream(SettingsType.values()).map(Enum::name).toList());
     }
 
     public SettingDto get(SettingsType type) {
@@ -128,7 +132,9 @@ public class SettingsService {
             throw new IllegalArgumentException("Version must be positive");
         }
         SettingDto current = get(type);
-        int target = requestedVersion == null ? current.getVersion() - 1 : requestedVersion;
+        int target = requestedVersion == null
+            ? current.getVersion() - 1
+            : requestedVersion;
         if (target < 2) {
             throw new OptimisticLockingFailureException("Restore is available from version 2");
         }
@@ -142,10 +148,6 @@ public class SettingsService {
             throw conflict();
         }
         return get(type);
-    }
-
-    private static OptimisticLockingFailureException conflict() {
-        return new OptimisticLockingFailureException("Settings version changed");
     }
 
     private JsonNode validate(SettingsType type, JsonNode data) {

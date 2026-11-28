@@ -22,7 +22,19 @@
 Используй отступ в четыре пробела, `PascalCase` для классов и `camelCase` для методов и полей. Группируй код по
 бизнес-функциям. Основное приложение использует гексагональную архитектуру. Для Settings используй классические слои
 в пакете `ru.auroraform.settings`: `controller`, `service`, `repository` и `entity`. Типы настроек размещай в
-`settings.model`, HTTP DTO — в `crm-contract` под `contract.backoffice.model`. Для логирования используй Lombok `@Slf4j`.
+`settings.model`, HTTP DTO — в `crm-contract` под `contract.backoffice.model`.
+
+В корневом `lombok.config` задано `lombok.accessors.chain = true`: сгенерированные сеттеры экземпляра
+возвращают `this`, поэтому вызовы `setX(...)` можно объединять в цепочку.
+
+В каждом методе логируй начало и завершение на уровне DEBUG через Lombok `@Slf4j` на классе.
+В начале указывай имя метода и входные параметры, при каждом выходе — то же имя и результат или исход операции.
+Подставляй значения через плейсхолдеры `{}`.
+
+```java
+log.debug("getSettings() - start: key={}", key);
+log.debug("getSettings() - end: version={}", result.getVersion());
+```
 
 Пакеты приложения размещай под корневым Java-пакетом в `crm/crm-core/src/main/java/`.
 

@@ -18,7 +18,11 @@ public interface SettingsRepository extends JpaRepository<SettingEntity, String>
         """)
     Optional<SettingDto> findActive(String key);
 
-    List<SettingSummaryDto> findByKeyInAndDeletedAtIsNullOrderByKey(List<String> keys);
+    @Query("""
+        select new ru.auroraform.contract.backoffice.model.SettingSummaryDto(s.key, s.version, s.createdAt, s.updatedAt)
+        from SettingEntity s where s.key in :keys and s.deletedAt is null order by s.key
+        """)
+    List<SettingSummaryDto> findActiveSummaries(List<String> keys);
 
     @Modifying
     @Query("""

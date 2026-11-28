@@ -1,11 +1,15 @@
 package ru.auroraform.contract.backoffice.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Value;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.OffsetDateTime;
 
-@Value
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Schema(name = "Item")
 public class SettingSummaryDto {
     String key;

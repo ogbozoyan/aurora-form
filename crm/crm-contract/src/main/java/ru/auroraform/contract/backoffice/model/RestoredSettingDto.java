@@ -1,11 +1,13 @@
 package ru.auroraform.contract.backoffice.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Value;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 
-@Value
+@Data
+@AllArgsConstructor
 @Schema(name = "Restored")
 public class RestoredSettingDto {
-    String key;
-    int version;
+    private String key;
+    private int version;
 }

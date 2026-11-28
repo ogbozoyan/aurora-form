@@ -28,7 +28,11 @@ public class BackofficeSettingsController implements BackofficeSettingsApi {
     @Override
     public SettingsPageDto list() {
         List<SettingSummaryDto> items = settings.list();
-        return new SettingsPageDto(items, items.size(), items.size());
+        SettingsPageDto page = new SettingsPageDto();
+        page.setContent(items);
+        page.setNumberOfElements(items.size());
+        page.setTotalElements((long) items.size());
+        return page;
     }
 
     @Override

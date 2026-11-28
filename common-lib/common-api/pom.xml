@@ -6,7 +6,7 @@
         <artifactId>common-lib</artifactId>
         <version>0.1.0-SNAPSHOT</version>
     </parent>
-    <artifactId>common-api-version</artifactId>
+    <artifactId>common-api</artifactId>
     <dependencies>
         <dependency>
             <groupId>org.projectlombok</groupId>

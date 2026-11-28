@@ -1,14 +1,12 @@
 package ru.auroraform.contract.backoffice.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Value;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import ru.auroraform.common.contract.PageDTO;
 
-import java.util.List;
-
-@Value
+@EqualsAndHashCode(callSuper = true)
+@Data
 @Schema(name = "Page")
-public class SettingsPageDto {
-    List<SettingSummaryDto> content;
-    int numberOfElements;
-    long totalElements;
+public class SettingsPageDto extends PageDTO<SettingSummaryDto> {
 }

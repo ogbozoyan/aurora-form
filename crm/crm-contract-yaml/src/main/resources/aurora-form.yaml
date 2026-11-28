@@ -165,6 +165,8 @@ components:
           nullable: true
     Item:
       type: object
+      description: Массив данных
+      nullable: true
       properties:
         createdAt:
           type: string
@@ -244,14 +246,32 @@ components:
       properties:
         content:
           type: array
+          description: Массив данных
           items:
             $ref: "#/components/schemas/Item"
+          nullable: true
+        number:
+          type: integer
+          format: int32
+          description: "Текущая страница после фильтрации. Нумерация начинается с\
+            \ 0. Отсутствует, если выдача без пагинации или при offset, limit"
         numberOfElements:
           type: integer
           format: int32
+          description: "Количество элементов на текущей странице. При использовани\
+            и offset, limit отсутствует"
         totalElements:
           type: integer
           format: int64
+          description: "Общее количество элементов после фильтрации. Отсутствует,\
+            \ если выдача без пагинации или при offset, limit"
+        totalPages:
+          type: integer
+          format: int32
+          description: "Общее количество страниц после фильтрации. При использован\
+            ии offset, limit отсутствует"
+      required:
+      - content
     Restored:
       type: object
       properties:

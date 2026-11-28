@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="settings-version-history" author="aurora-form">
+        <preConditions onFail="HALT">
+            <tableExists tableName="settings"/>
+        </preConditions>
+        <sql>
+            CREATE TABLE settings_history (
+                key text NOT NULL,
+                version integer NOT NULL,
+                value jsonb NOT NULL,
+                PRIMARY KEY (key, version)
+            );
+            ALTER TABLE settings ALTER COLUMN version SET DEFAULT 1;
+            INSERT INTO settings (key, value) VALUES ('CORE', '{"pageSize":20}') ON CONFLICT (key) DO NOTHING;
+            INSERT INTO settings_history (key, version, value) SELECT key, version, value FROM settings;
+        </sql>
+        <sql splitStatements="false">
+            CREATE FUNCTION record_settings_version() RETURNS trigger LANGUAGE plpgsql AS $$
+            BEGIN
+                INSERT INTO settings_history (key, version, value) VALUES (NEW.key, NEW.version, NEW.value);
+                RETURN NEW;
+            END;
+            $$;
+        </sql>
+        <sql>
+            CREATE TRIGGER settings_history_insert AFTER INSERT ON settings
+                FOR EACH ROW EXECUTE FUNCTION record_settings_version();
+            CREATE TRIGGER settings_history_update AFTER UPDATE ON settings
+                FOR EACH ROW WHEN (OLD.version IS DISTINCT FROM NEW.version) EXECUTE FUNCTION record_settings_version();
+        </sql>
+    </changeSet>
+</databaseChangeLog>

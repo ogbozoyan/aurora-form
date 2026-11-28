@@ -26,24 +26,25 @@ CRM и публичные сайты работают на Next.js и развё
 |----------------------------------|--------------------------------------------------------------------------------------------|
 | `frontend/crm/`                  | Кабинет агентства на Next.js, TypeScript и shadcn/ui                                       |
 | `frontend/sites/`                | Публичные сайты и лендинги на Next.js                                                      |
-| `backend/common-lib/`            | Библиотеки Outbox, Audit, request-utils, API версии и инфраструктура интеграционных тестов |
-| `backend/user-admin/`            | Заготовка модуля администрирования и RBAC                                                  |
-| `backend/crm/crm-core/`          | Приложение на Spring Boot 4 и Java 25. Гексагональная архитектура, JUnit и Testcontainers  |
-| `backend/crm/crm-contract/`      | Java-интерфейсы REST API и DTO                                                             |
-| `backend/crm/crm-contract-yaml/` | Генерация и проверка OpenAPI YAML                                                          |
-| `backend/crm/crm-migrations/`    | Все миграции Liquibase, включая таблицы Outbox и Settings                                  |
+| `common-lib/`                    | Библиотеки Outbox, Audit, request-utils, API версии и инфраструктура интеграционных тестов |
+| `user-admin/`                    | Заготовка модуля администрирования и RBAC                                                  |
+| `crm/crm-core/`                  | Приложение на Spring Boot 4 и Java 25. Гексагональная архитектура, JUnit и Testcontainers  |
+| `crm/crm-contract/`              | Java-интерфейсы REST API и DTO                                                             |
+| `crm/crm-contract-yaml/`         | Генерация и проверка OpenAPI YAML                                                          |
+| `crm/crm-migrations/`            | Все миграции Liquibase, включая таблицы Outbox и Settings                                  |
 | `test/`                          | Функциональные автотесты на Cucumber JVM и Java                                            |
 | `tests/load/`                    | Нагрузочные сценарии и профили                                                             |
 | `docs/`                          | Спецификация продукта. Основной документ — `docs/spec.md`                                  |
 
 Бэкенд развёртывается одним исполняемым Spring Boot JAR из `crm/crm-core`. Maven включает в него
 библиотеки и `user-admin` по зависимостям в POM. Версии внутренних артефактов задаёт
-`dependencyManagement` в `backend/pom.xml`. Для сборки приложения и его зависимостей из `backend/`
+`dependencyManagement` в корневом `pom.xml`. Для сборки приложения и его зависимостей из корня
 выполни `mvn -pl :crm-core -am package`.
 
 ## Запуск backend
 
-Из каталога `backend/` под JDK 25 собери проект командой `mvn clean verify`. Maven запускает JUnit,
+Открой корневой `pom.xml` в IntelliJ IDEA как Maven-проект и выбери JDK 25.
+Из корня репозитория выполни `mvn clean verify`. Maven запускает JUnit,
 интеграционные тесты с PostgreSQL в Docker и генерацию общей спецификации OpenAPI и отдельных спецификаций FrontApi и Backoffice.
 
 Для локальной разработки:
@@ -63,5 +64,7 @@ Outbox, Settings и аудита. Чтобы записывать успешны
 Интеграционным тестам доступны PostgreSQL, Kafka и Redis через Testcontainers. Чтобы использовать заранее подготовленную
 тестовую БД, передай `TEST_DATABASE_JDBC_URL`, `TEST_DATABASE_USERNAME` и `TEST_DATABASE_PASSWORD`.
 Для обновления только OpenAPI выполни `mvn -pl :crm-contract-yaml -am test`.
+
+API и примеры запросов описаны в [настройках Backoffice](docs/backoffice-settings.md).
 
 Правила работы с репозиторием описаны в [AGENTS.md](AGENTS.md).

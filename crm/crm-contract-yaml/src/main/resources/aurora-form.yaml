@@ -1,0 +1,278 @@
+openapi: 3.0.1
+info:
+  title: Aurora Form
+  version: v0
+servers:
+- url: /
+tags:
+- description: Операции администратора платформы
+  name: Настройки платформы
+- description: Общие операции FrontApi
+  name: Frontend Common
+paths:
+  /api/v0/back-office/settings:
+    get:
+      operationId: list
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Page"
+          description: OK
+      summary: Получить активные настройки
+      tags:
+      - Настройки платформы
+  /api/v0/back-office/settings/{key}:
+    get:
+      operationId: get
+      parameters:
+      - in: path
+        name: key
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Setting"
+          description: OK
+      summary: Получить значение и текущий ETag
+      tags:
+      - Настройки платформы
+  /api/v0/back-office/settings/{key}/revert:
+    post:
+      operationId: revert
+      parameters:
+      - in: path
+        name: key
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: version
+        required: false
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Restored"
+          description: OK
+      summary: Сохранить выбранную или предпоследнюю версию как новую
+      tags:
+      - Настройки платформы
+  /api/v0/back-office/settings/{key}/schema:
+    get:
+      operationId: schema
+      parameters:
+      - in: path
+        name: key
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: version
+        required: false
+        schema:
+          type: string
+          default: DRAFT_2020_12
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/JsonNode"
+          description: OK
+      summary: Получить JSON Schema настройки
+      tags:
+      - Настройки платформы
+  /api/v0/common/version:
+    get:
+      operationId: version
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DevVersionInfo"
+          description: Версия приложения
+      summary: Получить версию приложения
+      tags:
+      - Frontend Common
+  /api/v1/back-office/settings/{key}:
+    put:
+      operationId: updateV1
+      parameters:
+      - in: path
+        name: key
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: If-Match
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JsonNode"
+        required: true
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Setting"
+          description: OK
+      summary: Обновить настройку по If-Match
+      tags:
+      - Настройки платформы
+components:
+  schemas:
+    DevVersionInfo:
+      type: object
+      properties:
+        commitHash:
+          type: string
+          nullable: true
+        commitHashShort:
+          type: string
+          nullable: true
+        configVersion:
+          type: string
+          nullable: true
+        date:
+          type: string
+          format: date-time
+          nullable: true
+        stand:
+          type: string
+          nullable: true
+        startupDate:
+          type: string
+          format: date-time
+          nullable: true
+        version:
+          type: string
+          nullable: true
+    Item:
+      type: object
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+        key:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+        version:
+          type: integer
+          format: int32
+    JsonNode:
+      type: object
+      properties:
+        array:
+          type: boolean
+        bigDecimal:
+          type: boolean
+        bigInteger:
+          type: boolean
+        binary:
+          type: boolean
+        boolean:
+          type: boolean
+        container:
+          type: boolean
+        double:
+          type: boolean
+        embeddedValue:
+          type: boolean
+        empty:
+          type: boolean
+        float:
+          type: boolean
+        floatingPointNumber:
+          type: boolean
+        int:
+          type: boolean
+        integralNumber:
+          type: boolean
+        long:
+          type: boolean
+        missingNode:
+          type: boolean
+        nodeType:
+          type: string
+          enum:
+          - ARRAY
+          - BINARY
+          - BOOLEAN
+          - MISSING
+          - "NULL"
+          - NUMBER
+          - OBJECT
+          - POJO
+          - STRING
+        "null":
+          type: boolean
+        number:
+          type: boolean
+        object:
+          type: boolean
+        pojo:
+          type: boolean
+        short:
+          type: boolean
+        string:
+          type: boolean
+        textual:
+          type: boolean
+          deprecated: true
+        valueNode:
+          type: boolean
+    Page:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/Item"
+        numberOfElements:
+          type: integer
+          format: int32
+        totalElements:
+          type: integer
+          format: int64
+    Restored:
+      type: object
+      properties:
+        key:
+          type: string
+        version:
+          type: integer
+          format: int32
+    Setting:
+      type: object
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+        data:
+          $ref: "#/components/schemas/JsonNode"
+        key:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+        version:
+          type: integer
+          format: int32

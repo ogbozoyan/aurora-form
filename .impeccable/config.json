@@ -47,6 +47,24 @@
         ],
         "createdAt": "2026-12-07T13:21:47.155Z",
         "reason": "Проверено при ревью: Geist задан автором Taste Skill 2.5.1 в шаблоне демонстрационной галереи эффектов. Шаблон хранится в оригинальном виде."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "docs/design/skills/taste-skill/assets/ui/search/fragment.css"
+        ],
+        "createdAt": "2026-12-07T13:26:53.680Z",
+        "reason": "Проверено при ревью: в демонстрационном поиске Taste Skill 2.5.1 полоса шириной 2 px отмечает выбранную строку .is-sel."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "files": [
+          "docs/design/skills/taste-skill/assets/ui/index.html"
+        ],
+        "createdAt": "2026-12-07T13:26:53.708Z",
+        "reason": "Проверено при ревью: Geist задан автором Taste Skill 2.5.1 в галерее образцов UI fragment kit."
       }
     ]
   }

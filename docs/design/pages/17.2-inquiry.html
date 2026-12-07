@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>17.2 Заявка на просмотр</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script defer src="../page-map.js"></script>
+  <script defer src="../page-shell.js"></script>
+  <script defer src="../site-editor.js"></script>
+  <script defer src="../public-site.js"></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="17.2" data-audience="visitor">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1>17.2 Заявка на просмотр</h1></header>
+    <div class="screen-grid" data-site-content hidden>
+      <section class="screen-panel">
+        <h2 id="inquiry-subject"></h2><p id="inquiry-address"></p><strong class="amount number" data-lot-price></strong>
+        <dl class="facts"><div><dt>Агентство</dt><dd data-agency-name></dd></div><div><dt>Контакты</dt><dd data-agency-contact></dd></div></dl>
+        <a href="17.1-property.html" data-current-lot id="return-lot">Вернуться к объявлению</a>
+      </section>
+      <form data-online-action="Заявка не отправлена." action="17.3-received.html" class="screen-panel" id="inquiry-form">
+        <h2>Как с вами связаться</h2>
+        <div class="form-grid">
+          <label>Ваше имя <input required id="buyer-name" maxlength="80" pattern=".*\S.*" title="Укажите имя" autocomplete="off" placeholder="Имя"></label>
+          <label>Электронная почта <input type="email" required id="buyer-email" maxlength="180" autocomplete="off" placeholder="buyer@example.test"></label>
+        </div>
+        <label id="note-label">Пожелания <textarea id="buyer-note" rows="3" maxlength="300" placeholder="Например, удобно после 18:00"></textarea></label>
+        <p class="section-note">Используйте тестовые контакты. Макет сохраняет заявку в этом браузере.</p>
+        <p role="alert" id="inquiry-error" hidden></p>
+        <button class="button primary" type="submit">Оставить заявку</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

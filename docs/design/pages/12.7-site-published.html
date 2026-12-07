@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>12.7 Результат публикации сайта</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script src="../page-map.js" defer></script>
+  <script src="../page-shell.js" defer></script>
+  <script src="../workspace-lots.js" defer></script>
+  <script src="../workspaces.js" defer></script>
+  <script src="../site-editor.js" defer></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="12.7">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1>12.7 Результат публикации сайта</h1>
+      <p class="lead" data-company></p>
+    </header>
+    <section class="screen-panel" id="unavailable" hidden>
+      <h2>Модуль «Сайт» отключён</h2>
+      <p>Оператор платформы может подключить модуль для этого рабочего пространства.</p>
+    </section>
+    <section class="screen-panel" id="unpublished" hidden>
+      <h2>Ожидает публикации</h2>
+      <p>Проверьте черновик и подтвердите публикацию.</p>
+      <a class="button" id="review" href="12.6-site-preview.html">Посмотреть черновик</a>
+    </section>
+    <section class="screen-panel" id="published" hidden>
+      <div class="section-head"><h2 data-title></h2><span class="status" data-status="published">Опубликовано</span></div>
+      <dl class="facts">
+        <div><dt>Адрес на платформе</dt><dd data-address></dd></div>
+        <div><dt>Шаблон</dt><dd data-template></dd></div>
+        <div><dt>Объектов в публикации</dt><dd id="lot-count"></dd></div>
+        <div><dt>Публичная почта</dt><dd data-contact></dd></div>
+      </dl>
+      <div class="button-row">
+        <a class="button primary" id="visit" href="17-agency-site.html">Открыть сайт агентства</a>
+        <a class="button" id="inquiries" href="4.5-site-inquiry.html">Заявки с сайта</a>
+        <a class="button" id="edit" href="12.5-site-settings.html">Изменить настройки</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

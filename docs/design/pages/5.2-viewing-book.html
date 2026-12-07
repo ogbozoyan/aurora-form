@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>5.2 Назначение показа</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <link rel="stylesheet" href="crm-work.css">
+  <script src="../page-map.js" defer></script>
+  <script src="../page-shell.js" defer></script>
+  <script src="crm-work.js" defer></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="5.2">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1>5.2 Назначение показа</h1>
+      <p>Вторник, 8 декабря 2026 · московское время</p>
+      <a href="5-calendar.html" class="button">В календарь</a>
+    </header>
+    <section class="screen-panel">
+    <h2>Параметры показа</h2>
+    <form data-online-action="Время показа не забронировано." class="crm-form" method="get" action="5.1-viewing-card.html" data-booking>
+    <div class="form-grid">
+    <label>Объект<select name="lot"><option value="AF-1042">ЖК «Северный парк»</option></select></label>
+    <label>Клиент<input type="text" name="client" value="Елена Власова" required maxlength="70"></label>
+    <label>Ответственный<select name="agent"><option value="Анна Лебедева">Анна Лебедева</option></select></label>
+    <label>Время показа<select name="slot"><option value="16:30">16:30–17:15</option><option value="17:30">17:30–18:15</option><option value="13:00">13:00–13:45</option><option value="11:00">11:00–11:45</option></select></label>
+    </div>
+    <button class="button primary" type="submit">Назначить показ</button>
+    </form>
+    </section>
+
+    <section class="screen-panel">
+    <h2>Занятость на 8 декабря</h2>
+    <dl class="facts">
+    <div><dt>11:00–11:45</dt><dd>Личный занятый слот агента</dd></div>
+    <div><dt>13:00–13:45</dt><dd>Объект показывает другой агент</dd></div>
+    </dl>
+    </section>
+  </main>
+</body>
+</html>

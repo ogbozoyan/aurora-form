@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>16.2 Карточка компании</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script defer src="../page-map.js"></script>
+  <script defer src="../page-shell.js"></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="16.2">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1>16.2 Карточка компании</h1></header>
+    <section class="screen-panel">
+      <div class="section-head"><h2 id="company-name">Северный парк</h2><span class="status" data-status="published">Компания активна</span></div>
+      <dl class="facts"><div><dt>Рабочее пространство</dt><dd id="workspace-id">WS-001</dd></div><div><dt>Первый администратор</dt><dd id="admin-name">Анна Лебедева</dd></div><div><dt>Базовый продукт</dt><dd>Aurora CRM</dd></div></dl>
+    </section>
+    <section class="screen-panel">
+      <div class="section-head"><h2>Дополнительные модули</h2><a class="button" data-context href="16.3-modules.html">Настроить модули</a></div>
+      <dl class="facts">
+        <div><dt>Сайт агентства</dt><dd id="site-state">Включён</dd></div>
+        <div><dt>Выгрузка на площадки</dt><dd id="feed-state">Отключена</dd></div>
+        <div id="publication"><dt>Публичная витрина</dt><dd id="publication-state"></dd></div>
+      </dl>
+    </section>
+    <section class="screen-panel">
+      <h2>Первый вход администратора</h2>
+      <p>В демонстрации можно перейти от роли оператора к назначенной учётной записи и открыть её кабинет.</p>
+      <a class="button primary" data-context href="15.4-first-admin.html">Посмотреть вход первого администратора</a>
+    </section>
+    <div class="button-row"><a class="button" data-context href="16-backoffice.html">К компаниям</a></div>
+  </main>
+<script src="../site-editor.js"></script>
+<script src="../workspaces.js"></script>
+<script>
+const workspaces = window.AuroraWorkspaces;
+const company = workspaces.current();
+document.querySelector("#company-name").textContent = company.name;
+document.querySelector("#workspace-id").textContent = company.tenant;
+document.querySelector("#admin-name").textContent = workspaces.adminName(company);
+document.querySelector("#site-state").textContent = company.site ? "Включён" : "Отключён";
+document.querySelector("#feed-state").textContent = company.feed ? "Включена" : "Отключена";
+document.querySelector("#publication").hidden = !company.site;
+const publication = window.getAgencyPublication(company.tenant);
+document.querySelector("#publication-state").textContent = publication
+  ? publication.domain + ".aurora.test" : company.published ? "Опубликована" : "Ожидает публикации";
+workspaces.bindLinks(company);
+</script>
+</body>
+</html>

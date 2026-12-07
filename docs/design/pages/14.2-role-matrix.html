@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>14.2 Матрица доступа</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script src="../page-map.js" defer></script>
+  <script src="../page-shell.js" defer></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="14.2">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1>14.2 Матрица доступа</h1>
+      <p class="lead">Область действия ролей внутри агентства «Северный парк»</p>
+    </header>
+    <section class="section surface screen-panel">
+      <h2>Права сотрудников</h2>
+      <div class="table-wrap" role="region" aria-label="Матрица ролей" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Возможность</th>
+              <th scope="col">Администратор компании</th>
+              <th scope="col">Руководитель</th>
+              <th scope="col">Агент</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Объекты и сделки</td>
+              <td>Своя компания</td>
+              <td>Свой узел, дочерние и выданные права</td>
+              <td>Свои и явно выданные права</td>
+            </tr>
+            <tr>
+              <td>Делегировать доступ</td>
+              <td>По компании</td>
+              <td>В пределах собственных прав</td>
+              <td>Недоступно</td>
+            </tr>
+            <tr>
+              <td>Журнал аудита</td>
+              <td>Своя компания</td>
+              <td>В пределах видимости</td>
+              <td>Недоступно</td>
+            </tr>
+            <tr>
+              <td>Менять шаблоны</td>
+              <td>Доступно</td>
+              <td>В пределах полномочий</td>
+              <td>Только использование</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section surface screen-panel">
+      <h2>Доступ к чужому объекту</h2>
+      <p>У агента с правом просмотра чужого лота в карточке остаются контакты ответственного сотрудника. Телефон собственника скрыт.</p>
+      <div class="button-row">
+        <a class="button" href="14.4-delegated-access.html">Пример делегирования</a>
+        <a class="button" href="14-audit.html">К журналу</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

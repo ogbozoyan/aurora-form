@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>3.1 Карточка сделки</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <link rel="stylesheet" href="crm-work.css">
+  <script src="../page-map.js" defer></script>
+  <script src="../page-shell.js" defer></script>
+  <script src="crm-work.js" defer></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="3.1">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1>3.1 Карточка сделки</h1>
+      <p>Сделка <span data-value="deal">DL-2047</span> · <span data-value="client">Елена Власова</span></p>
+      <div class="button-row"><a href="3.3-deal-stage.html" class="button primary">Изменить этап</a>
+<a href="5.2-viewing-book.html" class="button">Назначить показ</a></div>
+    </header>
+    <div class="screen-grid">
+    <section class="screen-panel">
+    <h2>Условия</h2>
+    <dl class="facts">
+    <div><dt>Клиент</dt><dd><a href="4.1-client-card.html"><span data-value="client">Елена Власова</span></a></dd></div>
+    <div><dt>Объект</dt><dd><a href="2-objects.html#AF-1042">ЖК «Северный парк»</a></dd></div>
+    <div><dt>Цена</dt><dd>18 400 000 ₽</dd></div>
+    <div><dt>Ответственный</dt><dd><span data-value="agent">Анна Лебедева</span></dd></div>
+    <div><dt>Этап</dt><dd><span class="status"><span data-value="stage">Показ</span></span></dd></div>
+    <div><dt>Канал</dt><dd><span data-value="channel">Сайт агентства</span></dd></div>
+    </dl>
+    </section>
+    <section class="screen-panel">
+    <h2>Комиссия</h2>
+    <dl class="facts">
+    <div><dt>К получению</dt><dd>368 000 ₽</dd></div>
+    <div><dt>Статус оплаты</dt><dd>Ожидается</dd></div>
+    <div><dt>Доля агентства</dt><dd>184 000 ₽</dd></div>
+    <div><dt>Доли агентов</dt><dd>По 92 000 ₽</dd></div>
+    </dl>
+    </section>
+    </div>
+
+    <section class="screen-panel">
+    <h2>История сделки</h2>
+    <p data-created-only hidden>Карточка создана. Ответственный — <span data-value="agent">Анна Лебедева</span>.</p>
+    <div data-existing-only><ol class="crm-timeline">
+    <li><span class="spec-label">7 декабря · 14:10</span><strong>Согласовано время показа</strong><p><a href="5.1-viewing-card.html">Открыть показ</a></p></li>
+    <li><span class="spec-label">7 декабря · 11:40</span><strong>Клиент запросил планировку</strong><p><a href="6.1-conversation.html">Перейти в переписку</a></p></li>
+    <li><span class="spec-label">6 декабря · 17:25</span><strong>Принят входящий звонок</strong><p><a href="6.2-call.html">Открыть звонок</a></p></li>
+    </ol></div>
+    </section>
+  </main>
+</body>
+</html>

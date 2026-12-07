@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>16.1 Подключение компании</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script defer src="../page-map.js"></script>
+  <script defer src="../page-shell.js"></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="16.1">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1>16.1 Подключение компании</h1></header>
+    <form data-online-action="Пространство не создано." class="screen-panel" action="16.2-company.html">
+      <h2>Новое рабочее пространство</h2>
+      <p>Aurora CRM входит в базовый доступ. У нового агентства будет свой каталог, постоянный идентификатор и отдельный кабинет для команды.</p>
+      <input type="hidden" name="configured" value="1">
+      <div class="form-grid">
+        <label>Название агентства <input required name="name" maxlength="80" pattern=".*\S.*" value="Тихая гавань"></label>
+        <label>Первый администратор <select name="admin"><option value="anna">Анна Лебедева</option><option value="oleg">Олег Миронов</option></select></label>
+      </div>
+      <fieldset><legend>Дополнительные модули</legend>
+        <label><input type="checkbox" name="site" checked> Публичный сайт агентства</label>
+        <label><input type="checkbox" name="feed"> Выгрузка на внешние площадки</label>
+      </fieldset>
+      <div class="button-row"><button class="button primary" type="submit">Создать пространство</button><a class="button" href="16-backoffice.html">Отмена</a></div>
+      <p role="alert" hidden>Браузер не смог сохранить компанию. Разрешите локальное хранение и повторите попытку.</p>
+    </form>
+  </main>
+<script src="../workspaces.js"></script>
+<script>
+const form = document.querySelector("form");
+const submit = form.querySelector('[type="submit"]');
+window.addEventListener("pageshow", () => { submit.disabled = false; });
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  if (submit.disabled) return;
+  submit.disabled = true;
+  const data = new FormData(form);
+  const company = {
+    tenant: "WS-" + crypto.randomUUID(),
+    name: data.get("name").trim(),
+    admin: data.get("admin"),
+    site: data.has("site"),
+    feed: data.has("feed"),
+    published: false
+  };
+  try { window.AuroraWorkspaces.save(company); } catch {
+    form.querySelector('[role="alert"]').hidden = false;
+    submit.disabled = false;
+    return;
+  }
+  location.href = window.AuroraWorkspaces.url(form.getAttribute("action"), company);
+});
+</script>
+</body>
+</html>

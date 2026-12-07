@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>17.3 Подтверждение заявки</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script defer src="../page-map.js"></script>
+  <script defer src="../page-shell.js"></script>
+  <script defer src="../site-editor.js"></script>
+  <script defer src="../public-site.js"></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="17.3" data-audience="visitor">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1>17.3 Подтверждение заявки</h1></header>
+    <section class="screen-panel" data-site-content hidden>
+      <span class="status" data-status="published" id="inquiry-status">Образец подтверждения</span>
+      <h2 id="received-heading">Заявка на просмотр принята</h2>
+      <dl class="facts">
+        <div><dt>Предмет заявки</dt><dd id="inquiry-subject"></dd></div>
+        <div><dt>Получатель заявки</dt><dd data-agency-name></dd></div>
+        <div><dt>Контакты агентства</dt><dd data-agency-contact></dd></div>
+      </dl>
+      <p id="confirmation-text">Сотрудник агентства уточнит ваши пожелания.</p>
+      <div class="button-row"><a class="button primary" href="17-agency-site.html">На сайт агентства</a><a data-current-lot class="button" href="17.1-property.html" id="return-lot">Вернуться к объявлению</a></div>
+    </section>
+  </main>
+</body>
+</html>

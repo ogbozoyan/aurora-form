@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>15.4 Вход первого администратора</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script defer src="../page-map.js"></script>
+  <script defer src="../page-shell.js"></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="15.4">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1>15.4 Вход первого администратора</h1></header>
+    <section class="screen-panel">
+      <h2 id="company-name">Линия берега</h2>
+      <p>Продолжите с демонстрационной учётной записью, назначенной при подключении компании.</p>
+      <dl class="facts">
+        <div><dt>Учётная запись</dt><dd id="admin-name">Анна Лебедева</dd></div>
+        <div><dt>Роль</dt><dd>Администратор компании</dd></div>
+        <div><dt>Пространство</dt><dd id="workspace-id">WS-002</dd></div>
+        <div><dt>Доступно в кабинете</dt><dd id="modules">Aurora CRM</dd></div>
+      </dl>
+      <div class="button-row"><a class="button primary" id="enter" href="1.4-new-workspace.html">Войти в кабинет компании</a></div>
+    </section>
+    <a class="button" data-context href="16.2-company.html">Вернуться к демонстрации оператора</a>
+  </main>
+  <script src="../site-editor.js"></script>
+  <script src="../workspaces.js"></script>
+  <script>
+    const workspaces = window.AuroraWorkspaces;
+    const company = workspaces.current("WS-002");
+    document.querySelector("#company-name").textContent = company.name;
+    document.querySelector("#workspace-id").textContent = company.tenant;
+    document.querySelector("#admin-name").textContent = workspaces.adminName(company);
+    document.querySelector("#modules").textContent = workspaces.modules(company);
+    document.querySelector("#enter").href = company.tenant === "WS-001"
+      ? "1-overview.html" : workspaces.url("1.4-new-workspace.html", company);
+    workspaces.bindLinks(company);
+  </script>
+</body>
+</html>

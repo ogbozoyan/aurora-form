@@ -1,0 +1,75 @@
+@font-face {
+  font-family: "Manrope";
+  src: url("assets/fonts/manrope.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Unbounded";
+  src: url("assets/fonts/unbounded.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #f5f7fb;
+  --surface: #ffffff;
+  --ink: #17243d;
+  --muted: #516078;
+  --line: #e0e5ee;
+  --action: #2658df;
+  --action-hover: #173fae;
+  --action-active: #12338c;
+  --selected: #e9efff;
+  --control-border: #78869c;
+  --nav-text: #e1e9fa;
+  --nav-muted: #b2bfd7;
+  --nav-hover: #243552;
+  --nav-current: #2d4775;
+  --positive: #176448;
+  --positive-bg: #e4f4eb;
+  --review: #80500e;
+  --review-bg: #fff1d6;
+  --danger: #a02c36;
+  --danger-bg: #fff0f1;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-display: "Unbounded", var(--font-body);
+  --title-size: clamp(1.75rem, 1.25rem + 1.4vw, 2.5rem);
+  --section-size: clamp(1.25rem, 1.05rem + .7vw, 1.625rem);
+  --subheading-size: clamp(1rem, .95rem + .25vw, 1.125rem);
+  --body-size: .875rem;
+  --amount-size: 1.25rem;
+  --caption-size: .75rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --control-height: 44px;
+  --control-radius: 8px;
+  --panel-radius: 12px;
+  --focus-ring: 3px solid var(--action);
+  --focus-on-dark: 3px solid #b9cfff;
+  --shadow: 0 12px 40px -12px rgb(23 36 61 / 24%);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --feedback-time: 180ms;
+  --page-time: 380ms;
+  --group-time: 450ms;
+  --group-step: 55ms;
+  --panel-time: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --feedback-time: 0ms;
+    --page-time: 0ms;
+    --group-time: 0ms;
+    --group-step: 0ms;
+    --panel-time: 0ms;
+  }
+}

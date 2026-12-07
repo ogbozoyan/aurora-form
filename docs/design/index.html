@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/app-192.png">
+  <title>Дизайн-код · Aurora Form</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+  <link rel="stylesheet" href="pwa.css">
+  <script defer src="pwa.js"></script>
+</head>
+<body class="guide">
+  <a class="skip" href="#main">К содержанию</a>
+  <div class="shell">
+    <aside class="rail">
+      <a class="wordmark" href="#main">Aurora <small>Form</small></a>
+      <details id="guide-menu" open>
+        <summary>Разделы справочника</summary>
+        <nav aria-label="Разделы справочника">
+          <a href="#foundations">Палитра</a>
+          <a href="#typography">Типографика</a>
+          <a href="#spacing">Размеры и отступы</a>
+          <a href="#components">Действия и поля</a>
+          <a href="#pwa">Приложение на устройстве</a>
+          <a href="#motion">Движение</a>
+          <a href="#product">Платформа и продукты</a>
+          <a href="#journey">Сценарий агентства</a>
+          <a href="#comparison">Референсы CRM</a>
+          <a href="#review">Проверка макета</a>
+        </nav>
+      </details>
+      <a class="rail-footer" href="screens.html">Все страницы и кейсы</a>
+    </aside>
+    <main class="canvas" id="main">
+      <header class="guide-cover">
+        <div class="cover-copy">
+          <h1>Дизайн-код Aurora Form</h1>
+          <p class="lead">Общие правила для Backoffice платформы, CRM агентства и публичного сайта недвижимости.</p>
+          <div class="button-row">
+            <a class="button primary" href="screens.html">Каталог макетов</a>
+            <a class="button" href="#components">Попробовать компоненты</a>
+          </div>
+        </div>
+        <div class="cover-drawing" aria-hidden="true"><img src="assets/architecture.svg" alt="" width="410" height="191"></div>
+      </header>
+
+      <section class="section" id="foundations" aria-labelledby="foundations-title">
+        <div class="section-head">
+          <h2 id="foundations-title">Палитра</h2>
+          <a href="tokens.css">Открыть CSS-токены</a>
+        </div>
+        <ul class="palette" aria-label="Основные цвета интерфейса">
+          <li style="--swatch:var(--ink)"><i aria-hidden="true"></i><strong>Текст и меню</strong><code>--ink</code><span data-token="ink">#17243D</span></li>
+          <li style="--swatch:var(--action)"><i aria-hidden="true"></i><strong>Действие</strong><code>--action</code><span data-token="action">#2658DF</span></li>
+          <li style="--swatch:var(--selected)"><i aria-hidden="true"></i><strong>Выделение</strong><code>--selected</code><span data-token="selected">#E9EFFF</span></li>
+          <li style="--swatch:var(--canvas)"><i aria-hidden="true"></i><strong>Рабочий фон</strong><code>--canvas</code><span data-token="canvas">#F5F7FB</span></li>
+          <li style="--swatch:var(--surface)"><i aria-hidden="true"></i><strong>Поверхность</strong><code>--surface</code><span data-token="surface">#FFFFFF</span></li>
+        </ul>
+        <div class="semantic-strip">
+          <span class="status" data-status="published">Опубликовано</span>
+          <span class="status" data-status="review">На проверке</span>
+          <span class="status" data-status="error">Ошибка</span>
+          <span class="section-note">У каждого статуса есть текстовая подпись.</span>
+        </div>
+        <details class="token-details">
+          <summary>Токены текста, границ и состояний</summary>
+          <dl class="token-list">
+            <div><dt>Вторичный текст</dt><dd><code>--muted</code></dd></div>
+            <div><dt>Разделитель</dt><dd><code>--line</code></dd></div>
+            <div><dt>Граница поля</dt><dd><code>--control-border</code></dd></div>
+            <div><dt>Наведение</dt><dd><code>--action-hover</code></dd></div>
+            <div><dt>Нажатие</dt><dd><code>--action-active</code></dd></div>
+            <div><dt>Фокус с клавиатуры</dt><dd><code>--focus-ring</code></dd></div>
+            <div><dt>Успех</dt><dd><code>--positive</code> / <code>--positive-bg</code></dd></div>
+            <div><dt>Проверка</dt><dd><code>--review</code> / <code>--review-bg</code></dd></div>
+            <div><dt>Ошибка</dt><dd><code>--danger</code> / <code>--danger-bg</code></dd></div>
+          </dl>
+        </details>
+      </section>
+
+      <div class="foundation-grid">
+        <section class="section" id="typography" aria-labelledby="typography-title">
+          <h2 id="typography-title">Типографика</h2>
+          <ul class="type-sheet">
+            <li><span class="spec-label">H1 · Unbounded 600 · 28–40 px</span><span class="sample-h1">Объекты агентства</span></li>
+            <li><span class="spec-label">H2 · Manrope 800 · 20–26 px</span><span class="sample-h2">Объекты в продаже</span></li>
+            <li><span class="spec-label">H3 · Manrope 750 · 16–18 px</span><span class="sample-h3">ЖК «Северный парк»</span></li>
+            <li><span class="spec-label">Цена · Manrope 800 · 20 / 28 px</span><span class="amount number">18 400 000 ₽</span></li>
+            <li><span class="spec-label">Текст · Manrope 500 · 14 / 21 px</span><span>Двухкомнатная квартира, 64,8 м²</span></li>
+            <li><span class="spec-label">Подпись · Manrope 700 · 12 / 18 px</span><span class="spec-label">Номер объекта AF-1042</span></li>
+          </ul>
+        </section>
+        <section class="section" id="spacing" aria-labelledby="spacing-title">
+          <h2 id="spacing-title">Размеры и отступы</h2>
+          <div class="space-sheet">
+            <ul class="scale-list" aria-label="Шкала отступов в пикселях">
+              <li style="--step:var(--space-1)"><code>--space-1</code><i></i><b>4 px</b></li>
+              <li style="--step:var(--space-2)"><code>--space-2</code><i></i><b>8 px</b></li>
+              <li style="--step:var(--space-3)"><code>--space-3</code><i></i><b>12 px</b></li>
+              <li style="--step:var(--space-4)"><code>--space-4</code><i></i><b>16 px</b></li>
+              <li style="--step:var(--space-6)"><code>--space-6</code><i></i><b>24 px</b></li>
+              <li style="--step:var(--space-8)"><code>--space-8</code><i></i><b>32 px</b></li>
+            </ul>
+            <dl class="sizes-list">
+              <div><dt>Высота кнопки или поля</dt><dd>от 44 px</dd></div>
+              <div><dt>Скругление кнопки или поля</dt><dd>8 px</dd></div>
+              <div><dt>Скругление панели</dt><dd>12 px</dd></div>
+            </dl>
+          </div>
+        </section>
+      </div>
+
+      <section class="section" id="components" aria-labelledby="components-title">
+        <h2 id="components-title">Действия и поля</h2>
+        <div class="component-lab">
+          <div class="demo-workspace">
+            <h3>Поиск объекта</h3>
+            <form id="lookup-form" novalidate>
+              <label for="object-number">Номер объекта</label>
+              <input id="object-number" name="id" placeholder="AF-1042" maxlength="24" required aria-describedby="object-hint" autocomplete="off" spellcheck="false">
+              <p class="field-hint" id="object-hint">В демокаталоге есть AF-1042 и AF-1031.</p>
+              <p class="field-error" id="object-error" role="alert" hidden></p>
+              <div class="button-row">
+                <button class="button primary" id="lookup-action" type="submit">Найти объект</button>
+                <button class="button" type="reset" id="lookup-reset" disabled>Сбросить</button>
+              </div>
+            </form>
+            <div class="lookup-output" role="status" aria-live="polite" aria-atomic="true" id="lookup-output"></div>
+          </div>
+          <div class="demo-settings">
+            <h3>Состояние основной кнопки</h3>
+            <label for="action-state">Состояние в примере</label>
+            <select id="action-state">
+              <option value="ready">Доступна</option>
+              <option value="hover">Наведение</option>
+              <option value="active">Нажатие</option>
+              <option value="focus">Фокус с клавиатуры</option>
+              <option value="disabled">Недоступна</option>
+              <option value="busy">Загрузка</option>
+            </select>
+            <p class="section-note" id="state-note" aria-live="polite">Введите номер и нажмите Enter или «Найти объект».</p>
+          </div>
+        </div>
+        <h3>Текст в интерфейсе</h3>
+        <dl class="copy-rules">
+          <div><dt>Действие</dt><dd>«Проверить приглашение» называет результат нажатия. <a href="pages/12.2-invitation.html">Открыть приглашение</a></dd></div>
+          <div><dt>Ошибка</dt><dd>«Укажите номер объекта, например AF-1042» объясняет, что исправить. Ошибка появляется рядом с полем.</dd></div>
+          <div><dt>Пустая выдача</dt><dd>«Объектов с таким номером нет. Попробуйте AF-1031» оставляет следующий шаг.</dd></div>
+        </dl>
+      </section>
+
+      <section class="section" id="pwa" aria-labelledby="pwa-title">
+        <h2 id="pwa-title">Приложение на устройстве</h2>
+        <p>Каталог можно добавить на домашний экран. Одна иконка открывает все макеты Aurora Form. Прямые ссылки ведут в выбранный экран, включая рабочее пространство и карточку объекта.</p>
+        <div class="surface pwa-install-panel">
+          <img src="assets/icons/apple-touch-icon.png" width="56" height="56" alt="">
+          <div><h3>Макеты Aurora</h3><p id="pwa-display-mode">Локальный каталог макетов</p></div>
+          <p id="pwa-cache-state" role="status">Для подготовки офлайн-копии откройте каталог в браузере с поддержкой JavaScript.</p>
+          <button type="button" class="button primary" id="pwa-install" hidden>Установить приложение</button>
+          <button type="button" class="button" id="pwa-retry" hidden>Повторить загрузку</button>
+        </div>
+        <details class="token-details" id="pwa-install-help">
+          <summary>Как установить на iPhone, iPad или Android</summary>
+          <dl class="pwa-instructions">
+            <div><dt>iPhone и iPad</dt><dd>В Safari откройте меню «Поделиться» и выберите «На экран Домой». Если показан переключатель «Открывать как веб-приложение», оставьте его включённым.</dd></div>
+            <div><dt>Android</dt><dd>В Chrome нажмите «Установить приложение» здесь или откройте меню браузера и выберите установку либо добавление на главный экран.</dd></div>
+            <div><dt>Локальный запуск</dt><dd>В корне проекта выполните <code>python3 -m http.server 8000 --bind 127.0.0.1 --directory docs/design</code> и откройте <code>http://localhost:8000/</code> на этом компьютере. Для установки с физического телефона откройте каталог по доверенному HTTPS-адресу в своей сети.</dd></div>
+          </dl>
+        </details>
+        <dl class="copy-rules">
+          <div><dt>Окно и поворот</dt><dd>Проверяйте форму в портрете, в альбомной ориентации и в узком окне iPad. Заголовки и основные действия должны оставаться доступны при появлении клавиатуры и рядом с системными краями.</dd></div>
+          <div><dt>Работа без сети</dt><dd>Дождитесь готовности офлайн-копии, отключите сеть и откройте ранее не посещённую страницу. Поиск, просмотр карточек и черновиков продолжают работать.</dd></div>
+          <div><dt>Возврат соединения</dt><dd>Попробуйте отправить заявку без сети. Значения остаются в открытой форме. Восстановите соединение и повторите отправку вручную. <a href="pages/17.2-inquiry.html">Открыть форму заявки</a></dd></div>
+        </dl>
+      </section>
+
+      <section class="section" id="motion" aria-labelledby="motion-title">
+        <h2 id="motion-title">Движение</h2>
+        <div class="surface motion-demo">
+          <div class="motion-copy">
+            <h3>Появление карточки</h3>
+            <p>Панель входит справа за 320 мс и плавно замедляется к концу. При закрытии панель уходит за 180 мс.</p>
+            <button type="button" id="replay-motion" class="button">Повторить открытие</button>
+          </div>
+          <div class="motion-stage">
+            <div id="sample-panel" class="sample-panel">
+              <span class="spec-label">Карточка объекта</span>
+              <b>ЖК «Северный парк»</b>
+              <span class="number">64,8 м² · 18 400 000 ₽</span>
+            </div>
+          </div>
+        </div>
+        <p class="section-note">Показатели обзора появляются по очереди за 450 мс с шагом 55 мс. Строки рабочего каталога доступны сразу. При системной настройке «Уменьшение движения» конечное состояние появляется без сдвига и задержки.</p>
+        <div class="button-row">
+          <a class="button" href="pages/2.1-object-card.html">2.1 Карточка объекта</a>
+          <a class="button" href="pages/1-overview.html">1. Обзор агентства</a>
+        </div>
+      </section>
+
+      <section class="section" id="product" aria-labelledby="product-title">
+        <h2 id="product-title">Где работает каждая роль</h2>
+        <div class="product-surfaces">
+          <article><h3><a href="pages/16-backoffice.html">Платформа · Aurora Form</a></h3><p>Оператор видит реестр компаний. При подключении он создаёт пространство, назначает первого администратора и выдаёт модули. В шапке Backoffice доступны компании и общие настройки платформы.</p></article>
+          <article><h3><a href="pages/15.1-workspaces.html">Кабинет · Aurora CRM</a></h3><p>Сотрудник выбирает одно из агентств, в которых работает. Название в навигации показывает, с чьими объектами и заявками он работает сейчас. Администратор агентства настраивает команду и доступные модули.</p></article>
+          <article><h3><a href="pages/17-agency-site.html">Публичный сайт агентства</a></h3><p>Посетитель видит бренд агентства, опубликованные объекты и форму заявки. Адрес сайта определяет, из какого пространства показывать каталог и какому агентству передавать обращения.</p></article>
+        </div>
+        <p class="section-note">В MVP одной компании соответствует одно рабочее пространство (tenant). Его постоянный идентификатор задаёт границу данных и прав. Все агентства используют общие приложения. Для нового агентства достаточно создать пространство, а для сайта — подключить модуль и опубликовать витрину на поддомене платформы. <a href="../spec.md">Спецификация продукта</a> · <a href="../../README.md">Описание системы</a></p>
+      </section>
+      <section class="section" id="journey" aria-labelledby="journey-title">
+        <h2 id="journey-title">От подключения компании до первой заявки</h2>
+        <ol class="product-journey">
+          <li><span>Оператор платформы</span><a href="pages/16.1-new-company.html">Создаёт пространство CRM и выдаёт модуль «Сайт»</a></li>
+          <li><span>Первый администратор</span><a href="pages/15.4-first-admin.html">Входит в CRM своего агентства</a></li>
+          <li><span>Администратор агентства</span><a href="pages/12.5-site-settings.html">Выбирает шаблон, оформляет сайт и публикует проверенный черновик</a></li>
+          <li><span>Посетитель сайта</span><a href="pages/17.2-inquiry.html">Оставляет заявку агентству</a></li>
+          <li><span>Сотрудник CRM</span><a href="pages/4.5-site-inquiry.html">Видит обращение в пространстве владельца сайта</a></li>
+        </ol>
+      </section>
+      <section class="section" id="comparison" aria-labelledby="comparison-title">
+        <div class="section-head">
+          <h2 id="comparison-title">Два исходных макета CRM</h2>
+          <label class="select-label">Состояние
+            <select id="reference-state">
+              <option value="overview">Обзор агентства</option>
+              <option value="objects" selected>Каталог объектов</option>
+              <option value="detail">Открытая карточка</option>
+            </select>
+          </label>
+        </div>
+        <div class="references">
+          <figure data-source="gpt">
+            <a href="assets/references/gpt-objects.webp"><img src="assets/references/gpt-objects.webp" width="1440" height="920" alt="GPT. Каталог объектов"></a>
+            <figcaption>GPT · «Форма», версия 4 · <a href="references/gpt.html">Открыть локальный макет GPT</a></figcaption>
+          </figure>
+          <figure data-source="qwen">
+            <a href="assets/references/qwen-objects.webp"><img src="assets/references/qwen-objects.webp" width="1440" height="920" alt="Qwen. Каталог объектов"></a>
+            <figcaption>Qwen · «Атлас» · <a href="references/qwen.html">Открыть локальный макет Qwen</a></figcaption>
+          </figure>
+        </div>
+        <p class="section-note">Снимки сделаны в Chrome при размере 1440 × 920. Нажмите на изображение, чтобы рассмотреть детали. По ссылкам под снимками можно повторить переходы в обоих макетах. Копия GPT использует встроенные демонстрационные данные и поддерживает просмотр. В копии Qwen шрифты загружаются с диска.</p>
+        <dl class="surface comparison-notes">
+          <div><dt>Цвет и глубина</dt><dd>У GPT холодный фон #F5F7FB, белая навигация и синий акцент #2658DF. У Qwen тёплый фон #F4F1EA, тёмно-зелёная навигация, изумрудные действия, тени и лёгкая зернистость.</dd></div>
+          <div><dt>Шрифты</dt><dd>GPT задаёт Inter с системными запасными шрифтами. Отдельный файл Inter в прототипе отсутствует. Qwen загружает Manrope для интерфейса и широкий Unbounded для заголовков и крупных чисел.</dd></div>
+          <div><dt>Плотность каталога</dt><dd>У GPT пять столбцов и вкладки «Объекты», «Объявления», «Шаблоны». У Qwen в одной строке видны миниатюра, цена, срок экспозиции и каналы публикации. Над таблицей есть фильтры и сохранённые виды.</dd></div>
+          <div><dt>Открытие объекта</dt><dd>GPT заменяет список отдельной страницей с адресом и кнопкой «Назад». Qwen оставляет список на месте, затемняет его и открывает справа панель шириной до 740 px. Закрытие в исходнике Qwen происходит сразу.</dd></div>
+          <div><dt>Движение</dt><dd>При переходе из обзора в каталог у GPT содержимое сменяется сразу. У Qwen раздел проявляется со сдвигом на 10 px за 380 мс, группы на обзоре — за 450 мс с шагом 55 мс, боковая панель — за 320 мс.</dd></div>
+        </dl>
+      </section>
+      <section class="section" id="review" aria-labelledby="review-title">
+        <h2 id="review-title">Проверка макета</h2>
+        <fieldset class="review-list">
+          <legend>Отметьте выполненные проверки</legend>
+          <label><input type="checkbox">При ширине 320 px страница помещается по горизонтали, название объекта переносится.</label>
+          <label><input type="checkbox">Клавишей Tab можно дойти до каждого доступного действия и увидеть фокус.</label>
+          <label><input type="checkbox">Контраст обычного текста с фоном достигает 4,5:1. Статус можно прочитать по подписи.</label>
+          <label><input type="checkbox">У пустого обязательного поля есть текст ошибки. После исправления введённое значение сохраняется.</label>
+          <label><input type="checkbox">При включённом уменьшении движения панель открывается сразу.</label>
+        </fieldset>
+        <output id="review-count" aria-live="polite">Проверено 0 из 5</output>
+      </section>
+      <footer class="guide-footer">Шрифты, изображения и макеты хранятся локально. Данные в примерах вымышлены. <a href="skills/minimal/SKILL.md">Руководство TypeUI Minimal</a> · <a href="tokens.css">Токены Aurora Form</a></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>9.2 Предпросмотр документа</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script src="../page-map.js" defer></script>
+  <script src="../page-shell.js" defer></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="9.2">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1>9.2 Предпросмотр документа</h1>
+      <p class="lead">Экземпляр для проверки реквизитов перед оформлением.</p>
+    </header>
+    <section class="section surface screen-panel">
+      <h2><span id="doc-kind">Акт показа</span></h2>
+      <p id="doc-date">7 декабря 2026 г.</p>
+      <dl class="facts">
+        <div>
+          <dt>Объект</dt>
+          <dd><span id="doc-property">ЖК «Северный парк»</span></dd>
+        </div>
+        <div>
+          <dt>Адрес</dt>
+          <dd><span id="doc-address">Парковая ул., 7, корпус 2</span></dd>
+        </div>
+        <div>
+          <dt>Клиент</dt>
+          <dd><span id="doc-client">Ирина Белова</span></dd>
+        </div>
+        <div>
+          <dt>Представитель агентства</dt>
+          <dd>Анна Лебедева</dd>
+        </div>
+      </dl>
+      <p id="doc-purpose">Осмотр двухкомнатной квартиры площадью 64,8 м².</p>
+      <p>Подпись клиента ____________________</p>
+      <p>Подпись представителя ____________________</p>
+      <div class="button-row">
+        <a class="button" href="9.1-document-create.html">Выбрать параметры</a>
+        <a class="button" href="9-documents.html">К документам</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const query = new URLSearchParams(location.search);
+    const templates = new Map([
+      ["viewing", ["Акт показа", "Осмотр объекта недвижимости."]],
+      ["advance", ["Договор аванса", "Реквизиты объекта для оформления аванса."]],
+      ["exclusive", ["Эксклюзивный договор", "Реквизиты объекта для оформления поручения агентству."]],
+      ["rent", ["Договор найма", "Реквизиты помещения для оформления договора найма."]]
+    ]);
+    if (templates.has(query.get("template"))) {
+      const [kind, purpose] = templates.get(query.get("template"));
+      document.querySelector("#doc-kind").textContent = kind;
+      document.querySelector("#doc-purpose").textContent = purpose;
+    }
+    if (query.get("deal") === "beacon") {
+      document.querySelector("#doc-property").textContent = "Квартал «Маяк»";
+      document.querySelector("#doc-address").textContent = "Маячная ул., 18";
+      document.querySelector("#doc-client").textContent = "Олег Воронов";
+    }
+    const date = query.get("date");
+    if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      const time = Date.parse(date + "T12:00:00Z");
+      if (Number.isFinite(time)) {
+        document.querySelector("#doc-date").textContent = new Intl.DateTimeFormat("ru-RU", {dateStyle: "long", timeZone: "UTC"}).format(time);
+      }
+    }
+  </script>
+</body>
+</html>

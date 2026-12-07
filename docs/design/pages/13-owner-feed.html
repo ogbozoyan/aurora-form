@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>13. Парсер собственников</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script src="../page-map.js" defer></script>
+  <script src="../page-shell.js" defer></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="13">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1>13. Парсер собственников</h1>
+      <p class="lead">Мониторинг свежих частных объявлений · Московский офис</p>
+    </header>
+    <section class="section surface screen-panel">
+      <h2>Лента объявлений</h2>
+      <div class="table-wrap" role="region" aria-label="Найденные объявления" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Объявление</th>
+              <th scope="col">Источник</th>
+              <th scope="col">Цена</th>
+              <th scope="col">Проверка</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="13.1-owner-listing.html">2-комнатная квартира на Лесной</a></td>
+              <td>Циан</td>
+              <td>16 800 000 ₽</td>
+              <td><span class="status" data-status="published">Новое</span></td>
+            </tr>
+            <tr>
+              <td><a href="13.2-match-duplicate.html">Квартира в ЖК «Северный парк»</a></td>
+              <td>Авито</td>
+              <td>18 400 000 ₽</td>
+              <td><span class="status" data-status="review">Возможный дубль</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section surface screen-panel">
+      <h2>Последняя выборка</h2>
+      <dl class="facts">
+        <div>
+          <dt>Обновление</dt>
+          <dd>7 декабря, 10:25</dd>
+        </div>
+        <div>
+          <dt>Территория</dt>
+          <dd>Московский офис</dd>
+        </div>
+        <div>
+          <dt>Тип продавца</dt>
+          <dd>Собственник</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

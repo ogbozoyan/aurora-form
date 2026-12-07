@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>16.7 Восстановление значения CORE</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script defer src="../page-map.js"></script>
+  <script defer src="../page-shell.js"></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="16.7">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1>16.7 Восстановление значения CORE</h1></header>
+    <section class="screen-panel">
+      <h2>Вернуть прежний размер страницы</h2><p>Восстановление создаст новую версию настройки. Предыдущие версии останутся в истории.</p>
+      <dl class="facts"><div><dt>Сейчас</dt><dd id="current"></dd></div><div><dt>После восстановления</dt><dd id="replacement"></dd></div></dl>
+      <div class="button-row"><a class="button primary" id="restore" data-online-action="Версия настройки не восстановлена." href="16.4-core.html">Восстановить значение</a><a class="button" data-versions href="16.6-history.html">Отмена</a></div>
+    </section>
+  </main>
+<script>
+const query = new URLSearchParams(location.search);
+const values = (query.get("versions") || "20,50,30").split(",").map(Number);
+const versions = values.length >= 3 && values.every(value => Number.isSafeInteger(value) && value > 0) ? values : [20, 50, 30];
+function versionLink(page, list = versions) {
+  return page + "?versions=" + encodeURIComponent(list.join(","));
+}
+for (const link of document.querySelectorAll("[data-versions]")) {
+  link.href = versionLink(link.getAttribute("href"));
+}
+const selected = Number(query.get("revision"));
+const revision = Number.isInteger(selected) && selected >= 2 && selected < versions.length ? selected : 2;
+const restored = versions[revision - 1];
+document.querySelector("#current").textContent = versions.at(-1) + " · версия " + versions.length;
+document.querySelector("#replacement").textContent = restored + " · значение версии " + revision;
+document.querySelector("#restore").href = versionLink("16.4-core.html", [...versions, restored]);
+</script>
+</body>
+</html>

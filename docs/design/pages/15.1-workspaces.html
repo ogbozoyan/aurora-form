@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>15.1 Выбор рабочего пространства</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script defer src="../page-map.js"></script>
+  <script defer src="../page-shell.js"></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="15.1">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1>15.1 Выбор рабочего пространства</h1></header>
+    <section class="screen-panel">
+      <h2>Пространства Анны Лебедевой</h2>
+      <article class="record"><h3>Северный парк</h3><p>Администратор компании · WS-001</p><a class="button primary" href="1-overview.html">Открыть кабинет агентства</a></article>
+      <article class="record"><h3>Линия берега</h3><p id="membership">Приглашение на роль администратора компании</p><a class="button" id="invitation" href="15.2-invitation.html">Посмотреть приглашение</a></article>
+    </section>
+  </main>
+<script src="../site-editor.js"></script>
+<script src="../workspaces.js"></script>
+<script>
+const workspaces = window.AuroraWorkspaces;
+const companies = workspaces.all();
+if (new URLSearchParams(location.search).get("member") === "shore") {
+  document.querySelector("#membership").textContent = "Администратор компании · Пространство доступно";
+  const link = document.querySelector("#invitation");
+  link.textContent = "Открыть новое пространство";
+  link.href = workspaces.url("1.4-new-workspace.html", companies.find(company => company.tenant === "WS-002"));
+}
+</script>
+</body>
+</html>

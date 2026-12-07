@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>5.3 Конфликт показов</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <link rel="stylesheet" href="crm-work.css">
+  <script src="../page-map.js" defer></script>
+  <script src="../page-shell.js" defer></script>
+  <script src="crm-work.js" defer></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="5.3">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1>5.3 Конфликт показов</h1>
+      <p>8 декабря 2026 · <span data-value="slot">13:00</span> МСК</p>
+      <div class="button-row"><a href="5.4-viewing-move.html" class="button primary">Выбрать свободное время</a>
+<a href="5-calendar.html" class="button">Расписание</a></div>
+    </header>
+    <section class="screen-panel">
+    <h2>Время занято</h2>
+    <p id="conflict-reason" role="status">На это время уже назначен показ квартиры другим агентом.</p>
+    <dl class="facts">
+    <div><dt>Объект</dt><dd><a href="2-objects.html#AF-1042">ЖК «Северный парк»</a></dd></div>
+    <div><dt>Клиент</dt><dd><span data-value="client">Елена Власова</span></dd></div>
+    <div><dt>Ближайший свободный интервал</dt><dd>16:30–17:15</dd></div>
+    </dl>
+    <p class="lead">Выберите другой интервал. Заявка на занятое время не сохранена.</p>
+    </section>
+  </main>
+</body>
+</html>

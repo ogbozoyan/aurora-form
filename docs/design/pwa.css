@@ -1,0 +1,99 @@
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --app-height: 100vh;
+  scroll-padding: calc(var(--safe-top) + var(--space-4)) calc(var(--safe-right) + var(--space-4))
+    calc(var(--safe-bottom) + var(--keyboard-inset, 0px) + var(--space-4)) calc(var(--safe-left) + var(--space-4));
+}
+
+@supports (height: 100dvh) {
+  :root { --app-height: 100dvh; }
+}
+
+body {
+  --page-keyboard: var(--keyboard-inset, 0px);
+  min-height: var(--app-height);
+  padding: var(--safe-top) var(--safe-right) calc(var(--safe-bottom) + var(--page-keyboard)) var(--safe-left);
+}
+
+body:has(.drawer[open]) { --page-keyboard: 0px; }
+.shell { min-height: calc(var(--app-height) - var(--safe-top) - var(--safe-bottom)); }
+.rail {
+  top: var(--safe-top);
+  height: calc(var(--app-height) - var(--safe-top) - var(--safe-bottom));
+  overscroll-behavior-y: contain;
+}
+.skip { left: calc(var(--safe-left) + var(--space-2)); }
+.skip:focus { top: calc(var(--safe-top) + var(--space-2)); }
+
+.drawer {
+  bottom: auto;
+  height: calc(var(--app-height) - var(--keyboard-inset, 0px));
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  overscroll-behavior: contain;
+  scroll-padding-block: calc(var(--safe-top) + var(--space-4)) calc(var(--safe-bottom) + var(--space-4));
+}
+.drawer-head { gap: var(--space-3); }
+.drawer-head .button { flex: none; }
+:where(.screen-panel, .drawer-body, .canvas) form { min-width: 0; }
+.form-grid select:not([multiple], [size]) { overflow: clip; text-overflow: ellipsis; }
+.table-wrap { overscroll-behavior-x: contain; }
+
+@media (max-width: 900px), (max-width: 1024px) and (max-height: 480px) {
+  .shell { display: block; }
+  .rail { position: static; height: auto; overflow: visible; }
+  .rail .wordmark { padding: 0; font-size: 1.125rem; }
+  .screen-rail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "brand company" "menu catalogue";
+    align-items: center;
+    gap: 0 var(--space-3);
+    padding: var(--space-2) var(--space-4);
+  }
+  .screen-rail > .wordmark { grid-area: brand; justify-self: start; align-items: center; }
+  .screen-rail > .workspace-label { grid-area: company; text-align: end; padding: 0; }
+  .screen-rail > .screen-menu { grid-area: menu; min-width: 0; }
+  .screen-menu summary { width: fit-content; max-width: 100%; }
+  .screen-rail > .rail-footer { grid-area: catalogue; justify-self: end; margin: 0; }
+  .screen-rail:has(.screen-menu[open]) { grid-template-areas: "brand company" "menu menu" "catalogue catalogue"; }
+  .screen-rail .screen-menu nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    padding-block: var(--space-1);
+  }
+}
+
+@media (any-pointer: coarse) {
+  :root { --control-height: 48px; }
+  :where(a[href]:not(.skip), summary) {
+    min-height: var(--control-height);
+    min-width: min(100%, var(--control-height));
+    align-content: center;
+  }
+  :where(a[href]:not(.skip)) { display: inline-block; }
+  :where(input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file], [type=hidden], [type=button], [type=submit]), select, textarea) {
+    font-size: max(1rem, 16px);
+  }
+  label:has(> input:is([type="checkbox"], [type="radio"])) {
+    min-height: var(--control-height);
+    align-content: center;
+  }
+  .map-group li { padding-block: 0; }
+  .map-group li a { align-items: center; }
+  .crm-month { table-layout: auto; }
+  .crm-month th { width: calc(100% / 7); }
+  .crm-month a { min-width: var(--control-height); }
+  .screen-shell .table-wrap { scroll-padding-inline: var(--space-2); }
+}
+
+@media (min-width: 600px) and (max-width: 900px), (min-width: 600px) and (max-width: 1024px) and (max-height: 480px) {
+  .screen-rail {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand company menu catalogue";
+  }
+  .screen-rail > .workspace-label { text-align: start; }
+  .screen-rail:has(.screen-menu[open]) { grid-template-areas: "brand company . catalogue" "menu menu menu menu"; }
+}

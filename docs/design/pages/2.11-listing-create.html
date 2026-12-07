@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>2.11 Создание объявления</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script defer src="../page-map.js"></script>
+  <script defer src="../page-shell.js"></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="2.11">
+  <main class="canvas page-enter" id="main">
+    <h1>2.11 Создание объявления</h1>
+    <section class="screen-panel"><h2>Объект AF-1042</h2>
+    <form action="2.12-listing-preview.html"><div class="form-grid">
+    <label>Заголовок<input name="headline" required maxlength="80" value="Двухкомнатная квартира в парке"></label>
+    <label>Тип сделки<select name="deal"><option>Продажа</option><option>Долгосрочная аренда</option></select></label>
+    <label>Цена, ₽<input type="number" min="1" name="price" value="18400000" required></label>
+    <label>Описание<textarea name="description" rows="3" required>Две отдельные комнаты, окна во двор. Пятый этаж, рядом парк.</textarea></label></div>
+    <div class="button-row"><button class="button primary">Предпросмотр объявления</button></div></form>
+    </section>
+  </main>
+</body>
+</html>

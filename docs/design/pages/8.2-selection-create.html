@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>8.2 Новая подборка</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <link rel="stylesheet" href="crm-work.css">
+  <script src="../page-map.js" defer></script>
+  <script src="../page-shell.js" defer></script>
+  <script src="crm-work.js" defer></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="8.2">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1>8.2 Новая подборка</h1>
+      <p>Клиент увидит цены, фотографии и характеристики выбранных квартир.</p>
+      <a href="8-selections.html" class="button">К подборкам</a>
+    </header>
+    <section class="screen-panel">
+    <h2>Новая подборка</h2>
+    <form class="crm-form" method="get" action="8.1-selection-card.html" id="selection-form">
+    <input type="hidden" name="created" value="yes">
+    <div class="form-grid">
+    <label>Название подборки<input type="text" name="selection" value="Квартиры у парка" required maxlength="80"></label>
+    <label>Клиент<input type="text" name="client" value="Елена Власова" required maxlength="70"></label>
+    <fieldset class="crm-choices"><legend>Объекты</legend><label><input type="checkbox" name="lot" value="AF-1042" checked>ЖК «Северный парк» · 18 400 000 ₽</label><label><input type="checkbox" name="lot" value="AF-1031" checked>Квартал «Маяк» · 12 600 000 ₽</label></fieldset>
+    </div>
+    <button class="button primary" type="submit">Создать подборку</button>
+    </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>16. Компании платформы</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script defer src="../page-map.js"></script>
+  <script defer src="../page-shell.js"></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="16">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1>16. Компании платформы</h1></header>
+    <section class="screen-panel">
+      <div class="section-head"><h2>Подключённые агентства</h2><a class="button primary" href="16.1-new-company.html">Подключить компанию</a></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Компания</th><th scope="col">Пространство</th><th scope="col">Продукт и модули</th></tr></thead>
+      <tbody id="companies"></tbody></table></div>
+    </section>
+    <section class="screen-panel"><h2>Конфигурация платформы</h2><p>Размер страницы по умолчанию задаётся в настройке CORE. История хранит значения предыдущих версий.</p><div class="button-row"><a class="button" href="16.4-core.html">Настройки CORE</a><a class="button" href="16.6-history.html">История версий</a></div></section>
+  </main>
+<script src="../site-editor.js"></script>
+<script src="../workspaces.js"></script>
+<script>
+const workspaces = window.AuroraWorkspaces;
+const companies = new Map(workspaces.all().map(company => [company.tenant, company]));
+const active = workspaces.current();
+companies.set(active.tenant, active);
+const table = document.querySelector("#companies");
+for (const company of companies.values()) {
+  const row = table.insertRow();
+  const link = document.createElement("a");
+  link.className = "property-name";
+  link.href = workspaces.url("16.2-company.html", company);
+  link.textContent = company.name;
+  row.insertCell().append(link);
+  row.insertCell().textContent = company.tenant;
+  row.insertCell().textContent = workspaces.modules(company);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>4. Клиенты</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <link rel="stylesheet" href="crm-work.css">
+  <script src="../page-map.js" defer></script>
+  <script src="../page-shell.js" defer></script>
+  <script src="crm-work.js" defer></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="4">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1>4. Клиенты</h1>
+      <p>Покупатели, собственники и контрагенты агентства.</p>
+      <div class="button-row">
+        <a href="4.2-client-create.html" class="button primary">Добавить клиента</a>
+        <a href="4.5-site-inquiry.html" class="button">Заявки с сайта</a>
+        <a href="2.14-matching-clients.html" class="button">Клиенты для нового объекта</a>
+      </div>
+    </header>
+    <section class="screen-panel">
+    <h2>База контактов</h2>
+    <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Контакт</th><th scope="col">Роль</th><th scope="col">Заявка</th><th scope="col">Ответственный</th></tr></thead>
+    <tbody>
+    <tr><td><a href="4.1-client-card.html">Елена Власова</a><span class="subline">Предпочитает Telegram</span></td><td>Покупатель</td><td><a href="4.3-client-request.html">Покупка до 19 млн ₽</a></td><td>Анна Лебедева</td></tr>
+    <tr><td>Иван Ларин<span class="subline">Северный парк</span></td><td>Собственник</td><td>Продажа квартиры</td><td>Анна Лебедева</td></tr>
+    <tr><td>Студия «План»<span class="subline">Подготовка планировок</span></td><td>Контрагент</td><td>—</td><td>Михаил Орлов</td></tr>
+    <tr><td>Инна Маркова<span class="subline">Первичная консультация</span></td><td>Покупатель</td><td>Покупка до 25 млн ₽</td><td>Михаил Орлов</td></tr>
+    </tbody></table></div>
+    </section>
+  </main>
+</body>
+</html>

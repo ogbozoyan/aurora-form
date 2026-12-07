@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1F1A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="qwen-fonts.css">
+<title>Атлас · CRM агентства недвижимости</title>
+
+
+
+
+
+<style>
+:root{--pp:#F4F1EA;--sf:#fff;--s2:#FBF9F4;--ink:#131C26;--i2:#3C4654;--mu:#75796D;--ln:#E4DFD2;--l2:#D4CEBE;--pn:#0B1F1A;--em:#0E6B54;--e2:#17A673;--es:#E3F0E9;--am:#E8A33D;--as:#FBF0DC;--bl:#2E6BFF;--bs:#E7EDFF;--rd:#E5484D;--rs:#FDE8E8;--vi:#A855F7;--cy:#0EA5E9;--sh:0 1px 2px rgba(19,28,38,.05),0 8px 24px -12px rgba(19,28,38,.14);--s3:0 2px 6px rgba(19,28,38,.08),0 24px 48px -16px rgba(19,28,38,.28);--dp:'Unbounded',sans-serif;--bd:'Manrope',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#0E6B54 #EDEAE0}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#EDEAE0}::-webkit-scrollbar-thumb{background:linear-gradient(#12855F,#0B4A3B);border-radius:8px;border:2px solid #EDEAE0}::-webkit-scrollbar-thumb:hover{background:#17A673}
+body{font-family:var(--bd);background:var(--pp);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.locked{overflow:hidden}button{font-family:inherit;font-size:inherit}input,select,textarea{font-family:inherit;font-size:13.5px;color:var(--ink)}a{color:var(--bl);text-decoration:none}svg{display:block}
+:focus-visible{outline:2px solid var(--e2);outline-offset:2px;border-radius:6px}
+#app{display:flex;min-height:100vh}
+#sidebar{width:236px;flex:0 0 236px;background:linear-gradient(178deg,#0B1F1A,#0D2620 60%,#0F2E22);color:#CFE3D8;position:fixed;inset:0 auto 0 0;z-index:60;display:flex;flex-direction:column;overflow-y:auto;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#sidebar::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 0H0V44' fill='none' stroke='%2317A673' stroke-opacity='.09'/%3E%3C/svg%3E")}
+#sidebar::-webkit-scrollbar-track{background:#0B1F1A}#sidebar::-webkit-scrollbar-thumb{border-color:#0B1F1A}
+.logo{display:flex;gap:11px;align-items:center;padding:20px 18px 16px;position:relative}
+.lm{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#17A673,#0E6B54);display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px -4px rgba(23,166,115,.55);flex:0 0 40px}
+.logo b{font-family:var(--dp);font-weight:900;font-size:17px;letter-spacing:.06em;color:#fff;display:block;line-height:1.1}
+.logo span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7FA896;font-weight:600}
+.ns{padding:14px 18px 5px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5E8272;font-weight:700}
+.ni{display:flex;align-items:center;gap:11px;margin:2px 10px;padding:9px 10px;border-radius:10px;color:#B9D2C5;font-weight:600;font-size:13.5px;cursor:pointer;border:1px solid transparent;transition:.18s;position:relative;background:none;width:calc(100% - 20px);text-align:left}
+.ni:hover{background:rgba(23,166,115,.12);color:#fff}
+.ni.on{background:linear-gradient(135deg,rgba(23,166,115,.28),rgba(14,107,84,.22));color:#fff;border-color:rgba(23,166,115,.4)}
+.ni.on::before{content:'';position:absolute;left:-10px;top:20%;bottom:20%;width:3px;border-radius:3px;background:var(--e2)}
+.nb{margin-left:auto;font-size:10.5px;font-weight:800;background:rgba(23,166,115,.3);color:#9FE8C8;padding:1px 7px;border-radius:99px}
+.nb.hot{background:rgba(232,163,61,.25);color:#F5C878}
+.sf{margin-top:auto;padding:14px}
+.su{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(23,166,115,.22);border-radius:12px;padding:10px}
+.su b{color:#fff;font-size:12.5px;display:block;line-height:1.2}.su span{font-size:11px;color:#7FA896}
+.sv{font-size:10px;color:#4E6E5F;text-align:center;padding-top:10px;letter-spacing:.08em}
+.main{flex:1;margin-left:236px;min-width:0;display:flex;flex-direction:column}
+#topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 22px;background:rgba(244,241,234,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.gs{position:relative;flex:1;max-width:480px}
+.gs input{width:100%;padding:9px 12px 9px 36px;border-radius:11px;border:1px solid var(--ln);background:var(--sf)}
+.gs input:focus{border-color:var(--e2);box-shadow:0 0 0 3px rgba(23,166,115,.14);outline:none}
+.gs>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mu)}
+.gs kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--mu);border:1px solid var(--ln);border-radius:5px;padding:1px 6px;background:var(--s2)}
+.sd{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--sf);border:1px solid var(--ln);border-radius:14px;box-shadow:var(--s3);max-height:380px;overflow-y:auto;z-index:80;padding:6px}
+.sg{padding:7px 10px 3px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:800}
+.si{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:9px;cursor:pointer}.si:hover{background:var(--es)}.si small{color:var(--mu);display:block;font-size:11.5px}
+.tr{display:flex;align-items:center;gap:9px;margin-left:auto}
+.rw{display:flex;align-items:center;gap:7px;background:var(--sf);border:1px solid var(--ln);border-radius:11px;padding:4px 6px 4px 10px}
+.rw label{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.rw select{border:none;background:var(--s2);border-radius:8px;padding:5px 8px;font-weight:700;font-size:12.5px;cursor:pointer}
+.ib{width:38px;height:38px;border-radius:11px;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center;cursor:pointer;color:var(--i2);position:relative;transition:.18s;flex:0 0 auto}
+.ib:hover{border-color:var(--e2);color:var(--em);transform:translateY(-1px)}
+.db{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:99px;background:var(--rd);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px;border:2px solid var(--pp)}
+.av{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;flex:0 0 34px}
+.tu{display:flex;align-items:center;gap:9px}.tu b{font-size:12.5px;line-height:1.15;display:block}.tu span{font-size:11px;color:var(--mu)}
+#page{padding:22px;max-width:1560px;width:100%;margin:0 auto;animation:pi .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes pi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stg>*{animation:sin .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes sin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ph{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.ph h1{font-family:var(--dp);font-weight:700;font-size:21px}.ph p{color:var(--mu);font-size:12.5px;margin-top:3px}
+.btn{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px;border-radius:10px;padding:9px 15px;border:1px solid transparent;cursor:pointer;transition:.18s;white-space:nowrap;line-height:1.2}
+.btn:active{transform:scale(.97)}
+.bp{background:linear-gradient(135deg,#12855F,#0E6B54);color:#fff;box-shadow:0 6px 16px -6px rgba(14,107,84,.55)}.bp:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.ba{background:linear-gradient(135deg,#F0B45C,#E8A33D);color:#3D2A08}.ba:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.bg{background:var(--sf);border-color:var(--l2);color:var(--i2)}.bg:hover{border-color:var(--e2);color:var(--em)}
+.bd{background:var(--rs);color:#B3262B;border-color:#F3C2C4}.bd:hover{background:#F9D8D9}
+.bh{background:transparent;color:var(--i2)}.bh:hover{background:rgba(14,107,84,.08);color:var(--em)}
+.bs2{padding:6px 11px;font-size:12px;border-radius:8px}.bx{padding:4px 8px;font-size:11px;border-radius:7px;gap:4px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:6px 13px;border:1px solid var(--l2);background:var(--sf);font-size:12.5px;font-weight:700;cursor:pointer;color:var(--i2);transition:.15s;white-space:nowrap}
+.chip:hover{border-color:var(--e2);color:var(--em)}.chip.on{background:var(--pn);color:#fff;border-color:var(--pn)}
+.cx{opacity:.6;display:grid;place-items:center}.cx:hover{opacity:1;color:var(--rd)}
+.bdg{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:7px;line-height:1.35;white-space:nowrap}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;box-shadow:var(--sh)}
+.ch{display:flex;align-items:center;gap:10px;padding:15px 18px 0;flex-wrap:wrap}.ch h3{font-size:14.5px;font-weight:800}.ch small{color:var(--mu);font-size:11.5px}
+.cb{padding:14px 18px 18px}
+.input{width:100%;padding:8px 11px;border-radius:9px;border:1px solid var(--l2);background:var(--sf);transition:.15s}
+.input:focus{border-color:var(--e2);box-shadow:0 0 0 3px rgba(23,166,115,.13);outline:none}
+textarea.input{resize:vertical;min-height:70px;line-height:1.55}
+.fld{display:flex;flex-direction:column;gap:5px}.fld>label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.hint{font-size:11px;color:var(--mu)}
+.frow{display:grid;gap:12px}.mt{margin-top:12px}.gc2{grid-template-columns:1fr 1fr}.gc3{grid-template-columns:1fr 1fr 1fr}.gc4{grid-template-columns:repeat(4,1fr)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);font-weight:800;text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln)}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover{background:var(--s2)}.clk{cursor:pointer}.selrow{background:var(--es)}
+.mut{color:var(--mu)}.sm{font-size:12px}.xs{font-size:11px}.b{font-weight:800}.mono{font-variant-numeric:tabular-nums}.disp{font-family:var(--dp)}
+.dot{width:9px;height:9px;border-radius:99px;display:inline-block;flex:0 0 9px}
+.cd{display:flex;gap:5px;align-items:center}.cd .dot{width:10px;height:10px;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.th{width:58px;height:44px;border-radius:8px;object-fit:cover;border:1px solid var(--ln);background:var(--s2);flex:0 0 58px;display:grid;place-items:center}
+.empty{padding:30px;text-align:center;color:var(--mu)}.empty svg{margin:0 auto 10px;opacity:.5}
+.hr{height:1px;background:var(--ln);margin:12px 0}.flex{display:flex;align-items:center;gap:8px}.fw{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sp{flex:1}
+.g12{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.check{width:17px;height:17px;accent-color:var(--em);cursor:pointer}
+.sw{position:relative;width:38px;height:22px;flex:0 0 38px;cursor:pointer}.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw i{position:absolute;inset:0;background:#CFC9BA;border-radius:99px;transition:.2s}
+.sw i::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:99px;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw input:checked+i{background:var(--e2)}.sw input:checked+i::after{transform:translateX(16px)}
+.lk{display:inline-flex;align-items:center;gap:5px;color:var(--mu);font-weight:700;background:var(--s2);border:1px dashed var(--l2);padding:3px 9px;border-radius:8px;cursor:not-allowed;font-size:12px}
+.ifl{animation:ihf 1.2s ease}@keyframes ihf{0%{background:#DFF3E8;box-shadow:0 0 0 3px rgba(23,166,115,.35)}100%{background:#fff}}
+.hero{border-radius:18px;padding:24px 26px;color:#EAF6EF;background:linear-gradient(120deg,#0B1F1A,#0E3A2C 55%,#12855F 130%);position:relative;overflow:hidden;box-shadow:var(--s3)}
+.hero::before{content:'';position:absolute;inset:0;opacity:.6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 0H0V44' fill='none' stroke='%2317A673' stroke-opacity='.14'/%3E%3C/svg%3E")}
+.hero::after{content:'';position:absolute;width:420px;height:420px;border-radius:50%;right:-120px;top:-220px;background:radial-gradient(circle,rgba(232,163,61,.32),transparent 65%)}
+.hero>*{position:relative}.hero h2{font-family:var(--dp);font-weight:700;font-size:20px;color:#fff}
+.hd{color:#8FBFA9;font-size:12.5px;margin-top:4px}
+.hs{display:flex;gap:26px;flex-wrap:wrap}.hs b{font-family:var(--dp);font-size:22px;font-weight:700;color:#fff;display:block}.hs span{font-size:11px;color:#8FBFA9;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}.kpis.four{grid-template-columns:repeat(4,1fr)}
+.kpi{padding:16px 17px;position:relative;overflow:hidden}
+.ki{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:10px}
+.kpi b{font-family:var(--dp);font-weight:700;font-size:23px;display:block;line-height:1.15}.kpi span{font-size:11.5px;color:var(--mu);font-weight:700}
+.kt{position:absolute;top:14px;right:14px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px}
+.fr{display:grid;grid-template-columns:118px 1fr 92px;gap:10px;align-items:center;padding:7px 0;font-size:12.5px;font-weight:700}
+.fb{height:26px;border-radius:7px;position:relative;background:var(--s2);overflow:hidden}
+.fb i{position:absolute;inset:0 auto 0 0;border-radius:7px;display:flex;align-items:center;padding-left:9px;color:#fff;font-size:11.5px;font-weight:800;min-width:26px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.cv{font-size:11px;font-weight:800;color:var(--mu);text-align:right}.cv b{color:var(--em)}
+.cr{display:grid;grid-template-columns:110px 44px 44px 76px 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--ln);font-size:12.5px}
+.cr:last-child{border:none}.crh{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);font-weight:800;border-bottom:1px solid var(--ln)}
+.cpb{height:8px;border-radius:99px;background:var(--s2);overflow:hidden}.cpb i{display:block;height:100%;border-radius:99px}
+.lr{display:flex;gap:11px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--ln)}.lr:last-child{border:none}
+.ar{display:grid;grid-template-columns:34px 1fr 90px;gap:10px;align-items:center;padding:8px 0}
+.ab{height:7px;border-radius:99px;background:var(--s2);margin-top:5px;overflow:hidden}.ab i{display:block;height:100%;background:linear-gradient(90deg,#17A673,#0E6B54)}
+.ai{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--ln);font-size:12.5px}.ai:last-child{border:none}
+.ac{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:0 0 28px}
+.tb{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.tb .input{width:auto}.tb .gs{flex:1;min-width:170px;max-width:320px}
+.vc{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.bb{display:flex;gap:9px;align-items:center;background:var(--pn);color:#fff;border-radius:12px;padding:9px 14px;margin-bottom:12px;flex-wrap:wrap}
+.bb b{font-family:var(--dp);font-size:13px}.bb .bg{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.pt{display:flex;gap:11px;align-items:center;min-width:210px}.pt b{font-size:13px;display:block;line-height:1.3}
+.pt small{color:var(--mu);font-size:11.5px;display:block;max-width:270px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dy{font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;background:var(--s2);color:var(--i2)}.dy.hot{background:var(--rs);color:#B3262B}
+.kb{display:flex;gap:13px;overflow-x:auto;padding-bottom:14px;align-items:flex-start}
+.kc{flex:0 0 252px;background:var(--s2);border:1px solid var(--ln);border-radius:14px;display:flex;flex-direction:column;max-height:calc(100vh - 220px)}
+.kh{padding:11px 13px;border-bottom:1px solid var(--ln);border-top:3px solid var(--sc);border-radius:14px 14px 0 0;background:var(--sf)}
+.kh b{font-size:12.5px}.kh small{color:var(--mu);font-size:11px;display:block}
+.kl{padding:9px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:70px}
+.kc.dragover .kl{outline:2px dashed var(--e2);outline-offset:-4px;border-radius:10px;background:var(--es)}
+.kd{background:var(--sf);border:1px solid var(--ln);border-radius:11px;padding:11px;cursor:grab;box-shadow:var(--sh);transition:.15s;border-left:3px solid var(--sc)}
+.kd:hover{transform:translateY(-2px);box-shadow:var(--s3)}.kd.dragging{opacity:.4}
+.kd b{font-size:12.5px;display:block}.kp{font-size:11.5px;color:var(--mu);margin:2px 0 7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kf{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12.5px}
+#drawerRoot{position:fixed;inset:0;z-index:100;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(11,31,26,.45);backdrop-filter:blur(2px);opacity:0;transition:.25s;pointer-events:auto}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:min(740px,100%);background:var(--pp);box-shadow:-24px 0 64px rgba(11,31,26,.3);transform:translateX(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;pointer-events:auto}
+#drawerRoot.open .scrim{opacity:1}#drawerRoot.open .drawer{transform:none}
+.dh{padding:16px 20px 0;background:var(--sf);border-bottom:1px solid var(--ln)}
+.dh .t{display:flex;gap:12px;align-items:flex-start}.dh h2{font-size:16.5px;font-weight:800;line-height:1.3}.sub{color:var(--mu);font-size:12px;margin-top:2px}
+.tabs{display:flex;gap:2px;margin-top:12px;overflow-x:auto}
+.tab{padding:9px 13px;font-size:12.5px;font-weight:700;color:var(--mu);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tab:hover{color:var(--em)}.tab.on{color:var(--em);border-bottom-color:var(--e2)}
+.drb{flex:1;overflow-y:auto;padding:18px 20px}
+.df{padding:12px 20px;background:var(--sf);border-top:1px solid var(--ln);display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.sect{margin-bottom:18px}.sect>h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--em);font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.inh{background:linear-gradient(135deg,var(--es),#F0F7EF);border:1px solid #CBE3D4;border-radius:12px;padding:12px 14px;font-size:12px}
+.ih2{display:flex;gap:7px;align-items:center;font-weight:800;color:var(--em);margin-bottom:7px;flex-wrap:wrap}
+.it{display:flex;gap:6px;flex-wrap:wrap}.it span{background:#fff;border:1px solid #CBE3D4;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:700;color:var(--i2)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:11px}
+.pc{border-radius:12px;overflow:hidden;border:1px solid var(--ln);background:var(--sf);cursor:grab;transition:.15s;position:relative}
+.pc:hover{box-shadow:var(--s3);transform:translateY(-2px)}.pc.dragging{opacity:.35}.pc.dragover{outline:2px dashed var(--e2);outline-offset:2px}
+.pc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pb{position:absolute;top:7px;left:7px;right:7px;display:flex;gap:4px;flex-wrap:wrap}
+.pf{display:flex;gap:3px;padding:6px;justify-content:flex-end;background:var(--sf)}
+.pr{position:absolute;bottom:40px;right:7px;font-size:9.5px;font-weight:800;background:rgba(11,31,26,.72);color:#fff;padding:1px 6px;border-radius:5px}
+.pm{width:26px;height:26px;border-radius:7px;border:1px solid var(--ln);background:var(--s2);display:grid;place-items:center;cursor:pointer;color:var(--i2);flex:0 0 26px}
+.pm:hover{color:var(--em);border-color:var(--e2)}.pm.on{background:var(--as);color:#B07514;border-color:#EDD3A4}.pm.del:hover{color:var(--rd);border-color:var(--rd)}
+.cc{border:1px solid var(--ln);border-radius:13px;background:var(--sf);padding:14px;margin-bottom:11px;border-left:4px solid var(--cc)}
+.cch{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.cch b{font-size:13.5px}
+.knd{font-size:10px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:5px;background:var(--s2);color:var(--mu)}
+.cst{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:9px;margin-top:11px}
+.cer{margin-top:10px;background:var(--rs);border:1px solid #F3C2C4;color:#9C2226;border-radius:9px;padding:8px 11px;font-size:12px;display:flex;gap:8px}
+.clk2{margin-top:9px;font-size:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.vi{display:flex;gap:9px;padding:9px 11px;border-radius:10px;margin-bottom:7px;font-size:12.5px;border:1px solid}
+.vi.err{background:var(--rs);border-color:#F3C2C4;color:#8E2024}.vi.warn{background:var(--as);border-color:#EDD3A4;color:#7A5210}.vi.ok{background:var(--es);border-color:#CBE3D4;color:#0B5B44}
+.vch{margin-left:auto;font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;background:rgba(255,255,255,.75);white-space:nowrap;height:fit-content}
+.sb2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sb2 pre{background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:11px;font-size:11.5px;white-space:pre-wrap;font-family:var(--bd);max-height:150px;overflow-y:auto}
+.sb2 pre.after{background:var(--es);border-color:#CBE3D4}
+#modalRoot{position:fixed;inset:0;z-index:120;display:none;align-items:flex-start;justify-content:center;padding:5vh 16px 16px;overflow-y:auto}
+#modalRoot.open{display:flex}#modalRoot .scrim{position:fixed}
+.modal{position:relative;background:var(--pp);border-radius:18px;box-shadow:var(--s3);width:100%;max-width:620px;animation:mi .3s cubic-bezier(.2,.8,.2,1);border:1px solid var(--ln)}
+.modal.wide{max-width:920px}@keyframes mi{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+.mh{display:flex;align-items:center;gap:10px;padding:17px 20px;border-bottom:1px solid var(--ln);background:var(--sf);border-radius:18px 18px 0 0;position:sticky;top:0;z-index:2}.mh h3{font-size:15.5px;font-weight:800;flex:1}
+.mb{padding:18px 20px;max-height:70vh;overflow-y:auto}
+.mf{padding:13px 20px;border-top:1px solid var(--ln);display:flex;gap:9px;justify-content:flex-end;background:var(--sf);border-radius:0 0 18px 18px;flex-wrap:wrap}
+.xp{background:var(--pn);color:#A9D8C2;border-radius:12px;padding:16px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.6;overflow:auto;max-height:420px;white-space:pre}
+.xp .tg{color:#6FC7F5}
+#toasts{position:fixed;bottom:18px;right:18px;z-index:200;display:flex;flex-direction:column;gap:9px;max-width:min(400px,calc(100vw - 32px))}
+.toast{background:var(--pn);color:#EAF6EF;border-radius:13px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:var(--s3);animation:pi .3s;border:1px solid rgba(23,166,115,.35);font-size:13px;font-weight:600}
+.toast.out{opacity:0;transform:translateX(30px);transition:.25s}
+.tic{flex:0 0 26px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center}
+.tu2{margin-left:auto;background:rgba(232,163,61,.2);color:#F5C878;border:1px solid rgba(232,163,61,.4);border-radius:8px;padding:5px 11px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap}
+.cw{overflow-x:auto;border:1px solid var(--ln);border-radius:14px;background:var(--sf)}
+.cal{display:grid;grid-template-columns:56px repeat(7,minmax(118px,1fr));min-width:900px}
+.cdh{padding:9px 8px;text-align:center;border-bottom:1px solid var(--ln);border-left:1px solid var(--ln);font-size:11.5px;font-weight:800;background:var(--s2)}
+.cdh.today{background:var(--es);color:var(--em)}.cdh small{display:block;color:var(--mu);font-weight:700;font-size:10px;text-transform:uppercase}
+.ct{border-bottom:1px dashed var(--ln);height:54px;font-size:10.5px;color:var(--mu);text-align:right;padding:2px 7px 0 0;font-weight:700}
+.ccl{border-left:1px solid var(--ln);border-bottom:1px dashed var(--ln);height:54px;cursor:pointer}.ccl:hover{background:var(--es)}
+.cdy{position:relative;border-left:1px solid var(--ln)}
+.cev{position:absolute;left:3px;right:3px;border-radius:8px;padding:5px 7px;font-size:10.5px;line-height:1.3;overflow:hidden;cursor:pointer;color:#fff;font-weight:700;border-left:3px solid rgba(255,255,255,.5);z-index:2}
+.cev:hover{transform:scale(1.03);z-index:5}.cev small{display:block;font-weight:600;opacity:.85;font-size:9.5px}
+.nl{position:absolute;left:0;right:0;height:2px;background:var(--rd);z-index:3;pointer-events:none}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:15px}
+.cth{display:flex;gap:6px;margin:10px 0}.cth img{width:56px;height:42px;border-radius:8px;object-fit:cover;border:1px solid var(--ln)}
+.lnk{display:flex;gap:7px;align-items:center;background:var(--s2);border:1px dashed var(--l2);border-radius:9px;padding:7px 10px;font-size:11.5px;color:var(--em);font-weight:700;overflow:hidden}
+.lnk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.pub{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--ln)}
+.puh{background:linear-gradient(120deg,var(--pn),#12855F);color:#fff;padding:18px 20px;display:flex;gap:12px;align-items:center}
+.puh b{font-family:var(--dp);font-size:14px;display:block}.puh span{font-size:11.5px;color:#9FD8BE}
+.puc{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:16px}
+.pcard{border:1px solid var(--ln);border-radius:13px;overflow:hidden}.pcard img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pcb{padding:11px 13px}.pcb b{font-size:13px}.pp2{font-family:var(--dp);font-size:14px;font-weight:700;color:var(--em);margin:3px 0}
+.vb{display:inline-flex;gap:5px;align-items:center;border-radius:99px;border:1px solid var(--l2);background:#fff;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;color:var(--i2)}
+.vb.like.on{background:var(--es);border-color:var(--e2);color:var(--em)}.vb.dis.on{background:var(--rs);border-color:var(--rd);color:#B3262B}
+.cmt{background:var(--s2);border-radius:9px;padding:7px 10px;font-size:12px;margin-top:6px}.cmt small{color:var(--mu);font-size:10.5px;display:block}
+.pi2{display:flex;gap:13px;padding:14px 16px;border-bottom:1px solid var(--ln);align-items:flex-start;flex-wrap:wrap}.pi2:last-child{border:none}.pi2:hover{background:var(--s2)}
+.src{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:6px;color:#fff;height:fit-content}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:15px}
+.dt{padding:18px;cursor:pointer;transition:.18s}.dt:hover{transform:translateY(-3px);box-shadow:var(--s3);border-color:var(--e2)}
+.dic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}.dt b{font-size:14px;display:block;margin-bottom:4px}.dt p{font-size:12px;color:var(--mu)}
+.paper{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:32px 36px;font-size:12.5px;line-height:1.65;box-shadow:var(--sh)}
+.paper h4{text-align:center;font-size:15px;margin:14px 0 4px;text-transform:uppercase}
+.pdt{display:flex;justify-content:space-between;color:var(--mu);font-size:11.5px;margin-bottom:16px}
+.paper p{margin-bottom:9px;text-align:justify}.req{font-size:10.5px;color:var(--mu);border-top:1px solid var(--ln);padding-top:10px;margin-bottom:14px}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px;font-size:11.5px}.line{border-bottom:1px solid #999;height:26px;margin-bottom:4px}
+.spin{animation:spn 1s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
+.rb td,.rb th{text-align:center}.rb td:first-child,.rb th:first-child{text-align:left}.cur{background:var(--es)}
+.spi{width:56px;padding:5px 7px;border-radius:7px;border:1px solid var(--l2);text-align:center;font-weight:700}.spi.bad{border-color:var(--rd);background:var(--rs)}
+.mi2{width:110px;padding:6px 9px;border-radius:8px;border:1px solid var(--l2);font-weight:700;text-align:right}
+.sr{display:grid;grid-template-columns:26px 1fr 1fr 96px 30px;gap:8px;align-items:center;margin-bottom:8px}
+.sbar{height:12px;border-radius:99px;background:var(--s2);overflow:hidden;display:flex;margin:8px 0}.sbar i{height:100%}
+.mr{display:flex;gap:11px;align-items:center;padding:10px;border:1px solid var(--ln);border-radius:12px;margin-bottom:9px;background:var(--sf)}.mr:hover{border-color:var(--e2)}
+.scb{width:64px;height:7px;border-radius:99px;background:var(--s2);overflow:hidden}.scb i{display:block;height:100%;background:linear-gradient(90deg,#E8A33D,#17A673)}
+.reas{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.reas span{font-size:10px;font-weight:800;background:var(--es);color:var(--em);padding:1px 7px;border-radius:5px}
+.ci{display:flex;gap:11px;padding:10px 0;border-bottom:1px dashed var(--ln)}
+.cic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:0 0 32px}
+.bub{background:var(--sf);border:1px solid var(--ln);border-radius:11px;padding:8px 12px;font-size:12.5px;flex:1}.ci.out .bub{background:var(--es);border-color:#CBE3D4}
+.np{position:fixed;top:62px;right:18px;width:min(380px,calc(100vw - 24px));background:var(--sf);border:1px solid var(--ln);border-radius:16px;box-shadow:var(--s3);z-index:90;max-height:70vh;display:flex;flex-direction:column}
+.nh{display:flex;align-items:center;padding:13px 16px;border-bottom:1px solid var(--ln)}.nbb{overflow-y:auto;padding:6px}
+.nit{display:flex;gap:10px;padding:10px;border-radius:11px;cursor:pointer}.nit:hover{background:var(--s2)}.nit.unread{background:var(--es)}
+.nit p{font-size:12.5px;font-weight:600;line-height:1.4}.nit small{color:var(--mu);font-size:11px}
+#mobilenav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:70;background:rgba(11,31,26,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(23,166,115,.3);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.mn{display:flex;justify-content:space-around}
+.mni{display:flex;flex-direction:column;align-items:center;gap:2px;color:#8FBFA9;font-size:9.5px;font-weight:700;padding:5px 10px;border-radius:10px;background:none;border:none;cursor:pointer}.mni.on{color:#fff;background:rgba(23,166,115,.25)}
+#menuBtn,.sbc{display:none}
+.trunc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+@media(max-width:1240px){.kpis{grid-template-columns:repeat(3,1fr)}.kpis.four{grid-template-columns:repeat(2,1fr)}.g12>*{grid-column:span 12!important}.gc4{grid-template-columns:1fr 1fr}}
+@media(max-width:1100px){#sidebar{transform:translateX(-102%)}#sidebar.open{transform:none;box-shadow:var(--s3)}.main{margin-left:0}#menuBtn{display:grid}.sbc{display:grid;position:absolute;top:14px;right:12px;z-index:5}}
+@media(max-width:780px){#page{padding:14px 12px 90px}#mobilenav{display:block}.tu b,.tu span,.rw label,.gs kbd{display:none}.rw{padding:3px 4px}#topbar{padding:8px 12px;gap:8px}
+.kpis,.kpis.four{grid-template-columns:1fr 1fr;gap:10px}.kpi b{font-size:18px}.gc2,.gc3,.cst,.sb2,.puc{grid-template-columns:1fr}
+.hero{padding:18px}.hs{gap:16px}.ph h1{font-size:17px}
+.tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+.tbl tr{border:1px solid var(--ln);border-radius:12px;margin-bottom:10px;padding:8px;background:var(--sf)}
+.tbl td{border:none;padding:5px 8px}.hidem{display:none}.drawer{width:100%}.mb{max-height:62vh}.paper{padding:20px}
+.fr{grid-template-columns:86px 1fr 64px}.cr{grid-template-columns:92px 34px 34px 64px 1fr;font-size:11.5px}
+.sr{grid-template-columns:20px 1fr 1fr 70px 26px}#toasts{bottom:76px}}
+</style>
+</head>
+<body>
+<div id="app"><aside id="sidebar"></aside><div class="main"><header id="topbar"></header><main id="page"></main></div></div>
+<nav id="mobilenav"></nav><div id="drawerRoot"></div><div id="modalRoot"></div><div id="toasts"></div>
+<input type="file" id="photoInput" accept="image/*" multiple hidden>
+<script>
+'use strict';
+const DT={sale:{name:'Продажа',suf:'Sale',unit:'₽',short:'Продажа'},rent:{name:'Долгосрочная аренда',suf:'Rent',unit:'₽/мес',short:'Аренда'},daily:{name:'Посуточная аренда',suf:'DailyRent',unit:'₽/сут',short:'Посуточно'}};
+const CG={'Жилая':{flat:'Квартира',newBuildingFlat:'Новостройка',room:'Комната',flatShare:'Доля',bed:'Койко-место'},'Загородная':{house:'Дом/дача',cottage:'Коттедж',townhouse:'Таунхаус',land:'Участок',houseShare:'Часть дома'},'Коммерческая':{office:'Офис',warehouse:'Склад',shoppingArea:'Торговая площадь',freeAppointmentObject:'ПСН',building:'Здание',industry:'Производство',garage:'Гараж',commercialLand:'Коммерческая земля'}};
+const CATS={};Object.values(CG).forEach(g=>Object.assign(CATS,g));
+const COMMERCIAL=Object.keys(CG['Коммерческая']);
+const EM='#0E6B54',E2='#17A673',AM='#E8A33D',BL='#2E6BFF',RD='#E5484D',VI='#A855F7',CY='#0EA5E9',LI='#7CB518',MU='#75796D',MG='#D946EF';
+const CH={site:{name:'Собственный сайт',color:E2,kind:'API'},cian:{name:'Циан',color:BL,kind:'XML'},avito:{name:'Авито',color:VI,kind:'XML'},domclick:{name:'Домклик',color:LI,kind:'XML'}};
+const STAGES=[{id:'lead',name:'Новый лид',c:BL},{id:'match',name:'Подбор',c:CY},{id:'show',name:'Показ',c:VI},{id:'deposit',name:'Бронь/Аванс',c:AM},{id:'deal',name:'Сделка',c:E2},{id:'closed',name:'Закрыто',c:EM}];
+const PERM={admin:{phone:1,export:1,finance:1,publish:1,del:1,roles:1},agent:{phone:1,export:0,finance:0,publish:1,del:1,roles:0},intern:{phone:0,export:0,finance:0,publish:0,del:0,roles:0}};
+const PN={phone:'Телефоны собственников',export:'Массовый экспорт базы',finance:'Финансы и сплиты',publish:'Публикация на площадки',del:'Удаление записей',roles:'Управление ролями'};
+const RN={admin:'Директор',agent:'Агент',intern:'Стажёр'},RU={admin:'u1',agent:'u2',intern:'u4'};
+const AG={name:'ООО «Атлас Недвижимость»',inn:'7714396512',ogrn:'1177746372145',addr:'Москва, ул. Лесная, 7, оф. 412',bank:'р/с 40702810100000012345, Альфа-Банк, БИК 044525593',dir:'Штерн В. А.',phone:'+7 495 120-33-07'};
+const NOW=new Date(),MO=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],MS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>new Intl.NumberFormat('ru-RU').format(Math.round(+n||0)),money=n=>num(n)+' ₽';
+const shortM=n=>n>=1e6?(n/1e6).toFixed(n%1e6?1:0)+' млн':n>=1e3?Math.round(n/1e3)+' тыс':String(Math.round(n));
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const daysAgo=n=>{const d=new Date(NOW);d.setDate(d.getDate()-n);return d};
+const fmtD=s=>{const d=new Date(s);return d.getDate()+' '+MS[d.getMonth()]};
+const fmtDT=s=>fmtD(s)+', '+pad(new Date(s).getHours())+':'+pad(new Date(s).getMinutes());
+const fmtFull=s=>{const d=new Date(s);return d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear()+' г.'};
+const agoDays=s=>Math.max(0,Math.floor((NOW-new Date(s))/864e5));
+const agoTxt=s=>{const m=Math.max(0,Math.floor((NOW-new Date(s))/6e4));return m<60?m+' мин назад':m<1440?Math.floor(m/60)+' ч назад':Math.floor(m/1440)+' дн назад'};
+const ini=n=>String(n).replace(/[«»"']/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+const AVC=[EM,BL,VI,AM,CY,MG,LI],avc=id=>AVC[String(id).split('').reduce((a,c)=>a+c.charCodeAt(0),0)%7];
+const av=(n,id,z)=>{z=z||34;return '<div class=av style="background:'+avc(id)+';width:'+z+'px;height:'+z+'px;flex-basis:'+z+'px;font-size:'+(z*.34)+'px">'+esc(ini(n))+'</div>'};
+const B=(t,c)=>'<span class=bdg style="background:'+c+'1a;color:'+c+'">'+t+'</span>';
+const F=(l,c,h)=>'<div class=fld><label>'+l+'</label>'+c+(h?'<span class=hint>'+h+'</span>':'')+'</div>';
+const IN=(n,v,t,x,id)=>'<input class=input data-f='+n+(id?' id='+id:'')+' value="'+esc(v)+'"'+(t?' type='+t:'')+(x||'')+'>';
+const SL=(n,o,cur,x,id)=>'<select class=input data-f='+n+(id?' id='+id:'')+(x||'')+'>'+o.map(p=>'<option value="'+p[0]+'"'+(cur===p[0]?' selected':'')+'>'+esc(p[1])+'</option>').join('')+'</select>';
+const O=o=>Object.keys(o).map(k=>[k,o[k]]);
+const SEC=(i,t,b)=>'<div class=sect><h4>'+ic(i,13)+' '+t+'</h4>'+b+'</div>';
+const R=(c,mt)=>'<div class="frow gc'+c.length+(mt?' mt':'')+'">'+c.join('')+'</div>';
+const BT=(a,t,i,c,d)=>'<button class="btn '+(c||'bg')+'" data-act='+a+(d||'')+'>'+(i?ic(i,14):'')+t+'</button>';
+const CARD=(h,b,st)=>'<div class=card'+(st?' style="'+st+'"':'')+'>'+(h?'<div class=ch>'+h+'</div>':'')+'<div class=cb>'+b+'</div></div>';
+const TH=p=>p&&p.photos[0]?'<img class=th src="'+(p.photos.find(x=>x.isDefault)||p.photos[0]).url+'">':'<div class="th mut">'+ic('image',17)+'</div>';
+const EMP=(i,t)=>'<div class=empty>'+ic(i,28)+'<p>'+t+'</p></div>';
+function download(n,c,m){const b=new Blob([c],{type:(m||'text/plain')+';charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)}
+function copyTxt(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Скопировано','ok')).catch(()=>fcopy(t));else fcopy(t)}
+function fcopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();toast('Скопировано','ok')}
+function svgU(s){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">'+s+'</svg>')}
+const gr=(i,a,b)=>'<linearGradient id="'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>';
+const DEFS='<defs>'+gr('a','#F5F0E4','#E4DAC6')+gr('b','#BFE0EF','#EDE8D8')+gr('c','#D9C6A5','#BFA478')+gr('d','#1B2A4A','#E8956B')+gr('e','#8FBF74','#5E9450')+gr('f','#C9CDD2','#9AA1A9')+'</defs>';
+const SV=ops=>svgU(DEFS+ops.map(o=>{const t=o[0];
+return t==='r'?'<rect x="'+o[1]+'" y="'+o[2]+'" width="'+o[3]+'" height="'+o[4]+'" fill="'+o[5]+'"'+(o[6]?' rx="'+o[6]+'"':'')+'/>':
+t==='c'?'<circle cx="'+o[1]+'" cy="'+o[2]+'" r="'+o[3]+'" fill="'+o[4]+'"'+(o[5]?' opacity="'+o[5]+'"':'')+'/>':
+t==='e'?'<ellipse cx="'+o[1]+'" cy="'+o[2]+'" rx="'+o[3]+'" ry="'+o[4]+'" fill="'+o[5]+'"/>':
+t==='p'?'<path d="'+o[1]+'" fill="'+(o[2]||'none')+'"'+(o[3]?' stroke="'+o[3]+'" stroke-width="'+(o[4]||3)+'"'+(o[5]?' stroke-dasharray="12 9"':''):'')+'/>':''}).join(''));
+const flat=a=>a.reduce((s,x)=>s.concat(Array.isArray(x[0])?flat(x):[x]),[]);
+const pine=(x,y,s)=>[['p','M'+x+' '+y+'l'+18*s+' '+-46*s+'l'+18*s+' '+46*s+'z','#1E5B45'],['p','M'+(x+4*s)+' '+(y-22*s)+'l'+14*s+' '+-38*s+'l'+14*s+' '+38*s+'z','#2E7D5B']];
+const wg=(x,y,w,h,c,r,sd)=>{const a=[],cw=w/c,ch=h/r;for(let i=0;i<c;i++)for(let j=0;j<r;j++)a.push(['r',+(x+i*cw+cw*.2).toFixed(0),+(y+j*ch+ch*.2).toFixed(0),+(cw*.6).toFixed(0),+(ch*.6).toFixed(0),(i*7+j*13+sd)%5<2?'#FFC96B':'#31465F',2]);return a};
+const ART={};
+ART.living=SV(flat([['r',0,0,800,430,'url(#a)'],['r',0,430,800,170,'url(#c)'],['p','M0 480h800M0 540h800',null,'#B29873',2],['r',440,55,310,340,'#2E3A46',6],['r',452,67,286,316,'url(#b)'],[0,1,2,3,4].map(i=>['r',470+i*54,150+(i%3)*46,34,233-(i%3)*46,'#8FA6B8']),['c',700,110,24,'#F7D98B'],['r',590,67,8,316,'#2E3A46'],['e',330,540,240,44,'#CDC3AC'],['r',120,330,330,120,'#5E8F7C',22],['r',132,290,306,70,'#6FA28D',18],[0,1,2].map(i=>['r',140+i*100,300,90,52,'#87B49E',12]),['e',565,505,70,19,'#8A6F4D'],['r',60,120,70,90,'#fff',4],['p','M70 185l20-28 14 16 12-20 16 32z','#5E8F7C'],['r',700,410,34,46,'#B4593F',6],['p','M717 410C700 370 690 350 705 320M717 410C730 372 745 355 733 322',null,'#2E7D5B',9],['r',30,250,6,200,'#3E4A5A'],['p','M10 250h46l-10-36h-26z','#E8A33D']]));
+ART.bedroom=SV(flat([['r',0,0,800,440,'url(#a)'],['r',0,440,800,160,'#C9B18C'],['r',60,70,220,300,'#2E3A46',6],['r',72,82,196,276,'url(#b)'],['c',220,130,22,'#F7D98B'],['p','M40 60q30 160 0 320h40q-20-160 0-320z','#D9CBB4'],['p','M300 60q-30 160 0 320h-40q20-160 0-320z','#D9CBB4'],['r',360,200,330,90,'#8A6F4D',10],['r',350,280,350,130,'#F6F1E6',14],['r',350,336,350,74,'#DDD0B8',12],['r',380,240,120,52,'#fff',12],['r',520,240,120,52,'#fff',12],['r',300,330,52,80,'#8A6F4D',6],['r',698,330,52,80,'#8A6F4D',6],['c',326,316,12,'#F7D98B'],['c',724,316,12,'#F7D98B'],['r',512,0,4,90,'#3E4A5A'],['c',514,104,18,'#E8A33D'],['c',514,104,34,'#F7D98B',.3],['e',520,540,230,38,'#B7A283']]));
+ART.newbuild=SV(flat([['r',0,0,800,600,'url(#d)'],['c',660,90,28,'#F4EAD8'],['r',70,160,180,330,'#22344E'],wg(70,160,180,330,5,11,1),['r',300,90,210,400,'#2A3E5C'],wg(300,90,210,400,6,13,3),['r',560,200,170,290,'#1E2F47'],wg(560,200,170,290,5,9,2),['r',0,490,800,110,'#1C4030'],['p','M0 545q200-34 400 0t400 0',null,'#D9C6A5',16],pine(120,530,1.1),pine(620,540,1.3),['c',420,520,24,'#2E7D5B'],['r',398,470,6,50,'#3E4A5A'],['c',401,466,9,'#FFC96B'],['c',401,466,20,'#FFC96B',.25]]));
+ART.house=SV(flat([['r',0,0,800,600,'url(#b)'],['c',120,100,36,'#F7D98B'],pine(30,340,1.6),pine(640,345,1.7),pine(710,355,1.4),['r',0,420,800,180,'url(#e)'],['r',230,240,340,200,'#B4593F'],['p','M230 290h340M230 350h340',null,'#9A4A34',2],['p','M210 245L400 130l190 115z','#3E4A5A'],['r',470,150,26,60,'#9A4A34'],['r',270,280,70,70,'#FFC96B',4],['r',460,280,70,70,'#FFC96B',4],['r',365,340,70,100,'#5C4632',4],['r',355,330,90,12,'#3E4A5A'],['p','M365 440q-10 60-60 130h110q-30-70-20-130z','#D9C6A5'],['c',200,430,26,'#2E7D5B'],['c',610,435,30,'#2E7D5B']]));
+ART.townhouse=SV(flat([['r',0,0,800,600,'url(#b)'],['r',0,460,800,140,'#8FAF7A'],[0,1,2,3].map(i=>{const x=60+i*180;return [['r',x,180,170,280,['#B4593F','#E8E2D4','#8A9BA8','#B4593F'][i]],['r',x-6,168,182,16,'#3E4A5A'],['r',x+22,210,56,70,'#BFE0EF',3],['r',x+94,210,56,70,'#BFE0EF',3],['r',x+22,310,56,70,'#FFC96B',3],['r',x+96,330,52,130,['#0E6B54','#E8A33D','#2E6BFF','#A855F7'][i],3],['r',x+14,440,70,20,'#2E7D5B',6]]}),['c',40,430,30,'#D98E3B'],['c',770,420,34,'#D98E3B'],['p','M0 505h800',null,'#D9C6A5',26]]));
+ART.office=SV(flat([['r',0,0,800,600,'#EDEAE2'],['r',0,40,800,330,'url(#b)'],[0,1,2,3,4,5,6].map(i=>['r',60+i*100,90+(i%3)*50,54,280-(i%3)*50,'#7C93A8']),['p','M0 40h800M0 370h800M133 40v330M400 40v330M666 40v330',null,'#3E4A5A',10],['r',0,370,800,230,'url(#f)'],[0,1].map(r=>[0,1,2,3].map(c=>{const x=70+c*185,y=410+r*80;return [['r',x,y,130,12,'#F6F4EE',4],['r',x+8,y+12,8,34,'#8A8F96'],['r',x+114,y+12,8,34,'#8A8F96'],['r',x+40,y-24,44,26,'#2E3A46',3],['r',x+48,y+26,34,26,'#3E4A5A',8]]})),['r',0,0,800,40,'#DDD8CC'],['p','M100 20h130M340 20h130M580 20h130',null,'#F7D98B',6],['r',720,330,30,42,'#B4593F',5]]));
+ART.warehouse=SV(flat([['r',0,0,800,600,'#D5D1C6'],['p','M0 600L200 300h400l200 300z','url(#f)'],['r',200,140,400,160,'#CFCBC0'],[0,1,2].map(i=>{const x=236+i*128;return [['r',x,176,92,124,'#8A9BA8',4],['p','M'+x+' 215h92M'+x+' 255h92',null,'#7A8B98',4],['r',x,168,92,10,'#E8A33D']]}),['p','M120 600L260 140M680 600L540 140',null,'#9AA0A8',10],['p','M240 120L120 30M400 112V20M560 120L680 30',null,'#F7F3E4',7],['p','M310 600L370 300M490 600L430 300',null,'#E8A33D',5],['r',200,132,400,10,'#3E4A5A']]));
+ART.land=SV(flat([['r',0,0,800,240,'url(#b)'],['c',640,80,32,'#F7D98B'],[0,1,2,3,4,5,6,7,8,9,10].map(i=>pine(i*76-20,235,1+(i%3)*.25)),['r',0,230,800,370,'url(#e)'],['p','M0 300h800M0 400h800M0 500h800',null,'#A8CE90',22],['p','M120 300L660 280l60 240-640 25z',null,'#F6F1E6',4,1],[[120,300],[660,280],[720,520],[80,545]].map(p=>[['r',p[0]-5,p[1]-26,10,30,'#8A6F4D'],['r',p[0]-5,p[1]-26,10,8,'#E5484D']]),['p','M0 580q200-30 380-120 60-30 90-80',null,'#D9C6A5',30]]));
+ART.plan=SV([['r',0,0,800,600,'#FDFCF9'],['p','M100 80h600v440H100zM400 80v180M400 340v180M100 300h210M400 300h160M620 300h80',null,'#2A3138',10],['r',130,110,150,90,'#EFEAE0',6],['r',138,118,40,30,'#fff',5],['r',184,118,40,30,'#fff',5],['r',130,340,60,140,'#EFEAE0',8],['r',190,420,120,60,'#EFEAE0',8],['c',250,370,26,'#fff'],['p','M430 110h240v50H430z','#EFEAE0','#5A6470',3],['c',470,135,14,'#fff'],['r',430,340,120,60,'#EFEAE0',12],['r',600,440,70,50,'#EFEAE0',8],['p','M100 555h600M100 548v14M700 548v14M60 80v440M53 80h14M53 520h14',null,'#8A94A0',2]]);
+const POOL=['living','bedroom','newbuild','house','townhouse','office','warehouse','land'];
+function ph(s){const k=String(s).replace(/[*#!~]/g,''),low=String(s).includes('~');return{id:'ph'+Math.random().toString(36).slice(2,9),url:ART[k],key:k,w:low?480:1600,h:low?640:1067,isDefault:String(s).includes('*'),isLayout:String(s).includes('#'),watermark:String(s).includes('!'),hash:k}}
+function inhOf(l,hid){if(!l)return null;const h=l.houses?l.houses.find(x=>x.id===hid):null;return{address:l.address+(h?', '+h.name.toLowerCase():''),lat:l.lat,lng:l.lng,metro:l.metro,year:h?h.year:l.year||0,floorsTotal:h?h.floors:l.floors||0,houseType:h?h.houseType:l.houseType||'',parking:l.parking||'',infra:l.infra||'',bclass:l.bclass||''}}
+const KN={JK:'ЖК (JKSchema)',BSC:'БЦ/ТЦ (BusinessShoppingCenter)',KP:'Коттеджный посёлок (KP)',BUILDING:'Отдельное здание (Building)'};
+function chUrl(k,p){const n=parseInt(p.id.replace(/\D/g,''))||1;return k==='site'?'https://atlas.estate/lot/'+(10240+n):k==='cian'?'https://www.cian.ru/'+(p.dealType==='sale'?'sale':'rent')+'/'+p.category+'/'+(2942e5+n*137)+'/':k==='avito'?'https://www.avito.ru/moskva/nedvizhimost/'+(10293e5+n*53):'https://domclick.ru/card/'+p.dealType+'__'+p.category+'__'+(10240+n)}
+function mkch(spec,promo,err){const o={};Object.keys(CH).forEach(k=>{const v=(spec||{})[k]||0,pr=(promo||{})[k];o[k]={enabled:v===1||v===2,status:v===1?'published':v===2?'error':v===3?'removed':'draft',url:null,error:v===2?(err||{})[k]||'Ошибка модерации':null,promo:pr?pr[0]:'standard',title:pr?pr[1]||'':'',bid:pr?pr[2]||0:0,dailyLimit:pr?pr[3]||0:0,publishedAt:null}});return o}
+function seed(){
+const users=[{id:'u1',name:'Виктория Штерн',role:'admin',dept:'Руководство'},{id:'u2',name:'Артём Волков',role:'agent',dept:'Отдел продаж'},{id:'u3',name:'Дарья Ким',role:'agent',dept:'Отдел аренды'},{id:'u4',name:'Никита Ершов',role:'intern',dept:'Отдел продаж'},{id:'u5',name:'Роман Ганин',role:'agent',dept:'Коммерческий отдел'}];
+const locs=[
+{id:'l1',kind:'JK',name:'ЖК «Северный парк»',address:'Москва, Ленинградское ш., 25',lat:55.8382,lng:37.487,metro:'Водный стадион · 7 мин',parking:'Подземный паркинг',infra:'Школа, детсад, парк, набережная',houses:[{id:'h1',name:'Корпус 1',year:2019,floors:24,houseType:'Монолит'},{id:'h2',name:'Корпус 2',year:2021,floors:26,houseType:'Монолит-кирпич'},{id:'h3',name:'Корпус 3',year:2023,floors:18,houseType:'Монолит'}]},
+{id:'l2',kind:'BSC',name:'БЦ «Меркурий Тауэр»',bclass:'A',address:'Москва, Пресненская наб., 10',lat:55.7503,lng:37.539,metro:'Выставочная · 4 мин',year:2018,floors:32,houseType:'Монолит-стекло',parking:'Подземный, 450 м/м',infra:'Рестораны, фитнес, консьерж'},
+{id:'l3',kind:'KP',name:'КП «Лесная гавань»',address:'МО, Одинцовский р-н, д. Лапино',lat:55.6521,lng:36.9822,metro:'—',year:2016,floors:3,houseType:'Кирпич',parking:'Гостевой + 2 м/м',infra:'Охрана 24/7, лес, озеро'},
+{id:'l4',kind:'BUILDING',name:'СК «Юг Логистик»',address:'МО, Домодедово, промзона 4',lat:55.4103,lng:37.9024,metro:'—',year:2012,floors:2,houseType:'Сэндвич-панели',parking:'Грузовой двор',infra:'КПП, весовая, ж/д ветка'},
+{id:'l5',kind:'JK',name:'ЖК «Ривер Хаус»',address:'Москва, наб. Марка Шагала, 5',lat:55.6923,lng:37.6577,metro:'Технопарк · 12 мин',parking:'Подземный паркинг',infra:'Набережная, школа, ритейл',houses:[{id:'h5',name:'Корпус 1',year:2024,floors:15,houseType:'Монолит'},{id:'h6',name:'Корпус 2',year:2025,floors:22,houseType:'Монолит'}]}];
+const pr=(id,title,dealType,category,loc,hid,o)=>{const l=locs.find(x=>x.id===loc),i=l?inhOf(l,hid):{};
+const p=Object.assign({id,title,dealType,category,locationId:loc||'',houseId:hid||'',address:i.address||'',lat:i.lat||0,lng:i.lng||0,metro:i.metro||'',year:i.year||0,floorsTotal:i.floorsTotal||0,houseType:i.houseType||'',parking:i.parking||'',infra:i.infra||'',bclass:i.bclass||'',rooms:0,floor:0,areaTotal:0,areaLiving:0,areaKitchen:0,price:0,cadastral:'',ddu:'',description:'',tags:[],slots:[],status:'active',views:0,leads:0,watermarkSite:true},o);
+p.photos=(o.ph||[]).map(ph);p.channels=mkch(o.ch,o.promo,o.err);p.createdAt=daysAgo(o.days||1).toISOString();
+p.priceHistory=(o.hist||[p.price]).map((v,k,a)=>({t:daysAgo(Math.round((o.days||1)*(1-k/Math.max(a.length-1,1)))).toISOString(),price:v}));
+p.tracking='+7 495 120-33-07 · доб. '+(200+parseInt(id.slice(1)));
+Object.keys(p.channels).forEach(k=>{if(p.channels[k].status==='published')p.channels[k].url=chUrl(k,p)});
+['ph','ch','promo','err','days','hist'].forEach(k=>delete p[k]);return p};
+const props=[
+pr('p1','2-к квартира в ЖК Северный парк','sale','flat','l1','h2',{rooms:2,floor:12,areaTotal:56.4,areaLiving:32.1,areaKitchen:9.8,price:169e5,cadastral:'77:04:0002108:1245',days:23,agentId:'u2',ownerId:'c1',views:1240,leads:14,ph:['living*','bedroom','plan#'],ch:{site:1,cian:1,avito:1,domclick:1},promo:{cian:['premium','2-к квартира в ЖК Северный парк',180,1500]},hist:[175e5,172e5,169e5],tags:['панорамные окна','ремонт 2023','вид на парк'],description:'Светлая двушка с видом на парк, ремонт 2023, кухня остаётся. Консьерж, паркинг, свободная продажа.'}),
+pr('p2','1-к квартира в ЖК Ривер Хаус','sale','newBuildingFlat','l5','h5',{rooms:1,floor:8,areaTotal:38.2,areaLiving:16.4,areaKitchen:11.2,price:124e5,cadastral:'77:05:0003201:2214',days:16,agentId:'u2',ownerId:'c1',views:860,leads:9,ph:['newbuild*','plan#'],ch:{site:1,cian:2,avito:1},err:{cian:'Отклонено: для столичных новостроек обязателен номер регистрации ДДУ (214-ФЗ)'},tags:['новостройка','бизнес-класс'],description:'Бизнес-класс на набережной, сдача IV кв. 2026. Переуступка от физлица, документы готовы.'}),
+pr('p3','Комната 14 м² в 3-к квартире','sale','room','l1','h1',{rooms:1,floor:9,areaTotal:14.2,areaLiving:14.2,price:62e5,cadastral:'77:04:0002108:1102',days:41,agentId:'u2',ownerId:'c1',views:430,leads:4,ph:['bedroom*'],ch:{site:1,cian:1},hist:[65e5,62e5],tags:['изолированная'],description:'Изолированная комната в трёшке, соседи — семейная пара, порядок пользования согласован.'}),
+pr('p4','Дом 186 м² в КП Лесная гавань','sale','house','l3','',{rooms:5,floor:1,areaTotal:186,areaLiving:112,areaKitchen:24,price:245e5,cadastral:'50:20:0040214:318',days:35,agentId:'u2',ownerId:'c2',views:1980,leads:17,ph:['house*','land','living'],ch:{site:1,cian:1,avito:1,domclick:1},hist:[259e5,245e5],tags:['под ключ','камин','12 соток'],description:'Кирпичный дом под ключ у леса: 12 соток, камин, три спальни, магистральный газ.'}),
+pr('p5','Таунхаус 142 м² у леса','sale','townhouse','l3','',{rooms:4,floor:1,areaTotal:142,areaLiving:88,areaKitchen:18,price:182e5,cadastral:'50:20:0040214:405',days:61,agentId:'u2',ownerId:'c2',views:2210,leads:11,ph:['townhouse*!','living~'],ch:{site:1,cian:2,avito:1,domclick:3},err:{cian:'Отклонено: фотографии содержат водяные знаки (п. 4.2 правил)'},hist:[198e5,189e5,182e5],tags:['отдельный вход','терраса'],description:'Секция с отдельным входом, 2,5 сотки, три уровня, эксплуатируемая кровля.'}),
+pr('p6','Участок 15 соток, Истра','sale','land','','',{address:'МО, г.о. Истра, д. Мансурово',lat:55.8347,lng:36.8825,metro:'—',infra:'Электричество 15 кВт',areaTotal:1500,price:48e5,cadastral:'50:08:0060301:96',days:74,agentId:'u2',ownerId:'c2',views:640,leads:3,ph:['land*'],ch:{site:1,cian:1,avito:1},hist:[54e5,48e5],tags:['ИЖС','межевание'],description:'Ровный сухой участок ИЖС, свет по границе, газ по догазификации. Границы отмежёваны.'}),
+pr('p7','Офис 240 м² в БЦ Меркурий','rent','office','l2','',{floor:18,areaTotal:240,price:696e3,cadastral:'77:01:0005010:1188',days:12,agentId:'u5',ownerId:'c3',views:720,leads:8,ph:['office*','plan#'],ch:{site:1,cian:1,avito:1},slots:[{id:'s1',area:64,rate:2900},{id:'s2',area:82,rate:2950},{id:'s3',area:94,rate:2850}],tags:['класс A','панорама','нарезка'],description:'Блок 18 этажа с панорамой на реку, готовая отделка. Нарезка на три блока от 64 м².'}),
+pr('p8','Склад 1 200 м², Домодедово','rent','warehouse','l4','',{floor:1,areaTotal:1200,price:78e4,cadastral:'50:28:0020405:222',days:52,agentId:'u5',ownerId:'c3',views:530,leads:5,ph:['warehouse*'],ch:{site:1,cian:1,avito:1},promo:{cian:['top','Склад 1200 м² у МКАД, делимый',90,900]},slots:[{id:'s4',area:600,rate:650},{id:'s5',area:600,rate:650}],hist:[84e4,78e4],tags:['класс B+','8 метров'],description:'Тёплый склад B+, высота 8 м, два доклевеллера. Делится на блоки по 600 м².'}),
+pr('p9','Стрит-ритейл 88 м², Пятницкая','sale','shoppingArea','','',{address:'Москва, ул. Пятницкая, 32',lat:55.7398,lng:37.6276,metro:'Новокузнецкая · 5 мин',year:1905,floorsTotal:5,houseType:'Кирпич',infra:'Первая линия',floor:1,areaTotal:88,price:32e6,cadastral:'77:01:0002004:1090',days:20,agentId:'u5',ownerId:'c3',views:910,leads:7,ph:['office*','plan#'],ch:{site:1,cian:1},slots:[{id:'s6',area:44,rate:37e4},{id:'s7',area:44,rate:358e3}],tags:['первая линия','витрины'],description:'ПСН на первой линии: отдельный вход, витрины, 30 кВт. Продажа двумя блоками по 44 м².'}),
+pr('p10','Студия посуточно на Тверской','daily','flat','','',{address:'Москва, Тверская ул., 12',lat:55.7615,lng:37.6094,metro:'Охотный Ряд · 3 мин',year:1958,floorsTotal:8,houseType:'Сталинка',infra:'Кремль в 10 мин',rooms:1,floor:5,areaTotal:42,areaLiving:24,areaKitchen:9,price:4500,cadastral:'77:01:0001008:1414',days:9,agentId:'u3',ownerId:'c1',views:2660,leads:31,ph:['bedroom*','living'],ch:{site:1,cian:1,avito:1},promo:{avito:['premium','Студия у Кремля, заселение 24/7',45,600]},tags:['центр','отчётные документы'],description:'Студия в сталинке в центре: свежий ремонт, Wi-Fi, бесконтактное заселение, от 2 суток.'}),
+pr('p11','2-к квартира в аренду, Северный парк','rent','flat','l1','h3',{rooms:2,floor:7,areaTotal:54,areaLiving:30,areaKitchen:10,price:85e3,cadastral:'77:04:0002108:1330',days:7,agentId:'u3',ownerId:'c1',views:1120,leads:19,ph:['living*','bedroom'],ch:{site:1,cian:1,avito:1,domclick:1},tags:['новая мебель','можно с детьми'],description:'Двушка с новой мебелью и техникой, депозит месяц, комиссия 100%, закрытый двор.'}),
+pr('p12','Гараж 18 м², Промышленная','sale','garage','','',{address:'Москва, ул. Промышленная, 8',lat:55.7205,lng:37.6852,metro:'Дубровка · 9 мин',year:1998,floorsTotal:1,houseType:'Кирпич',infra:'Охрана ГСК',floor:1,areaTotal:18,price:135e4,cadastral:'77:05:0007102:551',days:3,agentId:'u4',ownerId:'c2',status:'draft',ph:[],ch:{},tags:['погреб','яма'],description:'Сухой кирпичный гараж с погребом и ямой, электричество, собственность оформлена.'})];
+const ct=(id,name,role,phone,passport,notes,request)=>({id,name,role,phone,passport,notes,request});
+const rq=(dealType,cats,min,max,roomsMin,roomsMax,areaMin,query)=>({dealType,cats,min,max,roomsMin,roomsMax,areaMin,query});
+const contacts=[ct('c1','Ирина Соколова','owner','+7 916 214-88-31','45 17 № 384512','WhatsApp после 18:00',null),ct('c2','Михаил Верещагин','owner','+7 903 771-20-45','46 12 № 118240','Загородный портфель',null),ct('c3','ООО Гранит Девелопмент','owner','+7 495 662-19-80','ИНН 7728456120','Договоры по их форме',null),
+ct('c4','Анна и Дмитрий Крыловы','buyer','+7 926 400-17-52','45 19 № 502311','Ипотека одобрена',rq('sale',['flat','newBuildingFlat'],12e6,18e6,2,3,50,'Водный стадион Ленинградское')),
+ct('c5','Павел Стрельцов','buyer','+7 915 333-90-12','46 15 № 220984','Дом для ПМЖ',rq('sale',['house','cottage','townhouse'],15e6,26e6,4,6,140,'Одинцовский Лапино')),
+ct('c6','Ольга Мироненко','tenant','+7 985 120-44-67','45 20 № 611230','IT-компания, 30 чел.',rq('rent',['office'],0,8e5,0,0,150,'Пресненская Выставочная')),
+ct('c7','Сергей Багров','tenant','+7 909 887-31-06','45 14 № 990112','Командировки',rq('daily',['flat'],0,6e3,1,2,0,'Тверская Охотный центр')),
+ct('c8','Елена Гафт','realtor','+7 917 550-28-93','АН «Этажи», № 44/24','Совместные 50/50',null),
+ct('c9','Виктор Ланской','buyer','+7 921 640-75-18','40 16 № 445120','Переезд из СПб',rq('sale',['flat','newBuildingFlat'],1e7,13e6,1,2,35,'набережная Технопарк')),
+ct('c10','Марина Дюкова','tenant','+7 968 210-63-40','45 21 № 730458','Семья с ребёнком',rq('rent',['flat'],0,9e4,2,3,45,'Водный стадион Сокол')),
+ct('c11','Тимур Валеев','buyer','+7 927 114-82-55','45 18 № 660023','Инвестиция под сдачу',null)];
+const cm=(ch,dir,text,d,tr)=>({id:'m'+Math.random().toString(36).slice(2,7),ch,dir,text,time:daysAgo(d).toISOString(),tracking:tr});
+const dl=(id,clientId,propertyId,agentId,stage,amount,rate,source,days,notes,comms,split)=>({id,clientId,propertyId,agentId,stage,amount,rate,source,createdAt:daysAgo(days).toISOString(),notes,split:split||{agency:40,listing:30,client:30},comms});
+const deals=[dl('d1','c9','p2','u2','lead',124e5,3,'cian',2,'Показ в выходные',[cm('call','in','Входящий 3:12: переуступка, ипотека',2,'Подменный доб. 202 → Циан / p2')]),
+dl('d2','c4','p1','u2','match',169e5,3,'site',6,'Ждём реакции по подборке',[cm('wa','out','Отправил подборку из трёх квартир у Водного',3),cm('wa','in','Первая нравится. Можно в четверг?',2)]),
+dl('d3','c5','p4','u2','show',245e5,3,'avito',9,'Показ 15:30, взять кадастр',[cm('call','in','Входящий 5:40: газ и статус земли',5,'Подменный доб. 204 → Авито / p4'),cm('tg','out','Подтверждаю 15:30, пропуск отправил',1),cm('tg','in','Будем вовремя',1)]),
+dl('d4','c10','p11','u3','deposit',85e3,100,'domclick',5,'Аванс 30 000 ₽, договор 11 мес',[cm('wa','in','Аванс перевели, чек прикладываю',1)]),
+dl('d5','c6','p7','u5','deal',696e3,50,'site',14,'Блоки 94 и 82 м², подписание в пятницу',[cm('call','out','Исходящий 8:05: каникулы 2 недели',2),cm('wa','out','Договор в почте, ставка на 3 года',1)]),
+dl('d6','c11','p3','u2','closed',62e5,3,'cian',38,'Регистрация прошла, комиссия получена',[cm('call','out','Поздравил, запросил отзыв',8)]),
+dl('d7','c7','p10','u3','closed',13500,100,'avito',20,'Трое суток, отзыв 5 звёзд',[cm('tg','in','Всё понравилось, спасибо!',15)],{agency:50,listing:25,client:25})];
+const vw=(id,propertyId,clientId,agentId,off,start,dur,reminder,note)=>({id,propertyId,clientId,agentId,date:iso(daysAgo(-off)),start,dur,reminder,note});
+const viewings=[vw('v1','p1','c4','u2',0,720,60,true,'Вход со двора'),vw('v2','p4','c5','u2',0,930,90,true,'Пропуск на КПП'),vw('v3','p11','c10','u3',1,660,45,true,'Осмотр перед подписанием'),vw('v4','p7','c6','u5',2,840,60,false,'Обмер блоков'),vw('v5','p2','c9','u2',-1,780,45,true,'Шоурум')];
+const collections=[{id:'col1',clientId:'c4',agentId:'u2',slug:'krylovy-8f3k',propIds:['p1','p2','p3'],createdAt:daysAgo(3).toISOString(),reactions:{p1:{vote:1,comments:[{text:'Нравится кухня и вид!',time:daysAgo(2).toISOString()}]},p2:{vote:-1,comments:[{text:'Далеко от метро.',time:daysAgo(2).toISOString()}]},p3:{vote:0,comments:[]}}}];
+const pf=(id,source,title,price,address,area,cat,dealType,phone,owner,mins)=>({id,source,title,price,address,area,cat,dealType,phone,owner,time:new Date(NOW-mins*6e4).toISOString()});
+const parser=[pf('f1','avito','2-к, 54 м², Ленинградское ш., 25',164e5,'Москва, Ленинградское ш., 25',54,'flat','sale','+7 916 214-88-31','Ирина С.',32),pf('f2','cian','Дом 180 м², Лесная гавань',252e5,'МО, Одинцовский р-н, д. Лапино',180,'house','sale','+7 903 771-20-45','Михаил В.',74),pf('f3','avito','Студия 28 м², Ривер Хаус',94e5,'Москва, наб. Марка Шагала, 5',28,'newBuildingFlat','sale','+7 925 040-18-73','Алина К.',180),pf('f4','domclick','Участок 12 соток, Истра',39e5,'МО, г.о. Истра, д. Песочное',1200,'land','sale','+7 906 312-77-90','Олег Д.',300),pf('f5','cian','Офис 120 м², Меркурий Тауэр',34e4,'Москва, Пресненская наб., 10',120,'office','rent','+7 495 662-19-80','Гранит Дев.',480)];
+const parserPool=[{source:'avito',title:'3-к, 74 м², Северный парк',price:215e5,address:'Москва, Ленинградское ш., 25',area:74,cat:'flat',dealType:'sale',phone:'+7 903 118-52-44',owner:'Георгий М.'},{source:'cian',title:'Таунхаус 150 м², Лапино',price:199e5,address:'МО, Одинцовский р-н, д. Лапино',area:150,cat:'townhouse',dealType:'sale',phone:'+7 916 702-33-18',owner:'Светлана Р.'},{source:'domclick',title:'1-к, 40 м², Ривер Хаус',price:129e5,address:'Москва, наб. Марка Шагала, 5',area:40,cat:'newBuildingFlat',dealType:'sale',phone:'+7 985 220-90-61',owner:'Денис Ш.'}];
+const notifs=[{id:'n1',type:'error',text:'Циан отклонил «1-к в Ривер Хаус»: нужен номер ДДУ',time:daysAgo(1).toISOString(),read:false,go:{route:'properties',drawer:{kind:'prop',id:'p2',tab:'listing'}}},{id:'n2',type:'match',text:'Лот «2-к в аренду» подходит заявке Марины Дюковой',time:daysAgo(1).toISOString(),read:false,go:{route:'clients',drawer:{kind:'client',id:'c10',tab:'match'}}},{id:'n3',type:'cal',text:'Сегодня 15:30 — показ дома в Лесной гавани',time:new Date(NOW-72e5).toISOString(),read:false,go:{route:'calendar'}},{id:'n4',type:'parser',text:'Парсер: 5 объявлений собственников, 2 похожи на наши',time:new Date(NOW-144e5).toISOString(),read:true,go:{route:'parser'}}];
+const au=(id,d,userId,type,obj,details)=>({id,time:daysAgo(d).toISOString(),userId,type,obj,details});
+const audit=[au('a1',4,'u2','price','Лот · 2-к Северный парк','Цена: 17 200 000 → 16 900 000 ₽'),au('a2',3,'u1','owner','Контакт · Соколова','Просмотр телефона собственника'),au('a3',3,'u2','publish','Лот · Дом в Лесной гавани','Опубликовано на 4 площадки'),au('a4',2,'u1','deal','Сделка · Мироненко','Ответственный: Волков → Ганин'),au('a5',2,'u4','contact','Контакт · Верещагин','Просмотр телефона отклонён'),au('a6',1,'u2','publish','Лот · Ривер Хаус','Циан: нет ДДУ'),au('a7',1,'u3','doc','Аванс · Дюкова','Сформирован по шаблону'),au('a8',8,'u1','finance','Сделка · Валеев','Комиссия 186 000 ₽: 40/30/30')];
+const receivables=[{id:'r1',dealId:'d6',title:'Валеев · продажа комнаты',amount:186e3,due:daysAgo(-5).toISOString(),paid:true},{id:'r2',dealId:'d4',title:'Дюкова · найм',amount:85e3,due:daysAgo(-3).toISOString(),paid:false},{id:'r3',dealId:'d5',title:'Мироненко · аренда офиса',amount:348e3,due:daysAgo(-10).toISOString(),paid:false}];
+return{v:'atlas_v5',role:'admin',sound:true,seq:200,users,locs,props,contacts,deals,viewings,collections,parser,parserPool,notifs,audit,receivables,budgets:{site:{spend:48e3,leads:34,calls:21},cian:{spend:96e3,leads:41,calls:33},avito:{spend:72e3,leads:29,calls:26},domclick:{spend:3e4,leads:12,calls:8}},views:[{id:'vw1',name:'Коммерция',f:{q:'',deal:'all',cat:'commerce',status:'active',sort:'new'}},{id:'vw2',name:'Без фото',f:{q:'',deal:'all',cat:'nophoto',status:'all',sort:'new'}}]}}
+let S;try{const raw=localStorage.getItem('atlas_crm');S=raw?JSON.parse(raw):null;if(!S||S.v!=='atlas_v5')S=seed()}catch(e){S=seed()}
+S.props.forEach(p=>{p.photos=(p.photos||[]).filter(x=>x.url&&x.url.indexOf('blob:')!==0);if(!p.photos.some(x=>x.isDefault)&&p.photos[0])p.photos[0].isDefault=true});
+function save(){try{localStorage.setItem('atlas_crm',JSON.stringify(S))}catch(e){}}
+const ui={route:'dashboard',pf:{q:'',deal:'all',cat:'all',status:'all',sort:'new'},sel:new Set(),view:'all',cr:'all',cq:'',calOff:0,af:'all',aq:'',dept:'all',psrc:'all',drawer:null,modal:null,dragDeal:null,dragPhoto:null,notifOpen:false,recog:null,matchSel:new Set()};
+const P=id=>S.props.find(x=>x.id===id),C=id=>S.contacts.find(x=>x.id===id),D=id=>S.deals.find(x=>x.id===id),U=id=>S.users.find(x=>x.id===id),L=id=>S.locs.find(x=>x.id===id),V=id=>S.viewings.find(x=>x.id===id);
+const me=()=>U(RU[S.role]),perm=k=>!!PERM[S.role][k],uid=p=>p+(++S.seq);
+const inheritFrom=(lid,hid)=>{const l=L(lid);return l?inhOf(l,hid):null};
+let AC=null;
+function snd(k){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime,f=(fr,st,d,ty,g)=>{const o=AC.createOscillator(),n=AC.createGain();o.type=ty||'sine';o.frequency.value=fr;n.gain.setValueAtTime(0,t+st);n.gain.linearRampToValueAtTime(g||.04,t+st+.012);n.gain.exponentialRampToValueAtTime(.0001,t+st+d);o.connect(n);n.connect(AC.destination);o.start(t+st);o.stop(t+st+d+.05)};
+if(k==='tick')f(880,0,.06,'triangle',.03);else if(k==='ok'){f(660,0,.1);f(990,.08,.14)}else if(k==='err'){f(220,0,.16,'square',.03);f(180,.1,.18,'square',.025)}else if(k==='notif'){f(784,0,.12);f(1046,.1,.2)}else f(520,0,.07,'triangle',.035)}catch(e){}}
+const IP={key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.8 12.2 21 2M15 7l3 3"/>',dash:'<path d="M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z"/>',building:'<path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M2 21h20M8 7h2M8 11h2M8 15h2M16 10h4v11"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.8a3.5 3.5 0 010 6.4M17.5 14.7c2 .7 3.5 2.5 4 5.3"/>',kanban:'<path d="M4 4h4v13H4zM10 4h4v9h-4zM16 4h4v16h-4z"/>',heart:'<path d="M12 20.5C6 16 3 12.7 3 9.3 3 6.9 4.9 5 7.3 5c1.7 0 3.3.9 4.7 2.6C13.4 5.9 15 5 16.7 5 19.1 5 21 6.9 21 9.3c0 3.4-3 6.7-9 11.2z"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',radar:'<path d="M12 12 19 5M12 3a9 9 0 109 9M12 7a5 5 0 105 5"/>',doc:'<path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 12h7M9 16h7"/>',coins:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',shield:'<path d="M12 2 4 5.5V11c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5.5z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',bell:'<path d="M6 9a6 6 0 0112 0c0 5 2 6 2 6H4s2-1 2-6M10 19a2.2 2.2 0 004 0"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',check:'<path d="m4.5 12.5 5 5 10-11"/>',warn:'<path d="M12 3 2.5 20h19zM12 9.5v4.5M12 17.2v.3"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.3"/>',phone:'<path d="M5 3h4l1.5 5L8 9.5a13 13 0 006.5 6.5l1.5-2.5 5 1.5v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2"/>',wa:'<path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M8.8 8.5c.5 2.8 3.9 6.2 6.7 6.7l1-1.7-2.2-1.2-.9.9c-1-.5-2.1-1.6-2.6-2.6l.9-.9-1.2-2.2z" fill="currentColor" stroke="none"/>',tg:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4M8 21h8"/>',camera:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/>',upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',grip:'<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>',star:'<path d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.1L12 17l-5.6 3 1.2-6.1L3 9.6l6.3-.8z"/>',link:'<path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1.5 1.5M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1.5-1.5"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>',download:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',pen:'<path d="M4 20h4L20.5 7.5a2.1 2.1 0 00-3-3L5 17zM14.5 6.5l3 3"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',chevL:'<path d="m14 6-6 6 6 6"/>',chevR:'<path d="m10 6 6 6-6 6"/>',spark:'<path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/>',code:'<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>',sound:'<path d="M4 9v6h4l6 5V4L8 9zM17 8a6 6 0 010 8"/>',soundOff:'<path d="M4 9v6h4l6 5V4L8 9zM17 9l5 6M22 9l-5 6"/>',refresh:'<path d="M20 11a8 8 0 00-14.9-3M4 13a8 8 0 0014.9 3M4 4v4h4M20 20v-4h-4"/>',external:'<path d="M14 4h6v6M20 4 10 14M20 14v6H4V4h6"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',install:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5M10 18.5h4"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',home:'<path d="m3 11 9-8 9 8M5 9.5V21h14V9.5M9 21v-7h6v7"/>',print:'<path d="M7 8V3h10v5M5 8h14a2 2 0 012 2v7h-4M7 17H3v-7a2 2 0 012-2"/><rect x="7" y="14" width="10" height="7"/>',image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5.5-5.5 3 3L17 13l4 4"/>',droplet:'<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',fire:'<path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-2-5-3.5-6.5C14 7.5 13 5.5 13 2c-3 2-4.5 4.5-4.5 7C7 8 6.5 7 6.5 5.5 5 7.5 5 9.5 5 11.5 5 19.2 7.6 22 12 22z"/>',trendD:'<path d="m3 7 6 6 4-4 8 8M21 11v6h-6"/>',filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',metro:'<circle cx="12" cy="12" r="9.5"/><path d="M7 16V8l5 6 5-6v8"/>',ruble:'<path d="M9 20V4h5.5a4 4 0 010 8H6M6 16h8"/>',note:'<path d="M4 4h16v12l-4 4H4z"/><path d="M16 20v-4h4"/>',layout:'<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h9M12 3v18M12 16h9"/>',arrowR:'<path d="M4 12h16M14 6l6 6-6 6"/>',dot:'<circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/>',wallet:'<path d="M3 7a2 2 0 012-2h14v4M3 7v11a2 2 0 002 2h16V9H5a2 2 0 01-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/>'};
+const ic=(n,s,w)=>'<svg width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||1.7)+'" stroke-linecap="round" stroke-linejoin="round">'+(IP[n]||IP.dot)+'</svg>';
+function logAct(type,obj,details){S.audit.unshift({id:uid('a'),time:new Date().toISOString(),userId:me().id,type,obj,details});if(S.audit.length>300)S.audit.length=300;save()}
+function notify(type,text,go){S.notifs.unshift({id:uid('n'),type,text,time:new Date().toISOString(),read:false,go});if(S.notifs.length>60)S.notifs.length=60;save();renderChrome();snd('notif')}
+const undoMap={};
+function toast(msg,type,undo){const id=uid('t'),el=document.createElement('div');el.className='toast';el.id=id;
+const m={ok:['check',E2],err:['warn',RD],warn:['warn',AM],info:['info',CY]},p=m[type]||m.ok;
+el.innerHTML='<div class=tic style="background:'+p[1]+'22;color:'+p[1]+'">'+ic(p[0],15)+'</div><span>'+msg+'</span>'+(undo?'<button class=tu2 data-act=toast-undo data-id='+id+'>Отменить</button>':'')+'<button class=ib style="width:26px;height:26px;background:none;border:none;color:#8FBFA9" data-act=toast-x data-id='+id+'>'+ic('x',13)+'</button>';
+if(undo)undoMap[id]=undo;$('#toasts').appendChild(el);snd(type==='err'?'err':type==='warn'?'pop':'ok');setTimeout(()=>dismissToast(id),undo?7e3:4200)}
+function dismissToast(id){const el=document.getElementById(id);if(!el)return;el.classList.add('out');setTimeout(()=>{el.remove();delete undoMap[id]},240)}
+const phoneHTML=c=>!c?'<span class=mut>—</span>':c.role==='owner'&&!perm('phone')?'<button class=lk data-act=phone-deny data-id='+c.id+'>'+ic('lock',13)+' +7 ••• •••-••-••</button>':'<span class="mono b sm">'+esc(c.phone)+'</span>';
+const phoneText=c=>c.role==='owner'&&!perm('phone')?'+7 ••• •••-••-••':c.phone;
+const sanitizeText=t=>String(t||'').replace(/<[^>]+>/g,' ').replace(/&/g,' и ').replace(/№/g,'N').replace(/[\/\\]/g,'-').replace(/[ \t]{2,}/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+function dupPhotoIds(p){const seen={},d=new Set();p.photos.forEach(x=>{const k=x.hash||x.url;if(seen[k])d.add(x.id);else seen[k]=1});return d}
+function validateProp(p){const errs=[],warns=[],E=(m,f,c)=>errs.push({msg:m,field:f,ch:c}),W=(m,f,c)=>warns.push({msg:m,field:f,ch:c});
+if(!p.title||p.title.trim().length<4)E('Заполните заголовок','title');
+if(!p.address)E('Не указан адрес','address');
+if(!(p.price>0))E('Цена должна быть больше нуля','price');
+if(!(p.areaTotal>0))E('Не указана общая площадь','areaTotal');
+if(['flat','newBuildingFlat'].includes(p.category)&&(p.areaLiving>0||p.areaKitchen>0)&&p.areaTotal<p.areaLiving+p.areaKitchen+5)E('Площади: общая '+p.areaTotal+' ≥ жилая '+p.areaLiving+' + кухня '+p.areaKitchen+' + 5 м² (мин. '+(p.areaLiving+p.areaKitchen+5).toFixed(1)+')','areaTotal');
+if(['flat','newBuildingFlat','room','flatShare','house','cottage','townhouse','houseShare','office','shoppingArea','freeAppointmentObject'].includes(p.category)&&!(p.floorsTotal>0))E('Циан: обязательна этажность здания (FloorsCount)','floorsTotal','cian');
+if(p.category==='newBuildingFlat'&&/москва|московская|петербург|ленинградская/i.test(p.address||'')&&!p.ddu)E('214-ФЗ: столичным новостройкам нужен номер ДДУ','ddu','cian');
+Object.keys(p.channels).forEach(k=>{const c=p.channels[k];if(!c.enabled)return;
+if(c.promo!=='standard'){const n=(c.title||p.title||'').trim().length;if(n<8||n>33)E(CH[k].name+': заголовок '+(c.promo==='top'?'Топ':'Премиум')+' — 8–33 символа (сейчас '+n+')','title',k);
+if(c.bid>0&&!(c.dailyLimit>0))W(CH[k].name+': ставка без дневного лимита','dailyLimit',k)}});
+if(p.channels.cian.enabled&&p.photos.some(x=>x.watermark))E('Циан: запрещены водяные знаки в фиде','photos','cian');
+if(!p.photos.length)E('Нужно хотя бы одно фото (от 600×800)','photos');
+else{const g=p.photos.filter(x=>x.w>=600&&x.h>=800);
+if(!g.length)E('Все фото ниже 600×800','photos');else if(g.length<p.photos.length)W((p.photos.length-g.length)+' фото ниже 600×800','photos');
+const d=dupPhotoIds(p);if(d.size)W('Дубли фото: '+d.size+' — исключаются','photos');
+if(p.photos.length>50)E('Лимит 50 фото превышен ('+p.photos.length+')','photos')}
+if(!p.description||p.description.trim().length<20)W('Описание короче 20 символов','description');
+const after=sanitizeText(p.description||'');
+return{errs,warns,san:{before:p.description||'',after,changed:after!==(p.description||'')}}}
+function publishProp(p,silent){if(!perm('publish')){logAct('publish','Лот · '+p.title,'Отклонено: роль «'+RN[S.role]+'»');toast('Публикация недоступна для роли «'+RN[S.role]+'»','err');return null}
+const v=validateProp(p);let ok=0,er=0;
+Object.keys(p.channels).forEach(k=>{const c=p.channels[k];
+if(!c.enabled){if(c.status==='published'){c.status='removed';c.url=null}return}
+const e=v.errs.filter(x=>!x.ch||x.ch===k);
+if(e.length){c.status='error';c.error=e[0].msg;c.url=null;er++;notify('error',CH[k].name+' отклонил «'+p.title+'»: '+e[0].msg,{route:'properties',drawer:{kind:'prop',id:p.id,tab:'listing'}})}
+else{c.status='published';c.error=null;c.url=chUrl(k,p);c.publishedAt=new Date().toISOString();ok++}});
+logAct('publish','Лот · '+p.title,'Выгрузка: '+ok+' ок, '+er+' с ошибками');
+if(!silent)toast(er?'Опубликовано: '+ok+', отклонено: '+er:'Опубликовано на '+ok+' площадках',er?'warn':'ok');
+save();return v}
+const xe=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const feedPhotos=(p,k)=>{const d=dupPhotoIds(p);return p.photos.filter(x=>!d.has(x.id)&&x.w>=600&&x.h>=800&&!(k==='cian'&&x.watermark))};
+function buildFeed(k,p){const ps=feedPhotos(p,k),cat=p.category+DT[p.dealType].suf,ds=xe(sanitizeText(p.description)),l=L(p.locationId),X=['<?xml version="1.0" encoding="UTF-8"?>'];
+if(k==='site')return JSON.stringify({externalId:p.id,category:cat,title:p.title,description:sanitizeText(p.description),address:p.address,lat:p.lat,lng:p.lng,metro:p.metro,totalArea:p.areaTotal,livingArea:p.areaLiving,kitchenArea:p.areaKitchen,floor:p.floor,floorsCount:p.floorsTotal,yearBuilt:p.year,price:p.price,rooms:p.rooms,cadastralNumber:p.cadastral,slots:p.slots.length?p.slots.map(s=>({area:s.area,rate:s.rate})):undefined,photos:ps.map(x=>({url:'photo_'+x.id+'.jpg',isDefault:x.isDefault,isLayout:x.isLayout,watermark:!!p.watermarkSite})),trackingPhone:p.tracking},null,2);
+if(k==='cian'){const a=X.concat(['<feed>',' <feed_version>2</feed_version>',' <object>','  <Category>'+cat+'</Category>','  <ExternalId>'+p.id+'</ExternalId>','  <Description>'+ds+'</Description>','  <Address>'+xe(p.address)+'</Address>','  <Coordinates><Lat>'+p.lat+'</Lat><Lng>'+p.lng+'</Lng></Coordinates>','  <TotalArea>'+p.areaTotal+'</TotalArea>','  <LivingArea>'+p.areaLiving+'</LivingArea><KitchenArea>'+p.areaKitchen+'</KitchenArea>','  <RoomsCount>'+p.rooms+'</RoomsCount><Floor>'+p.floor+'</Floor><FloorsCount>'+(p.floorsTotal||1)+'</FloorsCount>','  <Building><BuildYear>'+p.year+'</BuildYear><MaterialType>'+xe(p.houseType)+'</MaterialType></Building>','  <CadastralNumber>'+xe(p.cadastral)+'</CadastralNumber>']);
+if(p.ddu)a.push('  <DDURegistrationNumber>'+xe(p.ddu)+'</DDURegistrationNumber>');
+if(l&&l.kind==='JK'){const h=l.houses.find(x=>x.id===p.houseId);a.push('  <JKSchema><Name>'+xe(l.name)+'</Name>'+(h?'<House><Name>'+xe(h.name)+'</Name></House>':'')+'</JKSchema>')}
+if(l&&l.kind==='BSC')a.push('  <BusinessShoppingCenterSchema><Name>'+xe(l.name)+'</Name><Class>'+xe(l.bclass)+'</Class></BusinessShoppingCenterSchema>');
+a.push('  <BargainTerms><Price>'+p.price+'</Price><Currency>RUB</Currency></BargainTerms>');
+const c=p.channels.cian;if(c.promo!=='standard')a.push('  <Promotion><Type>'+c.promo+'</Type><Auction><Bid>'+c.bid+'</Bid></Auction><AuctionPerClick><DailyLimit>'+c.dailyLimit+'</DailyLimit></AuctionPerClick></Promotion>');
+a.push('  <Photos>');ps.forEach(x=>a.push('   <PhotoSchema><FullUrl>photo_'+x.id+'.jpg</FullUrl><IsDefault>'+x.isDefault+'</IsDefault><PhotoType>'+(x.isLayout?'Layout':'Real')+'</PhotoType></PhotoSchema>'));a.push('  </Photos>');
+if(p.slots.length){a.push('  <MultiListingSlots>');p.slots.forEach((s,i)=>a.push('   <Slot><ExternalId>'+p.id+'-'+(i+1)+'</ExternalId><Area>'+s.area+'</Area><Rate>'+s.rate+'</Rate></Slot>'));a.push('  </MultiListingSlots>')}
+return a.concat([' </object>','</feed>']).join('\n')}
+if(k==='avito')return X.concat(['<Ads formatVersion="3" target="Avito.ru">',' <Ad>','  <Id>'+p.id+'</Id>','  <OperationType>'+(p.dealType==='sale'?'Продам':'Сдам')+'</OperationType><ObjectType>'+xe(CATS[p.category])+'</ObjectType>','  <Title>'+xe(p.title)+'</Title>','  <Description>'+ds+'</Description>','  <Address>'+xe(p.address)+'</Address><Latitude>'+p.lat+'</Latitude><Longitude>'+p.lng+'</Longitude>','  <Price>'+p.price+'</Price><Square>'+p.areaTotal+'</Square><Floor>'+p.floor+'</Floor><Floors>'+p.floorsTotal+'</Floors>','  <Images>'+ps.map((x,i)=>'<Image url="photo_'+(i+1)+'.jpg"'+(x.isDefault?' main="true"':'')+'/>').join('')+'</Images>','  <PromotionType>'+p.channels.avito.promo+'</PromotionType><ContactPhone>+7 495 120-33-07</ContactPhone>',' </Ad>','</Ads>']).join('\n');
+return X.concat(['<domclick_feed version="1.4">',' <offer id="'+p.id+'">','  <deal_type>'+p.dealType+'</deal_type><object_type>'+p.category+'</object_type>','  <title>'+xe(p.title)+'</title><description>'+ds+'</description>','  <location><address>'+xe(p.address)+'</address><lat>'+p.lat+'</lat><lng>'+p.lng+'</lng><metro>'+xe(p.metro)+'</metro></location>','  <price><value>'+p.price+'</value><currency>RUB</currency><period>'+(p.dealType==='rent'?'month':p.dealType==='daily'?'day':'total')+'</period></price>','  <areas><total>'+p.areaTotal+'</total><living>'+p.areaLiving+'</living><kitchen>'+p.areaKitchen+'</kitchen></areas>','  <photos>'+ps.map(x=>'<photo default="'+x.isDefault+'">photo_'+x.id+'.jpg</photo>').join('')+'</photos>',' </offer>','</domclick_feed>']).join('\n')}
+const xmlColor=s=>esc(s).replace(/(&lt;\/?)([\w_?]+)/g,'$1<span class=tg>$2</span>');
+function matchScore(p,r){if(!r||p.status!=='active'||p.dealType!==r.dealType)return null;
+if(r.cats&&r.cats.length&&!r.cats.includes(p.category))return null;
+let s=40;const rs=['Сделка','Категория'],lo=r.min||0,hi=r.max||Infinity;
+if(p.price>=lo&&p.price<=hi){s+=30;rs.push('Бюджет')}else if(p.price>=lo*.9&&p.price<=hi*1.1){s+=12;rs.push('Бюджет ±10%')}else return null;
+if(r.roomsMin&&p.rooms>=r.roomsMin&&p.rooms<=(r.roomsMax||r.roomsMin)){s+=15;rs.push('Комнаты')}
+if(r.areaMin&&p.areaTotal>=r.areaMin){s+=10;rs.push('Площадь')}
+if(r.query){const t=r.query.toLowerCase().split(/[\s,]+/).filter(Boolean),h=(p.address+' '+p.metro+' '+((L(p.locationId)||{}).name||'')).toLowerCase();if(t.some(x=>h.includes(x))){s+=15;rs.push('Локация')}}
+return{score:clamp(s,0,100),reasons:rs}}
+const matchesFor=r=>S.props.map(p=>{const m=matchScore(p,r);return m?{p,score:m.score,reasons:m.reasons}:null}).filter(Boolean).sort((a,b)=>b.score-a.score);
+const reverseMatches=p=>S.contacts.filter(c=>c.request).map(c=>{const m=matchScore(p,c.request);return m&&m.score>=60?{c,score:m.score}:null}).filter(Boolean);
+function sparkSVG(h,w,z){w=w||150;z=z||42;if(!h||h.length<2)return '<svg width="'+w+'" height="'+z+'"></svg>';
+const v=h.map(x=>x.price),mn=Math.min.apply(null,v),rg=Math.max.apply(null,v)-mn||1,pts=h.map((x,i)=>[(i/(h.length-1))*(w-8)+4,z-6-((x.price-mn)/rg)*(z-14)]),ln=pts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' '),c=v[v.length-1]<v[0]?RD:E2;
+return '<svg width="'+w+'" height="'+z+'"><polygon points="4,'+(z-2)+' '+ln+' '+(w-4)+','+(z-2)+'" fill="'+c+'" opacity=".08"/><polyline points="'+ln+'" fill="none" stroke="'+c+'" stroke-width="2.2"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.6" fill="'+c+'"/>').join('')+'</svg>'}
+function donutSVG(ps,z){z=z||96;const t=ps.reduce((a,p)=>a+p.v,0)||1,r=38,cx=z/2,C=2*Math.PI*r;let o=0;
+const sg=ps.map(p=>{const n=p.v/t*C,s='<circle cx="'+cx+'" cy="'+cx+'" r="'+r+'" fill="none" stroke="'+p.c+'" stroke-width="13" stroke-dasharray="'+n.toFixed(1)+' '+(C-n).toFixed(1)+'" stroke-dashoffset="'+(-o).toFixed(1)+'" transform="rotate(-90 '+cx+' '+cx+')"/>';o+=n;return s}).join('');
+return '<svg width="'+z+'" height="'+z+'">'+sg+'<circle cx="'+cx+'" cy="'+cx+'" r="27" fill="#fff"/><text x="'+cx+'" y="'+(cx-1)+'" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="15">'+t+'</text><text x="'+cx+'" y="'+(cx+13)+'" text-anchor="middle" font-size="8.5" fill="#75796D">ЛИДОВ</text></svg>'}
+const NAV=[{s:'Рабочий стол',it:[['dashboard','Дашборд','dash']]},{s:'База',it:[['properties','Объекты','building'],['clients','Клиенты','users'],['deals','Сделки','kanban',()=>S.deals.filter(d=>d.stage!=='closed').length],['collections','Подборки','heart']]},{s:'Операции',it:[['calendar','Календарь показов','calendar'],['parser','Парсер собственников','radar',()=>S.parser.length,1],['documents','Документы','doc']]},{s:'Управление',it:[['finance','Финансы','coins'],['audit','Аудит и доступ','shield']]}];
+function renderChrome(){const u=me(),un=S.notifs.filter(n=>!n.read).length;
+$('#sidebar').innerHTML='<button class="ib sbc" data-act=sb-close style="background:rgba(255,255,255,.08);color:#fff">'+ic('x',16)+'</button><div class=logo><div class=lm>'+ic('key',21,2)+'</div><div><b>АТЛАС</b><span>CRM · Недвижимость</span></div></div>'
++NAV.map(g=>'<div class=ns>'+g.s+'</div>'+g.it.map(x=>{const b=x[3]?x[3]():0;return '<button class="ni'+(ui.route===x[0]?' on':'')+'" data-act=nav data-r='+x[0]+'>'+ic(x[2],17)+'<span>'+x[1]+'</span>'+(b?'<span class="nb'+(x[4]?' hot':'')+'">'+b+'</span>':'')+'</button>'}).join('')).join('')
++'<div class=sf><button class="btn bg bs2" style="width:100%;justify-content:center;background:rgba(255,255,255,.06);color:#CFE3D8;margin-bottom:10px" data-act=install>'+ic('install',15)+' Установить PWA</button><div class=su>'+av(u.name,u.id,36)+'<div><b>'+esc(u.name)+'</b><span>'+RN[S.role]+' · '+esc(u.dept)+'</span></div></div><div class=sv>ATLAS CRM v5 · PWA</div></div>';
+$('#topbar').innerHTML='<button class=ib id=menuBtn data-act=sb-open>'+ic('menu',18)+'</button><div class=gs>'+ic('search',16)+'<input id=gsInput placeholder="Поиск: объекты, клиенты, сделки…" autocomplete=off><kbd>/</kbd><div id=gsDrop></div></div>'
++'<div class=tr>'+(S.role==='intern'?B(ic('lock',12)+' Ограниченный доступ',AM):'')+'<div class=rw><label>Роль</label><select data-chg=role>'+O(RN).map(p=>'<option value='+p[0]+(S.role===p[0]?' selected':'')+'>'+p[1]+'</option>').join('')+'</select></div>'
++'<button class=ib data-act=sound title="'+(S.sound?'Звук включён':'Звук выключен')+'" style="'+(S.sound?'color:var(--em)':'')+'">'+ic(S.sound?'sound':'soundOff',17)+'</button>'
++'<button class=ib data-act=bell>'+ic('bell',17)+(un?'<span class=db>'+un+'</span>':'')+'</button><div class=tu>'+av(u.name,u.id,34)+'<div><b>'+esc(u.name)+'</b><span>'+esc(u.dept)+'</span></div></div></div>';
+$('#mobilenav').innerHTML='<div class=mn>'+[['dashboard','Дашборд','dash'],['properties','Объекты','building'],['deals','Сделки','kanban'],['clients','Клиенты','users']].map(x=>'<button class="mni'+(ui.route===x[0]?' on':'')+'" data-act=nav data-r='+x[0]+'>'+ic(x[2],19)+x[1]+'</button>').join('')+'<button class=mni data-act=more>'+ic('menu',19)+'Ещё</button></div>';
+renderNotifPanel()}
+const AIC={price:'ruble',owner:'eye',contact:'lock',publish:'upload',deal:'kanban',doc:'doc',finance:'coins',system:'info',export:'download'},ACO={price:AM,owner:RD,contact:RD,publish:BL,deal:VI,doc:CY,finance:E2,system:MU,export:MG};
+function renderNotifPanel(){const o=$('#notifPanel');if(o)o.remove();if(!ui.notifOpen)return;
+const el=document.createElement('div');el.className='np';el.id='notifPanel';
+const m={error:['warn',RD],match:['target',E2],cal:['calendar',BL],parser:['radar',AM],info:['info',CY]};
+el.innerHTML='<div class=nh><b class=sm>Уведомления</b><div class=sp></div>'+BT('notif-read','Прочитать все','','bh bx')+'<button class=ib style="width:28px;height:28px" data-act=bell>'+ic('x',14)+'</button></div><div class=nbb>'
++(S.notifs.length?S.notifs.slice(0,20).map(n=>{const p=m[n.type]||m.info;return '<div class="nit'+(n.read?'':' unread')+'" data-act=notif-go data-id='+n.id+'><div class=ac style="background:'+p[1]+'18;color:'+p[1]+'">'+ic(p[0],15)+'</div><div><p>'+esc(n.text)+'</p><small>'+agoTxt(n.time)+'</small></div></div>'}).join(''):EMP('bell','Пока тихо'))+'</div>';
+document.body.appendChild(el)}
+function pgDashboard(){const u=me(),h=NOW.getHours(),gr=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
+const act=S.props.filter(p=>p.status==='active'),leads=Object.values(S.budgets).reduce((a,b)=>a+b.leads,0),work=S.deals.filter(d=>d.stage!=='closed');
+const fc=S.deals.filter(d=>['deposit','deal'].includes(d.stage)).reduce((a,d)=>a+d.amount*d.rate/100,0);
+const avg=act.length?Math.round(act.reduce((a,p)=>a+agoDays(p.createdAt),0)/act.length):0,conv=S.deals.length?Math.round(S.deals.filter(d=>d.stage==='closed').length/S.deals.length*100):0;
+const K=[['building',E2,act.length,'Активных лотов',S.props.filter(p=>p.status==='draft').length+' черновик',MU],['fire',AM,leads,'Лидов за 30 дней','+12%',EM],['kanban',BL,work.length,'Сделок в работе',conv+'% закр.',BL],['ruble',VI,shortM(fc)+' ₽','Комиссия · прогноз','бронь+сделка',MU],['clock',CY,avg+' дн','Средняя экспозиция',act.filter(p=>agoDays(p.createdAt)>45).length+' зависших',RD]];
+const dd=ui.dept==='all'?S.deals:S.deals.filter(d=>(U(d.agentId)||{}).dept===ui.dept),sc=STAGES.map(s=>dd.filter(d=>d.stage===s.id).length),mx=Math.max.apply(null,sc.concat([1]));
+const cr=Object.keys(S.budgets).map(k=>Object.assign({k,cpl:S.budgets[k].leads?Math.round(S.budgets[k].spend/S.budgets[k].leads):0},S.budgets[k])),mc=Math.max.apply(null,cr.map(c=>c.cpl).concat([1])),ac=Math.round(cr.reduce((a,c)=>a+c.spend,0)/(leads||1));
+const st=act.filter(p=>agoDays(p.createdAt)>45).sort((a,b)=>agoDays(b.createdAt)-agoDays(a.createdAt));
+const ag=S.users.filter(x=>x.role!=='intern').map(a=>{const ds=S.deals.filter(d=>d.agentId===a.id);return{a,n:ds.length,cm:ds.filter(d=>d.stage==='closed').reduce((x,d)=>x+d.amount*d.rate/100,0)}}).sort((x,y)=>y.n-x.n),ma=Math.max.apply(null,ag.map(x=>x.n).concat([1]));
+const depts=['all'].concat(Array.from(new Set(S.users.map(x=>x.dept))));
+return '<div class=stg><div class=hero style="--i:0"><div class=fw style="gap:20px"><div style="flex:1;min-width:220px"><h2>'+gr+', '+esc(u.name.split(' ')[0])+'</h2><div class=hd>'+WD[(NOW.getDay()+6)%7]+', '+fmtFull(NOW)+' · '+RN[S.role]+'</div>'
++'<div class=fw style="margin-top:16px">'+BT('prop-new',' Объект','plus','ba bs2')+BT('deal-new',' Сделка','plus','bg bs2')+BT('cal-new',' Показ','calendar','bg bs2')+'</div></div>'
++'<div class=hs><div><b>'+conv+'%</b><span>Лид → Сделка</span></div><div><b>'+num(ac)+' ₽</b><span>Средний CPL</span></div><div><b>'+S.viewings.filter(v=>v.date===iso(NOW)).length+'</b><span>Показов сегодня</span></div></div></div></div>'
++'<div class=kpis>'+K.map((k,i)=>'<div class="card kpi" style="--i:'+(i+1)+'"><div class=ki style="background:'+k[1]+'16;color:'+k[1]+'">'+ic(k[0],17)+'</div><span class=kt style="background:'+k[5]+'14;color:'+k[5]+'">'+k[4]+'</span><b class=mono>'+k[2]+'</b><span>'+k[3]+'</span></div>').join('')+'</div>'
++'<div class=g12 style="margin-top:16px">'
++CARD('<h3>Воронка конверсий</h3><small>по этапам</small><div class=sp></div><select class=input style="width:auto" data-chg=dept>'+depts.map(d=>'<option value="'+d+'"'+(ui.dept===d?' selected':'')+'>'+(d==='all'?'Все отделы':d)+'</option>').join('')+'</select>',
+STAGES.map((s,i)=>{const n=sc[i],nx=sc[i+1],cv=i<5?(n?Math.round(clamp(nx/n,0,1)*100):0):null;
+return '<div class=fr><div>'+s.name+'</div><div class=fb><i style="width:'+Math.max(n/mx*100,n?9:0)+'%;background:'+s.c+'">'+n+'</i></div><div class=cv>'+(cv!==null?'→ <b>'+cv+'%</b>':'<b style="color:'+s.c+'">финал</b>')+'</div></div>'}).join('')
++'<div class=hr></div><div class="flex sm mut">'+ic('info',14)+' Конверсия между соседними этапами</div>','grid-column:span 7;--i:6')
++CARD('<h3>Эффективность площадок</h3><div class=sp></div>'+donutSVG(cr.map(c=>({v:c.leads,c:CH[c.k].color})),92),
+'<div class="cr crh"><span>Канал</span><span>Лиды</span><span>Звон.</span><span>CPL</span><span>Стоимость лида</span></div>'
++cr.map(c=>'<div class=cr><span class=flex style="gap:6px"><span class=dot style="background:'+CH[c.k].color+'"></span><b>'+CH[c.k].name.replace('Собственный ','')+'</b></span><span class="mono b">'+c.leads+'</span><span class=mono>'+c.calls+'</span><span class="mono b" style="color:'+(c.cpl<=ac?'var(--em)':'#B07514')+'">'+num(c.cpl)+'</span><div class=cpb><i style="width:'+(c.cpl/mc*100)+'%;background:'+(c.cpl<=ac?E2:AM)+'"></i></div></div>').join('')
++'<div class=hr></div><div class="flex sm"><span class=mut>Бюджет: <b class=mono>'+money(cr.reduce((a,c)=>a+c.spend,0))+'</b></span><div class=sp></div>'+BT('nav','Финансы ','arrowR','bh bx',' data-r=finance')+'</div>','grid-column:span 5;--i:7')
++CARD('<h3>Ликвидность</h3><small>зависшие &gt; 45 дней</small><div class=sp></div>'+B(ic('fire',12)+' '+st.length,RD),
+(st.length?st.slice(0,4).map(p=>'<div class=lr>'+TH(p)+'<div style="flex:1;min-width:0"><b class="sm trunc">'+esc(p.title)+'</b><span class="xs mut">'+money(p.price)+' · '+p.views+' просмотров</span></div>'+sparkSVG(p.priceHistory,90,30)+'<span class="dy hot">'+agoDays(p.createdAt)+' дн</span>'+BT('price-open',' Цена','trendD','bg bx',' data-id='+p.id)+'</div>').join(''):EMP('check','Зависших лотов нет'))
++'<div class=hr></div><div class="flex sm mut">'+ic('clock',14)+' Средняя экспозиция: <b>'+avg+' дн</b></div>','grid-column:span 7;--i:8')
++'<div style="grid-column:span 5;display:flex;flex-direction:column;gap:16px;--i:9">'
++CARD('<h3>Риелторы</h3><small>сделки · комиссия</small>',ag.map(x=>'<div class=ar>'+av(x.a.name,x.a.id,32)+'<div><div class="flex sm"><b>'+esc(x.a.name)+'</b><span class="xs mut">'+esc(x.a.dept)+'</span></div><div class=ab><i style="width:'+(x.n/ma*100)+'%"></i></div></div><div style="text-align:right"><b class="sm mono">'+x.n+' сд.</b><div class="xs mut mono">'+shortM(x.cm)+' ₽</div></div></div>').join(''))
++CARD('<h3>Последние действия</h3><div class=sp></div>'+BT('nav','Аудит ','arrowR','bh bx',' data-r=audit'),S.audit.slice(0,5).map(a=>{const c=ACO[a.type]||MU;return '<div class=ai><div class=ac style="background:'+c+'16;color:'+c+'">'+ic(AIC[a.type]||'dot',14)+'</div><div style="min-width:0"><div class=trunc><b>'+esc((U(a.userId)||{}).name||'Система')+'</b> · '+esc(a.details)+'</div><small class="mut xs">'+esc(a.obj)+' · '+agoTxt(a.time)+'</small></div></div>'}).join(''))+'</div></div></div>'}
+function propFiltered(){let l=S.props.slice();const f=ui.pf;
+if(f.q){const q=f.q.toLowerCase();l=l.filter(p=>(p.title+' '+p.address+' '+p.cadastral+' '+((C(p.ownerId)||{}).name||'')).toLowerCase().includes(q))}
+if(f.deal!=='all')l=l.filter(p=>p.dealType===f.deal);
+if(f.status!=='all')l=l.filter(p=>p.status===f.status);
+if(f.cat==='commerce')l=l.filter(p=>COMMERCIAL.includes(p.category));
+else if(f.cat==='stale')l=l.filter(p=>p.status==='active'&&agoDays(p.createdAt)>45);
+else if(f.cat==='nophoto')l=l.filter(p=>!p.photos.length);
+else if(f.cat==='mine')l=l.filter(p=>p.agentId===me().id);
+else if(f.cat!=='all')l=l.filter(p=>p.category===f.cat);
+const s=f.sort;return l.sort((a,b)=>s==='priceAsc'?a.price-b.price:s==='priceDesc'?b.price-a.price:s==='days'?agoDays(b.createdAt)-agoDays(a.createdAt):s==='area'?b.areaTotal-a.areaTotal:new Date(b.createdAt)-new Date(a.createdAt))}
+const STP={active:['Активен',E2],draft:['Черновик',MU],archived:['Архив',BL],deal:['В сделке',VI]};
+const chDots=p=>'<div class=cd>'+Object.keys(CH).map(k=>{const s=p.channels[k];let c='#D4CEBE',t='не подключён';
+if(s.enabled){if(s.status==='published'){c=CH[k].color;t='опубликовано'}else if(s.status==='error'){c=RD;t='ошибка: '+s.error}else if(s.status==='removed'){c='#B0A996';t='снято'}else{c=AM;t='черновик'}}
+return '<span class=dot style="background:'+c+'" title="'+esc(CH[k].name+': '+t)+'"></span>'}).join('')+'</div>';
+function pgProperties(){const l=propFiltered(),all=l.length&&l.every(p=>ui.sel.has(p.id));
+return '<div class=ph><div><h1>Объекты</h1><p>Двухосевая типизация по Циан XML · '+S.props.length+' лотов</p></div><div class=sp></div>'+BT('bulk-xml-all',' Экспорт XML',perm('export')?'download':'lock')+BT('prop-new',' Новый объект','plus','bp')+'</div>'
++'<div class=tb><input class="input gs" placeholder="Поиск: название, адрес, кадастр…" value="'+esc(ui.pf.q)+'" data-inp=pq>'
++'<select class=input data-chg=pdeal><option value=all>Все сделки</option>'+O(DT).map(p=>'<option value='+p[0]+(ui.pf.deal===p[0]?' selected':'')+'>'+p[1].name+'</option>').join('')+'</select>'
++'<select class=input data-chg=pcat><option value=all>Все категории</option>'+Object.keys(CG).map(g=>'<optgroup label="'+g+'">'+O(CG[g]).map(p=>'<option value='+p[0]+(ui.pf.cat===p[0]?' selected':'')+'>'+p[1]+'</option>').join('')+'</optgroup>').join('')+'</select>'
++'<select class=input data-chg=pstatus><option value=all>Любой статус</option>'+Object.keys(STP).map(k=>'<option value='+k+(ui.pf.status===k?' selected':'')+'>'+STP[k][0]+'</option>').join('')+'</select>'
++'<select class=input data-chg=psort>'+[['new','Сначала новые'],['priceAsc','Цена ↑'],['priceDesc','Цена ↓'],['days','Экспозиция'],['area','Площадь ↓']].map(x=>'<option value='+x[0]+(ui.pf.sort===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></div>'
++'<div class=vc>'+[['all','Все'],['mine','Мои'],['stale','Зависшие >45 дн'],['commerce','Коммерция'],['nophoto','Без фото']].map(x=>'<button class="chip'+(ui.view===x[0]?' on':'')+'" data-act=view-set data-k='+x[0]+'>'+x[1]+'</button>').join('')
++S.views.map(v=>'<span class="chip'+(ui.view===v.id?' on':'')+'" data-act=view-set data-k='+v.id+'>'+esc(v.name)+'<span class=cx data-act=view-del data-id='+v.id+'>'+ic('x',11)+'</span></span>').join('')
++'<button class=chip data-act=view-save style="border-style:dashed">'+ic('plus',12)+' Сохранить вид</button></div>'
++(ui.sel.size?'<div class=bb><b>'+ui.sel.size+' выбрано</b><div class=sp></div>'+BT('bulk-publish',' Выгрузить','upload','bg bs2')+BT('bulk-xml',' XML','code','bg bs2')+BT('bulk-archive',' В архив','trash','bg bs2')+BT('bulk-clear',' Снять','x','bg bs2')+'</div>':'')
++'<div class=card><div style="overflow-x:auto"><table class=tbl><thead><tr><th style="width:34px"><input type=checkbox class=check data-chg=sel-all'+(all?' checked':'')+'></th><th>Лот</th><th>Тип</th><th>Цена</th><th class=hidem>Агент</th><th>Срок</th><th>Каналы</th><th class=hidem>Статус</th></tr></thead><tbody>'
++(l.length?l.map(p=>{const d=agoDays(p.createdAt),s=STP[p.status],a=U(p.agentId);
+return '<tr class="clk'+(ui.sel.has(p.id)?' selrow':'')+'" data-act=prop-open data-id='+p.id+'><td><input type=checkbox class=check data-chg=sel-prop data-id='+p.id+(ui.sel.has(p.id)?' checked':'')+'></td>'
++'<td><div class=pt>'+TH(p)+'<div style="min-width:0"><b>'+esc(p.title)+'</b><small>'+esc(p.address)+'</small></div></div></td>'
++'<td><div class=fw style="gap:4px">'+B(DT[p.dealType].short,{sale:EM,rent:BL,daily:AM}[p.dealType])+B(CATS[p.category],MU)+'</div></td>'
++'<td><b class=mono style="white-space:nowrap">'+num(p.price)+' <span class="xs mut">'+DT[p.dealType].unit+'</span></b>'+(p.slots.length?'<div class="xs mut">'+p.slots.length+' слота</div>':'')+'</td>'
++'<td class=hidem><div class=flex>'+(a?av(a.name,a.id,26):'')+'<span class=sm>'+esc(a?a.name.split(' ')[0]:'—')+'</span></div></td>'
++'<td><span class="dy'+(d>45&&p.status==='active'?' hot':'')+'">'+d+' дн</span></td><td>'+chDots(p)+'</td><td class=hidem>'+B(s[0],s[1])+'</td></tr>'}).join(''):'<tr><td colspan=8>'+EMP('building','Ничего не найдено — измените фильтры')+'</td></tr>')+'</tbody></table></div></div>'
++'<div class="fw sm mut" style="margin-top:10px">'+ic('info',14)+' Каналы: '+Object.keys(CH).map(k=>'<span class=flex style="gap:4px"><span class=dot style="background:'+CH[k].color+'"></span>'+CH[k].name.replace('Собственный ','')+'</span>').join('')+'<span class=flex style="gap:4px"><span class=dot style="background:'+RD+'"></span>ошибка</span></div>'}
+const CRN={owner:'Собственник',buyer:'Покупатель',tenant:'Арендатор',realtor:'Риелтор'},CRC={owner:AM,buyer:EM,tenant:CY,realtor:VI};
+const reqSum=c=>{const r=c.request;return r?'<span class=xs>'+DT[r.dealType].short+' · '+r.cats.map(k=>CATS[k]).join(', ')+' · '+(r.max?shortM(r.min||0)+'–'+shortM(r.max)+' ₽':'бюджет открыт')+(r.roomsMin?' · '+r.roomsMin+(r.roomsMax>r.roomsMin?'–'+r.roomsMax:'')+' комн':'')+'</span>':'<span class="mut xs">Заявки нет</span>'};
+function pgClients(){let l=S.contacts.slice();
+if(ui.cr!=='all')l=l.filter(c=>ui.cr==='buyer'?['buyer','tenant'].includes(c.role):c.role===ui.cr);
+if(ui.cq){const q=ui.cq.toLowerCase();l=l.filter(c=>(c.name+' '+c.phone+' '+(c.notes||'')).toLowerCase().includes(q))}
+return '<div class=ph><div><h1>Клиенты</h1><p>Единая база · '+S.contacts.length+' контактов · заявки с автоподбором</p></div><div class=sp></div>'+BT('client-new',' Новый контакт','plus','bp')+'</div>'
++'<div class=tb>'+[['all','Все'],['owner','Собственники'],['buyer','Покупатели / Арендаторы'],['realtor','Риелторы']].map(x=>'<button class="chip'+(ui.cr===x[0]?' on':'')+'" data-act=cr-set data-k='+x[0]+'>'+x[1]+'</button>').join('')+'<div class=sp></div><input class="input gs" placeholder="Поиск…" value="'+esc(ui.cq)+'" data-inp=cq></div>'
++'<div class=card><div style="overflow-x:auto"><table class=tbl><thead><tr><th>Контакт</th><th>Роль</th><th>Телефон</th><th class=hidem>Заявка</th><th>Автоподбор</th><th class=hidem>Сделки</th></tr></thead><tbody>'
++l.map(c=>{const m=c.request?matchesFor(c.request).length:null;
+return '<tr class=clk data-act=client-open data-id='+c.id+'><td><div class=flex>'+av(c.name,c.id,32)+'<div><b class=sm>'+esc(c.name)+'</b><div class="xs mut trunc" style="max-width:220px">'+esc(c.notes||'')+'</div></div></div></td>'
++'<td>'+B(CRN[c.role],CRC[c.role])+'</td><td>'+phoneHTML(c)+'</td><td class=hidem>'+reqSum(c)+'</td>'
++'<td>'+(m!==null?B(ic('target',12)+' '+m+' лот'+(m===1?'':m<5?'а':'ов'),E2):'<span class="mut xs">—</span>')+'</td><td class=hidem><b class="mono sm">'+S.deals.filter(d=>d.clientId===c.id).length+'</b></td></tr>'}).join('')+'</tbody></table></div></div>'
++(!perm('phone')?'<div class="flex sm" style="margin-top:10px;color:#9A6A14">'+ic('lock',14)+' Телефоны собственников скрыты. Попытки просмотра пишутся в аудит.</div>':'')}
+function pgDeals(){return '<div class=ph><div><h1>Воронка сделок</h1><p>Перетаскивайте карточки между этапами · '+S.deals.length+' сделок</p></div><div class=sp></div>'+BT('deal-new',' Новая сделка','plus','bp')+'</div><div class=kb>'
++STAGES.map(s=>{const ds=S.deals.filter(d=>d.stage===s.id);
+return '<div class=kc style="--sc:'+s.c+'" data-drop-stage='+s.id+'><div class=kh><div class=flex><b>'+s.name+'</b>'+B(ds.length,s.c)+'</div><small>комиссия '+shortM(ds.reduce((a,d)=>a+d.amount*d.rate/100,0))+' ₽</small></div><div class=kl>'
++(ds.map(d=>{const c=C(d.clientId),p=P(d.propertyId),a=U(d.agentId),v=S.viewings.find(x=>x.propertyId===d.propertyId&&x.clientId===d.clientId&&x.date>=iso(NOW));
+return '<div class=kd draggable=true data-drag=deal data-id='+d.id+' data-act=deal-open style="--sc:'+s.c+'"><b>'+esc(c?c.name:'—')+'</b><div class=kp>'+esc(p?p.title:'Объект не выбран')+'</div>'
++'<div class=kf><span class=mono>'+shortM(d.amount)+' ₽</span>'+B((CH[d.source]||{name:d.source}).name.replace('Собственный ',''),(CH[d.source]||{color:MU}).color)+'<div class=sp></div>'+(a?av(a.name,a.id,24):'')+'</div>'
++'<div class="flex xs mut" style="margin-top:7px">'+ic('clock',11)+' '+agoDays(d.createdAt)+' дн'+(d.comms.length?' · '+ic('wa',11)+' '+d.comms.length:'')+(v?'<span class=sp></span>'+B(ic('calendar',10)+' '+fmtD(v.date),BL):'')+'</div></div>'}).join('')||'<div class="empty xs">Перетащите сделку сюда</div>')+'</div></div>'}).join('')+'</div>'}
+const colUrl=c=>'https://atlas.estate/s/'+c.slug;
+const rstat=c=>{let l=0,d=0,m=0;Object.values(c.reactions).forEach(r=>{if(r.vote===1)l++;if(r.vote===-1)d++;m+=r.comments.length});return{l,d,m}};
+function pgCollections(){return '<div class=ph><div><h1>Клиентские подборки</h1><p>Публичные брендированные ссылки без контактов собственника</p></div><div class=sp></div>'+BT('col-new',' Новая подборка','plus','bp')+'</div>'
++(S.collections.length?'<div class="cg stg">'+S.collections.map((c,i)=>{const cl=C(c.clientId),a=U(c.agentId),s=rstat(c);
+return '<div class=card style="padding:16px;--i:'+i+'"><div class=flex>'+av(cl?cl.name:'?',c.clientId,36)+'<div style="min-width:0"><b class=sm>'+esc(cl?cl.name:'Клиент')+'</b><div class="xs mut">от '+esc(a?a.name:'')+' · '+fmtD(c.createdAt)+'</div></div><div class=sp></div><button class="pm del" data-act=col-del data-id='+c.id+'>'+ic('trash',14)+'</button></div>'
++'<div class=cth>'+c.propIds.slice(0,4).map(id=>{const p=P(id),x=p&&(p.photos.find(y=>y.isDefault)||p.photos[0]);return x?'<img src="'+x.url+'">':'<div class="th mut">'+ic('image',14)+'</div>'}).join('')+'</div>'
++'<div class=lnk>'+ic('link',13)+'<span>'+colUrl(c)+'</span><button class=pm data-act=copy data-copy="'+colUrl(c)+'">'+ic('copy',13)+'</button></div>'
++'<div class=flex style="margin-top:11px">'+B('👍 '+s.l,E2)+B('👎 '+s.d,RD)+B('💬 '+s.m,CY)+'<div class=sp></div>'+BT('col-preview',' Превью','eye','bg bs2',' data-id='+c.id)+'</div></div>'}).join('')+'</div>':CARD('',EMP('heart','Подборок нет. Откройте заявку клиента и соберите подборку.')+'<div style="text-align:center">'+BT('nav','К заявкам','arrowR','bp bs2',' data-r=clients')+'</div>'))}
+const monday=o=>{const d=new Date(NOW);d.setDate(d.getDate()-((d.getDay()+6)%7)+o*7);d.setHours(0,0,0,0);return d};
+const vOv=(a,b)=>a.date===b.date&&a.start<b.start+b.dur&&b.start<a.start+a.dur;
+const vConflicts=v=>S.viewings.filter(x=>x.id!==v.id&&x.propertyId===v.propertyId&&vOv(x,v));
+function pgCalendar(){const m=monday(ui.calOff),ds=[0,1,2,3,4,5,6].map(i=>{const d=new Date(m);d.setDate(d.getDate()+i);return d}),H0=9,H1=21,HH=54,nm=NOW.getHours()*60+NOW.getMinutes();
+return '<div class=ph><div><h1>Календарь показов</h1><p>Общее расписание · защита от накладок · напоминания</p></div><div class=sp></div><div class=flex>'+BT('cal-prev','','chevL','bg bs2')+BT('cal-today','Сегодня','','bg bs2')+BT('cal-next','','chevR','bg bs2')+'</div><b class=disp style="font-size:13px">'+fmtD(ds[0])+' — '+fmtD(ds[6])+'</b>'+BT('cal-new',' Показ','plus','bp')+'</div>'
++'<div class=cw><div class=cal><div class=cdh style="border-left:none"></div>'+ds.map(d=>'<div class="cdh'+(iso(d)===iso(NOW)?' today':'')+'"><small>'+WD[(d.getDay()+6)%7]+'</small>'+d.getDate()+' '+MS[d.getMonth()]+'</div>').join('')
++'<div>'+Array.from({length:H1-H0},(_,i)=>'<div class=ct>'+pad(H0+i)+':00</div>').join('')+'</div>'
++ds.map(d=>{const k=iso(d);return '<div class=cdy style="height:'+((H1-H0)*HH)+'px">'+Array.from({length:H1-H0},(_,i)=>'<div class=ccl data-act=cal-slot data-date='+k+' data-hour='+(H0+i)+'></div>').join('')
++(k===iso(NOW)&&nm>=H0*60&&nm<=H1*60?'<div class=nl style="top:'+((nm-H0*60)/60*HH)+'px"></div>':'')
++S.viewings.filter(v=>v.date===k).map(v=>{const p=P(v.propertyId),c=C(v.clientId),col=avc(v.agentId);
+return '<div class=cev style="top:'+((v.start-H0*60)/60*HH)+'px;height:'+Math.max(v.dur/60*HH-3,26)+'px;background:'+col+'" data-act=cal-event data-id='+v.id+' title="'+esc(p?p.title:'')+'">'+pad(Math.floor(v.start/60))+':'+pad(v.start%60)+' · '+esc(c?c.name.split(' ')[0]:'')+'<small>'+esc((p?p.title:'').slice(0,28))+'</small></div>'}).join('')+'</div>'}).join('')+'</div></div>'
++'<div class="fw sm mut" style="margin-top:10px">'+ic('info',14)+' Клик по ячейке — быстрый показ. Цвет = агент: '+S.users.filter(u=>u.role!=='intern').map(a=>'<span class=flex style="gap:4px"><span class=dot style="background:'+avc(a.id)+'"></span>'+esc(a.name.split(' ')[0])+'</span>').join('')+'</div>'}
+const parserDup=f=>S.props.find(p=>{const a=(p.address||'').toLowerCase(),t=(f.address||'').toLowerCase().split(/[\s,]+/).filter(x=>x.length>3);
+return t.filter(x=>a.includes(x)).length>=2&&(Math.abs(p.areaTotal-f.area)/Math.max(f.area,1)<.08||(p.dealType===f.dealType&&p.category===f.cat))});
+function pgParser(){const l=ui.psrc==='all'?S.parser:S.parser.filter(f=>f.source===ui.psrc);
+return '<div class=ph><div><h1>Парсер собственников</h1><p>Свежие объявления частных лиц · пополнение базы в один клик</p></div><div class=sp></div>'+BT('parser-refresh',' Обновить ленту','refresh')+'</div>'
++'<div class=tb>'+[['all','Все источники']].concat(Object.keys(CH).filter(k=>k!=='site').map(k=>[k,CH[k].name])).map(x=>'<button class="chip'+(ui.psrc===x[0]?' on':'')+'" data-act=psrc data-k='+x[0]+'>'+x[1]+'</button>').join('')+'<div class=sp></div>'+B(ic('radar',12)+' '+S.parser.length+' в ленте',AM)+'</div>'
++'<div class="card stg">'+(l.length?l.map((f,i)=>{const d=parserDup(f);
+return '<div class=pi2 style="--i:'+i+'"><span class=src style="background:'+CH[f.source].color+'">'+CH[f.source].name+'</span><div style="flex:1;min-width:220px"><div class=fw><b class=sm>'+esc(f.title)+'</b>'+(d?B(ic('warn',11)+' Возможный дубль',AM):'')+'</div>'
++'<div class="xs mut" style="margin-top:2px">'+esc(f.address)+' · '+(f.area>=200?f.area/100+' соток':f.area+' м²')+' · '+esc(f.owner)+' · '+agoTxt(f.time)+'</div>'
++'<div class=flex style="margin-top:6px"><b class="mono sm">'+num(f.price)+' '+DT[f.dealType].unit+'</b>'+phoneHTML({role:'owner',phone:f.phone,id:f.id})+'</div></div>'
++'<div class=flex>'+BT('parser-add',' В базу','plus','bp bs2',' data-id='+f.id)+BT('parser-hide','','x','bg bs2',' data-id='+f.id)+'</div></div>'}).join(''):EMP('radar','Лента пуста — обновите её'))+'</div>'}
+const TPLS=[{id:'exclusive',name:'Эксклюзивный договор',desc:'Продажа с исключительным правом агентства',i:'shield',c:EM},{id:'rent',name:'Договор найма',desc:'Жилое помещение на 11 месяцев',i:'home',c:BL},{id:'advance',name:'Договор аванса',desc:'Фиксация цены и срока сделки',i:'wallet',c:AM},{id:'act',name:'Акт показа',desc:'Подтверждение осмотра — защита комиссии',i:'eye',c:VI}];
+function pgDocuments(){return '<div class=ph><div><h1>Конструктор документов</h1><p>Реквизиты клиента и объекта подставляются из базы</p></div></div><div class="dg stg">'
++TPLS.map((t,i)=>'<div class="card dt" style="--i:'+i+'" data-act=doc-tpl data-id='+t.id+'><div class=dic style="background:'+t.c+'16;color:'+t.c+'">'+ic(t.i,20)+'</div><b>'+t.name+'</b><p>'+t.desc+'</p><div class=flex style="margin-top:14px">'+B('HTML',MU)+'<div class=sp></div><span class="btn bg bs2">'+ic('spark',13)+' Сформировать</span></div></div>').join('')+'</div>'
++CARD('<h3>Как это работает</h3>','<div class="sm mut" style="display:grid;gap:8px"><div class=flex>'+ic('check',14)+' Паспорт, кадастр, цена и площадь берутся из карточек CRM</div><div class=flex>'+ic('check',14)+' Документ скачивается в HTML или копируется текстом</div><div class=flex>'+ic('check',14)+' Факт генерации фиксируется в аудит-логе</div></div>','margin-top:16px')}
+function pgFinance(){const fd=S.deals.filter(d=>['deposit','deal','closed'].includes(d.stage)),cm=S.deals.filter(d=>d.stage==='closed').reduce((a,d)=>a+d.amount*d.rate/100,0),debt=S.receivables.filter(r=>!r.paid).reduce((a,r)=>a+r.amount,0),sp=Object.values(S.budgets).reduce((a,b)=>a+b.spend,0),ld=Object.values(S.budgets).reduce((a,b)=>a+b.leads,0),ed=perm('finance');
+const K=[['coins',E2,shortM(cm)+' ₽','Комиссии закрытых'],['clock',RD,shortM(debt)+' ₽','Дебиторка'],['fire',BL,shortM(sp)+' ₽','Рекламный бюджет'],['target',VI,num(sp/(ld||1))+' ₽','Средний CPL']];
+return '<div class=ph><div><h1>Финансы</h1><p>Сплиты комиссий · дебиторка · бюджеты</p></div>'+(ed?'':B(ic('lock',12)+' Только чтение: '+RN[S.role],AM))+'</div>'
++'<div class="kpis four" style="margin-top:0">'+K.map(k=>'<div class="card kpi"><div class=ki style="background:'+k[1]+'16;color:'+k[1]+'">'+ic(k[0],17)+'</div><b class=mono>'+k[2]+'</b><span>'+k[3]+'</span></div>').join('')+'</div>'
++CARD('<h3>Сплитование комиссий</h3><small>агентство / агент объекта / агент клиента</small>','<div style="overflow-x:auto"><table class=tbl><thead><tr><th>Сделка</th><th>Сумма</th><th>%</th><th>Комиссия</th><th>Сплит</th><th>К выплате</th></tr></thead><tbody>'
++fd.map(d=>{const c=d.amount*d.rate/100,s=d.split,sum=s.agency+s.listing+s.client,bad=sum!==100,st=STAGES.find(x=>x.id===d.stage);
+return '<tr><td><b class=sm>'+esc((C(d.clientId)||{}).name||'')+'</b><div class="xs mut trunc" style="max-width:180px">'+esc((P(d.propertyId)||{}).title||'')+'</div>'+B(st.name,st.c)+'</td><td class="mono b">'+num(d.amount)+'</td>'
++'<td><input class=spi type=number value="'+d.rate+'" data-inp=fin-rate data-id='+d.id+(ed?'':' disabled')+'></td><td class="mono b" id=cm-'+d.id+' style="color:var(--em)">'+num(c)+'</td>'
++'<td><div class=flex style="gap:4px">'+['agency','listing','client'].map(k=>'<input class="spi'+(bad?' bad':'')+'" type=number value="'+s[k]+'" data-inp=fin-split data-id='+d.id+' data-k='+k+(ed?'':' disabled')+'>').join('')+'</div><div class="xs'+(bad?'':' mut')+'" style="'+(bad?'color:var(--rd);font-weight:800':'')+'" id=spsum-'+d.id+'>'+(bad?'Сумма '+sum+'% ≠ 100%':'агентство / объект / клиент')+'</div></td>'
++'<td class="xs mono" id=sppay-'+d.id+'>'+num(c*s.agency/100)+' / '+num(c*s.listing/100)+' / '+num(c*s.client/100)+'</td></tr>'}).join('')+'</tbody></table></div>','margin-top:16px')
++'<div class=g12 style="margin-top:16px">'
++CARD('<h3>Дебиторская задолженность</h3><div class=sp></div>'+B(money(debt),RD),S.receivables.map(r=>'<div class=lr><div class=ac style="background:'+(r.paid?E2:RD)+'16;color:'+(r.paid?E2:RD)+'">'+ic(r.paid?'check':'clock',14)+'</div><div style="flex:1;min-width:0"><b class=sm>'+esc(r.title)+'</b><div class="xs mut">срок '+fmtD(r.due)+'</div></div><b class="mono sm">'+money(r.amount)+'</b>'+(r.paid?B('Оплачено',E2):BT('fin-paid',' Оплачено','check','bg bx',' data-id='+r.id+(ed?'':' disabled')))+'</div>').join(''),'grid-column:span 6')
++CARD('<h3>Бюджеты и CPL</h3><small>сквозная аналитика</small>','<table class=tbl><thead><tr><th>Канал</th><th>Бюджет</th><th>Лиды</th><th>Звонки</th><th>CPL</th></tr></thead><tbody>'
++Object.keys(S.budgets).map(k=>{const b=S.budgets[k];return '<tr><td><span class=flex style="gap:6px"><span class=dot style="background:'+CH[k].color+'"></span><b class=sm>'+CH[k].name+'</b></span></td><td><input class=mi2 type=number step=1000 value="'+b.spend+'" data-inp=fin-budget data-k='+k+(ed?'':' disabled')+'></td><td class=mono>'+b.leads+'</td><td class=mono>'+b.calls+'</td><td class="mono b" id=cpl-'+k+' style="color:var(--em)">'+num(b.leads?b.spend/b.leads:0)+'</td></tr>'}).join('')+'</tbody></table>','grid-column:span 6')+'</div>'}
+const ATN={all:'Все',price:'Цена',owner:'Контакты',contact:'Контакты',publish:'Публикация',export:'Экспорт',deal:'Сделки',doc:'Документы',finance:'Финансы',system:'Система'};
+function pgAudit(){let l=S.audit;
+if(ui.af!=='all')l=l.filter(a=>ui.af==='contact'?['owner','contact'].includes(a.type):a.type===ui.af);
+if(ui.aq){const q=ui.aq.toLowerCase();l=l.filter(a=>(a.obj+' '+a.details+' '+((U(a.userId)||{}).name||'')).toLowerCase().includes(q))}
+return '<div class=ph><div><h1>RBAC и аудит</h1><p>Ролевая модель доступа и журнал критических действий</p></div><div class=sp></div>'+BT('audit-export',' Экспорт журнала',perm('export')?'download':'lock')+BT('demo-reset',' Сбросить демо','refresh','bd',S.role==='admin'?'':' disabled')+'</div><div class=g12>'
++CARD('<h3>Матрица доступа</h3><small>текущая роль подсвечена</small>','<table class="tbl rb"><thead><tr><th>Право</th>'+O(RN).map(p=>'<th class="'+(S.role===p[0]?'cur':'')+'">'+p[1]+'</th>').join('')+'</tr></thead><tbody>'
++Object.keys(PN).map(k=>'<tr><td class=sm>'+PN[k]+'</td>'+Object.keys(RN).map(r=>'<td class="'+(S.role===r?'cur':'')+'"><span style="color:'+(PERM[r][k]?'var(--em)':'var(--rd)')+'">'+ic(PERM[r][k]?'check':'x',15,2.2)+'</span></td>').join('')+'</tr>').join('')+'</tbody></table><div class="xs mut" style="margin-top:10px">'+ic('info',12)+' Переключите роль в шапке — ограничения применятся сразу.</div>','grid-column:span 5')
++CARD('<h3>Аудит-лог</h3>'+B(S.audit.length+' записей',MU)+'<div class=sp></div><input class=input style="width:170px" placeholder="Поиск…" value="'+esc(ui.aq)+'" data-inp=aq>',
+'<div class=fw style="margin-bottom:10px">'+['all','price','contact','publish','deal','export','finance','doc','system'].map(k=>'<button class="chip'+(ui.af===k?' on':'')+'" style="padding:4px 10px;font-size:11.5px" data-act=af-set data-k='+k+'>'+ATN[k]+'</button>').join('')+'</div><div style="max-height:430px;overflow-y:auto">'
++(l.length?l.slice(0,60).map(a=>{const c=ACO[a.type]||MU,u=U(a.userId);return '<div class=ai><div class=ac style="background:'+c+'16;color:'+c+'">'+ic(AIC[a.type]||'dot',14)+'</div><div style="flex:1;min-width:0"><div class=sm><b>'+esc(u?u.name:'Система')+'</b> '+B(ATN[a.type]||a.type,c)+'</div><div class=sm>'+esc(a.details)+'</div><small class="mut xs">'+esc(a.obj)+' · '+fmtDT(a.time)+'</small></div></div>'}).join(''):EMP('shield','Записей нет'))+'</div>','grid-column:span 7')+'</div>'}
+const PAGES={dashboard:pgDashboard,properties:pgProperties,clients:pgClients,deals:pgDeals,collections:pgCollections,calendar:pgCalendar,parser:pgParser,documents:pgDocuments,finance:pgFinance,audit:pgAudit};
+function renderPage(){$('#page').innerHTML=(PAGES[ui.route]||pgDashboard)();const e=$('#page');e.style.animation='none';void e.offsetWidth;e.style.animation=''}
+function renderAll(){renderChrome();renderPage();if(ui.drawer)renderDrawer();if(ui.modal)renderModal()}
+function nav(r){ui.route=r;ui.notifOpen=false;closeModal();closeDrawer();$('#sidebar').classList.remove('open');renderChrome();renderPage();window.scrollTo({top:0});snd('tick')}
+function globalSearch(q){const d=$('#gsDrop');if(!d)return;q=q.trim().toLowerCase();if(q.length<2){d.innerHTML='';return}
+const ps=S.props.filter(p=>(p.title+' '+p.address).toLowerCase().includes(q)).slice(0,4),cs=S.contacts.filter(c=>c.name.toLowerCase().includes(q)).slice(0,4),ds=S.deals.filter(x=>(((C(x.clientId)||{}).name||'')+' '+((P(x.propertyId)||{}).title||'')).toLowerCase().includes(q)).slice(0,3);
+if(!ps.length&&!cs.length&&!ds.length){d.innerHTML='<div class=sd><div class="empty xs">Ничего не найдено</div></div>';return}
+d.innerHTML='<div class=sd>'+(ps.length?'<div class=sg>Объекты</div>'+ps.map(p=>'<div class=si data-act=prop-open data-id='+p.id+'>'+ic('building',15)+'<div><b class=sm>'+esc(p.title)+'</b><small>'+money(p.price)+'</small></div></div>').join(''):'')
++(cs.length?'<div class=sg>Клиенты</div>'+cs.map(c=>'<div class=si data-act=client-open data-id='+c.id+'>'+ic('users',15)+'<div><b class=sm>'+esc(c.name)+'</b><small>'+CRN[c.role]+'</small></div></div>').join(''):'')
++(ds.length?'<div class=sg>Сделки</div>'+ds.map(x=>'<div class=si data-act=deal-open data-id='+x.id+'>'+ic('kanban',15)+'<div><b class=sm>'+esc((C(x.clientId)||{}).name||'')+'</b><small>'+STAGES.find(s=>s.id===x.stage).name+'</small></div></div>').join(''):'')+'</div>'}
+function openDrawer(k,id,tab){ui.drawer={kind:k,id,tab:tab||(k==='prop'?'main':'info')};if(k==='client')ui.matchSel=new Set();renderDrawer();document.body.classList.add('locked');snd('tick')}
+function closeDrawer(){ui.drawer=null;$('#drawerRoot').classList.remove('open');$('#drawerRoot').innerHTML='';if(!ui.modal)document.body.classList.remove('locked')}
+function renderDrawer(){if(!ui.drawer)return;const k=ui.drawer.kind,id=ui.drawer.id;
+$('#drawerRoot').innerHTML='<div class=scrim data-act=drawer-close></div><div class=drawer>'+(k==='prop'?drProp(id):k==='client'?drClient(id):drDeal(id))+'</div>';
+requestAnimationFrame(()=>$('#drawerRoot').classList.add('open'))}
+const drTabs=t=>'<div class=tabs>'+t.map(x=>'<button class="tab'+(ui.drawer.tab===x[0]?' on':'')+'" data-act=dr-tab data-k='+x[0]+'>'+ic(x[2],14)+x[1]+'</button>').join('')+'</div>';
+const drHead=(t,s,tabs,extra)=>'<div class=dh><div class=t><div style="flex:1;min-width:0"><h2>'+esc(t)+'</h2><div class=sub>'+esc(s)+'</div></div>'+(extra||'')+'<button class=ib data-act=drawer-close>'+ic('x',17)+'</button></div>'+drTabs(tabs)+'</div>';
+const locOptions=sel=>'<option value="">— Без привязки —</option>'+S.locs.map(l=>'<option value='+l.id+(sel===l.id?' selected':'')+'>'+esc(l.name)+' · '+KN[l.kind]+'</option>').join('');
+const id0=(p,nw)=>nw?'new':p.id;
+function drProp(id){const nw=id==='new',p=nw?null:P(id);if(!nw&&!p)return EMP('warn','Лот не найден');
+const t=ui.drawer.tab,tabs=[['main','Основное','building'],['media','Медиа ('+(p?p.photos.length:0)+')','image'],['listing','Мультилистинг','upload']];
+if(!nw&&COMMERCIAL.includes(p.category))tabs.push(['slots','Слоты ('+p.slots.length+')','layout']);
+tabs.push(['history','История','clock']);
+const body=nw&&t!=='main'?EMP('info','Сначала сохраните лот на вкладке «Основное»'):t==='main'?drPropMain(p,nw):t==='media'?drPropMedia(p):t==='listing'?drPropListing(p):t==='slots'?drPropSlots(p):drPropHistory(p);
+return drHead(nw?'Новый объект':p.title,nw?'Черновик':DT[p.dealType].name+' · '+CATS[p.category]+' · '+p.id+(p.cadastral?' · '+p.cadastral:''),tabs,nw?'':chDots(p))
++'<div class=drb id=drBody>'+body+'</div><div class=df>'
++(!nw&&perm('del')?BT('prop-del',' Удалить','trash','bd bs2',' data-id='+p.id):'')+(!nw?BT('price-open',' Цена','ruble','bg bs2',' data-id='+p.id):'')+'<div class=sp></div>'
++(t==='main'?BT('prop-save',' Сохранить лот','check','bp',' data-id='+id):'')
++(t==='listing'&&!nw?BT('xml',' XML','code','bg',' data-id='+p.id)+BT('validate',' Проверка','shield','bg',' data-id='+p.id)+BT('publish',' Выгрузить','upload','bp',' data-id='+p.id):'')
++(t==='media'&&!nw?'<span class="xs mut">'+p.photos.length+'/50 · мин. 600×800</span>':'')+'</div>'}
+function drPropMain(p,nw){const d=p||{title:'',dealType:'sale',category:'flat',locationId:'',houseId:'',address:'',lat:'',lng:'',metro:'',year:'',floorsTotal:'',houseType:'',parking:'',infra:'',bclass:'',rooms:1,floor:1,areaTotal:'',areaLiving:'',areaKitchen:'',price:'',cadastral:'',ddu:'',description:'',tags:[],agentId:me().role==='intern'?'u2':me().id,ownerId:'',status:'draft'};
+const l=L(d.locationId),ih=l?inhOf(l,d.houseId):null;
+return SEC('kanban','Двухосевая типизация',R([F('Тип сделки',SL('dealType',O(DT).map(x=>[x[0],x[1].name]),d.dealType,' data-chg=ptype')),F('Категория (Циан XML)','<select class=input data-f=category data-chg=ptype>'+Object.keys(CG).map(g=>'<optgroup label="'+g+'">'+O(CG[g]).map(x=>'<option value='+x[0]+(d.category===x[0]?' selected':'')+'>'+x[1]+' ('+x[0]+')</option>').join('')+'</optgroup>').join('')+'</select>')])
++'<div class="fld mt"><label>Заголовок <span id=titleLen class=mut>'+(d.title||'').length+'/33 для Топ</span></label>'+IN('title',d.title,'',' data-inp=title-len')+'</div>')
++SEC('pin','Локация и наследование',R([F('Родительский объект','<select class=input data-f=locationId data-chg=loc>'+locOptions(d.locationId)+'</select>'),
+'<div class=fld id=houseWrap style="'+(l&&l.houses?'':'display:none')+'"><label>Корпус</label><select class=input data-f=houseId data-chg=loc id=houseSel>'+(l&&l.houses?l.houses.map(h=>'<option value='+h.id+(d.houseId===h.id?' selected':'')+'>'+h.name+' · '+h.year+' · '+h.floors+' эт.</option>').join(''):'')+'</select></div>'])
++'<div id=inhPanel style="margin-top:11px">'+(ih?inhHTML(l,ih):'')+'</div>'
++'<div class="frow mt">'+F('Адрес лота',IN('address',d.address,'','','f-address'))+'</div>'
++R([F('Широта',IN('lat',d.lat,'','','f-lat')),F('Долгота',IN('lng',d.lng,'','','f-lng')),F('Метро',IN('metro',d.metro,'','','f-metro'))],1)
++R([F('Год постройки',IN('year',d.year||'','number','','f-year')),F('Этажность здания',IN('floorsTotal',d.floorsTotal||'','number','','f-floorsTotal'),'Обязательно для Циан'),F('Тип дома',IN('houseType',d.houseType,'','','f-houseType'))],1)
++R([F('Парковка',IN('parking',d.parking,'','','f-parking')),F('Класс БЦ/ТЦ',IN('bclass',d.bclass||'','','','f-bclass'))],1)
++'<div class="fld mt"><label>Инфраструктура</label>'+IN('infra',d.infra,'','','f-infra')+'</div>')
++SEC('layout','Характеристики и цена',R([F('Комнат',IN('rooms',d.rooms,'number')),F('Этаж лота',IN('floor',d.floor,'number')),F('Цена, '+DT[d.dealType].unit,IN('price',d.price,'number','','f-price'))])
++R([F('Общая, м²',IN('areaTotal',d.areaTotal,'number',' step=0.1','f-areaTotal')),F('Жилая, м²',IN('areaLiving',d.areaLiving,'number',' step=0.1')),F('Кухня, м²',IN('areaKitchen',d.areaKitchen,'number',' step=0.1'))],1)
++'<div class="xs mut" style="margin-top:7px">'+ic('info',12)+' Правило: общая ≥ жилая + кухня + 5 м²</div>'
++R([F('Кадастровый номер','<div class=flex>'+IN('cadastral',d.cadastral,'','','f-cadastral')+BT('egrn',' ЕГРН','search','bg bs2',' data-id='+id0(p,nw)+' id=egrnBtn')+'</div>','Автозаполнение из Росреестра'),
+'<div class=fld id=dduWrap style="'+(d.category==='newBuildingFlat'?'':'display:none')+'"><label>Номер ДДУ</label>'+IN('ddu',d.ddu,'','','f-ddu')+'<span class=hint>214-ФЗ для столичных новостроек</span></div>'],1))
++SEC('users','Ответственные',R([F('Собственник',SL('ownerId',[['','— выбрать —']].concat(S.contacts.filter(c=>c.role==='owner').map(c=>[c.id,c.name])),d.ownerId)),F('Агент',SL('agentId',S.users.map(u=>[u.id,u.name+' ('+RN[u.role]+')']),d.agentId)),F('Статус',SL('status',Object.keys(STP).map(k=>[k,STP[k][0]]),d.status))]))
++SEC('spark','Описание и теги',F('Теги через запятую',IN('tags',(d.tags||[]).join(', ')))
++'<div class="fld mt"><label>Описание</label><textarea class=input data-f=description id=f-desc rows=5>'+esc(d.description)+'</textarea></div>'
++'<div class=fw style="margin-top:9px">'+BT('ai-desc',' AI-описание','spark','ba bs2',' data-id='+id0(p,nw))+BT('sanitize-live',' Санитайзер','shield','bg bs2')+'<span class="xs mut">Очистка &amp; № / \\ и HTML перед XML</span></div>')}
+function inhHTML(l,i){return '<div class=inh><div class=ih2>'+ic('building',14)+' Наследуется из «'+esc(l.name)+'» '+B(KN[l.kind],EM)+'</div><div class=it><span>'+esc(i.address)+'</span><span>'+i.lat+', '+i.lng+'</span><span>'+esc(i.metro)+'</span>'+(i.year?'<span>'+i.year+' г.</span>':'')+(i.floorsTotal?'<span>'+i.floorsTotal+' эт.</span>':'')+(i.houseType?'<span>'+esc(i.houseType)+'</span>':'')+(i.bclass?'<span>Класс '+esc(i.bclass)+'</span>':'')+(i.parking?'<span>'+esc(i.parking)+'</span>':'')+'</div><div class=xs style="margin-top:7px;color:var(--em)">'+esc(i.infra)+'</div></div>'}
+function drPropMedia(p){const du=dupPhotoIds(p);
+return SEC('image','Фотографии','<div class=fw>'+BT('photo-upload',' Загрузить','upload','bp bs2')+BT('photo-camera',' С камеры','camera','bg bs2')+BT('photo-demo',' Демо-фото','image','bg bs2',' data-id='+p.id)+'<div class=sp></div>'+B(p.photos.length+'/50',p.photos.length>50?RD:MU)+'</div><div class="xs mut" style="margin-top:8px">'+ic('info',12)+' Drag-and-drop меняет порядок. ★ — главное (IsDefault), планировка — LayoutPhoto.</div>')
++SEC('droplet','Водяные знаки','<div class=flex style="background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px"><label class=sw><input type=checkbox data-chg=wm-site data-id='+p.id+(p.watermarkSite?' checked':'')+'><i></i></label><div><b class=sm>Логотип на собственном сайте</b><div class="xs mut">В XML-фиды уходят оригиналы без знаков.</div></div></div>'
++(p.photos.some(x=>x.watermark)?'<div class="vi warn" style="margin-top:10px">'+ic('warn',15)+' Есть фото с водяным знаком — Циан отклонит фид. Нажмите каплю на фото, чтобы вернуть оригинал.</div>':''))
++'<div class=pg>'+p.photos.map(x=>{const low=x.w<600||x.h<800;
+return '<div class=pc draggable=true data-drag=photo data-photo-id='+x.id+' data-pid='+p.id+'><img src="'+x.url+'" draggable=false><div class=pb>'+(x.isDefault?B('★ Главное',AM):'')+(x.isLayout?B('Планировка',BL):'')+(du.has(x.id)?B('Дубль',RD):'')+(low?B('&lt;600×800',RD):'')+(x.watermark?B('WM',VI):'')+'</div><span class=pr>'+x.w+'×'+x.h+'</span><div class=pf><span class=pm style="cursor:grab">'+ic('grip',13)+'</span>'
++'<button class="pm'+(x.isDefault?' on':'')+'" data-act=photo-default data-id='+x.id+' data-pid='+p.id+'>'+ic('star',13)+'</button><button class="pm'+(x.isLayout?' on':'')+'" data-act=photo-layout data-id='+x.id+' data-pid='+p.id+'>'+ic('layout',13)+'</button>'
++(x.watermark?'<button class=pm data-act=photo-clean data-id='+x.id+' data-pid='+p.id+'>'+ic('droplet',13)+'</button>':'')+'<button class="pm del" data-act=photo-del data-id='+x.id+' data-pid='+p.id+'>'+ic('trash',13)+'</button></div></div>'}).join('')
++(p.photos.length?'':'<div style="grid-column:1/-1">'+EMP('image','Фото нет — лот не пройдёт валидацию')+'</div>')+'</div>'}
+function drPropListing(p){const v=validateProp(p);
+return '<div class="sect fw">'+B(ic(v.errs.length?'warn':'check',12)+' Pre-flight: '+(v.errs.length?v.errs.length+' ошибок':'готов'),v.errs.length?RD:E2)+(v.warns.length?B(v.warns.length+' предупреждений',AM):'')+'<div class=sp></div><span class="xs mut">Колл-трекинг: <b class=mono>'+esc(p.tracking)+'</b></span></div>'
++Object.keys(CH).map(k=>{const c=CH[k],s=p.channels[k],st=s.enabled?{published:['Опубликовано',E2],error:['Ошибка модерации',RD],removed:['Снято',MU],draft:['Черновик',AM]}[s.status]||['Черновик',AM]:['Отключён',MU];
+return '<div class=cc style="--cc:'+c.color+'"><div class=cch><span class=dot style="background:'+c.color+'"></span><b>'+c.name+'</b><span class=knd>'+c.kind+'</span>'+B(st[0],st[1])+'<div class=sp></div><label class=sw><input type=checkbox data-chg=ch-toggle data-id='+p.id+' data-k='+k+(s.enabled?' checked':'')+'><i></i></label></div>'
++(s.enabled?'<div class=cst>'+F('Продвижение','<select class=input data-chg=ch-promo data-id='+p.id+' data-k='+k+'>'+[['standard','Standard'],['premium','Premium'],['top','Top 3']].map(x=>'<option value='+x[0]+(s.promo===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>')
++F('Ставка, ₽','<input class=input type=number value="'+s.bid+'" data-inp=ch-bid data-id='+p.id+' data-k='+k+(s.promo==='standard'?' disabled':'')+'>')
++F('Дневной лимит, ₽','<input class=input type=number value="'+s.dailyLimit+'" data-inp=ch-limit data-id='+p.id+' data-k='+k+(s.promo==='standard'?' disabled':'')+'>')+'</div>'
++(s.promo!=='standard'?'<div class="fld mt"><label>Заголовок 8–33 символа</label><input class=input data-inp=ch-title data-id='+p.id+' data-k='+k+' value="'+esc(s.title||p.title)+'"></div>':'')
++(s.status==='error'&&s.error?'<div class=cer>'+ic('warn',15)+'<div><b>Причина:</b> '+esc(s.error)+'</div></div>':'')
++(s.status==='published'&&s.url?'<div class=clk2>'+ic('link',13)+'<a href="'+esc(s.url)+'" data-act=demo-link>'+esc(s.url)+'</a><button class=pm data-act=copy data-copy="'+esc(s.url)+'">'+ic('copy',12)+'</button><div class=sp></div>'+BT('ch-remove','Снять','','bh bx',' data-id='+p.id+' data-k='+k)+'</div>':'')
++(s.promo!=='standard'?'<div class="xs mut" style="margin-top:7px">'+ic('fire',11)+' Аукцион '+s.bid+' ₽, лимит '+s.dailyLimit+' ₽ (AuctionPerClick)</div>':''):'')+'</div>'}).join('')
++'<div class="xs mut">'+ic('info',12)+' «Выгрузить» проверяет обязательные поля, 214-ФЗ, площади, заголовки, знаки и санитайзер.</div>'}
+function drPropSlots(p){const sum=p.slots.reduce((a,s)=>a+s.area,0),tot=p.slots.reduce((a,s)=>a+s.area*s.rate,0),over=sum>p.areaTotal+.01;
+return SEC('layout','MultiListingSlots · нарезка','<div class="xs mut" style="margin-bottom:12px">От 2 до 30 слотов, каждый выгружается отдельным объявлением с ExternalId «'+p.id+'-N».</div>'
++'<div class="sr xs b mut"><span>N</span><span>Площадь, м²</span><span>Ставка, '+(p.dealType==='sale'?'₽/м²':DT[p.dealType].unit.replace('₽','₽/м²'))+'</span><span>Сумма</span><span></span></div><div id=slotList>'
++p.slots.map((s,i)=>'<div class=sr><b class="sm mut">'+(i+1)+'</b><input class=input type=number step=0.1 value="'+s.area+'" data-inp=slot data-id='+p.id+' data-sid='+s.id+' data-k=area><input class=input type=number value="'+s.rate+'" data-inp=slot data-id='+p.id+' data-sid='+s.id+' data-k=rate><b class="sm mono" id=slotSum-'+s.id+'>'+shortM(s.area*s.rate)+'</b><button class="pm del" data-act=slot-del data-id='+p.id+' data-sid='+s.id+'>'+ic('x',13)+'</button></div>').join('')+'</div>'
++'<div class=fw style="margin-top:10px">'+BT('slot-add',' Слот','plus','bg bs2',' data-id='+p.id+(p.slots.length>=30?' disabled':''))+'<span class="xs mut">'+p.slots.length+'/30 · минимум 2</span><div class=sp></div>'+BT('slots-apply',' Сумму в цену','ruble','ba bs2',' data-id='+p.id)+'</div>'
++'<div class=sbar id=slotBar>'+p.slots.map((s,i)=>'<i style="width:'+clamp(s.area/Math.max(p.areaTotal,sum)*100,0,100)+'%;background:'+AVC[i%7]+'"></i>').join('')+'</div>'
++'<div class="flex sm" id=slotInfo><span class="'+(over?'':'mut')+'" style="'+(over?'color:var(--rd);font-weight:800':'')+'">Нарезано '+sum.toFixed(1)+' из '+p.areaTotal+' м² '+(over?'— превышение!':'✓')+'</span><div class=sp></div><b class=mono id=slotTotal>'+money(tot)+'</b></div>')}
+function drPropHistory(p){const h=p.priceHistory||[],dl=(h.length?h[0].price:p.price)-p.price,rel=S.audit.filter(a=>a.obj.includes(p.title.slice(0,16))||a.obj.includes(p.id));
+return SEC('trendD','История цены','<div class=card style="padding:16px"><div class=fw><div><b class="disp mono" style="font-size:20px">'+money(p.price)+'</b><div class="xs mut">'+DT[p.dealType].unit+'</div></div>'
++(dl>0?B(ic('trendD',12)+' −'+shortM(dl)+' ₽',RD):dl<0?B('+'+shortM(-dl)+' ₽',E2):B('Без изменений',MU))+'<div class=sp></div>'+sparkSVG(h,180,50)+'</div><div class=hr></div>'
++h.slice().reverse().map((x,i)=>'<div class="flex sm" style="padding:5px 0"><span class=mut>'+fmtFull(x.t)+'</span><div class=sp></div><b class=mono>'+money(x.price)+'</b>'+(i===0?B('текущая',E2):'')+'</div>').join('')+'</div>')
++SEC('clock','Экспозиция','<div class="frow gc3">'+[[agoDays(p.createdAt)+' дн','в экспозиции'],[num(p.views),'просмотров'],[p.leads,'обращений']].map(x=>'<div class="card kpi" style="box-shadow:none"><b class=mono style="font-size:19px">'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div>')
++SEC('shield','Аудит по лоту',rel.length?rel.slice(0,10).map(a=>'<div class=ai><div class=ac style="background:var(--s2)">'+ic('dot',12)+'</div><div><div class=sm><b>'+esc((U(a.userId)||{}).name||'')+'</b> · '+esc(a.details)+'</div><small class="mut xs">'+fmtDT(a.time)+'</small></div></div>').join(''):'<div class="xs mut">Действий пока нет.</div>')}
+function drClient(id){const nw=id==='new',c=nw?null:C(id);if(!nw&&!c)return EMP('warn','Контакт не найден');
+const t=ui.drawer.tab,d=c||{name:'',role:'buyer',phone:'',passport:'',notes:'',request:null},tabs=[['info','Карточка','users']];if(!nw)tabs.push(['match','Автоподбор','target']);
+const r=d.request||{};
+const body=t==='match'&&!nw?drClientMatch(c):SEC('users','Контакт',R([F('Имя / название',IN('name',d.name)),F('Роль',SL('role',O(CRN),d.role,' data-chg=crole'))])
++R([F('Телефон',d.role==='owner'&&!perm('phone')&&!nw?'<div class=lk style="width:100%;justify-content:center;padding:9px" data-act=phone-deny data-id='+c.id+'>'+ic('lock',14)+' Скрыто для стажёра</div>':IN('phone',d.phone)),F('Паспорт / реквизиты',IN('passport',d.passport||''))],1)
++'<div class="fld mt"><label>Заметки</label><textarea class=input data-f=notes rows=2>'+esc(d.notes||'')+'</textarea></div>')
++'<div class=sect id=reqSect style="'+(['buyer','tenant'].includes(d.role)?'':'display:none')+'"><h4>'+ic('target',13)+' Заявка (Matching)</h4>'
++R([F('Тип сделки',SL('r-dealType',O(DT).map(x=>[x[0],x[1].name]),r.dealType||'sale')),F('Локация / метро',IN('r-query',r.query||''))])
++'<div class="fld mt"><label>Категории</label><div class=fw style="background:var(--sf);border:1px solid var(--l2);border-radius:10px;padding:9px;max-height:120px;overflow-y:auto">'+Object.keys(CATS).map(k=>'<label class=chip style="padding:4px 10px;font-size:11.5px"><input type=checkbox class=check style="width:13px;height:13px" data-fcat='+k+((r.cats||[]).includes(k)?' checked':'')+'>'+CATS[k]+'</label>').join('')+'</div></div>'
++R([F('Бюджет от',IN('r-min',r.min||'','number')),F('Бюджет до',IN('r-max',r.max||'','number')),F('Комнат от',IN('r-roomsMin',r.roomsMin||'','number')),F('Комнат до',IN('r-roomsMax',r.roomsMax||'','number'))],1)
++'<div class="fld mt"><label>Площадь от, м²</label>'+IN('r-areaMin',r.areaMin||'','number',' style="max-width:180px"')+'</div></div>'
++(!nw?SEC('kanban','Сделки клиента',S.deals.filter(x=>x.clientId===c.id).map(x=>{const s=STAGES.find(y=>y.id===x.stage);return '<div class=mr data-act=deal-open data-id='+x.id+' style="cursor:pointer">'+B(s.name,s.c)+'<b class=sm style="flex:1">'+esc((P(x.propertyId)||{}).title||'Без объекта')+'</b><b class="mono sm">'+shortM(x.amount)+' ₽</b></div>'}).join('')||'<div class="xs mut">Сделок нет.</div>')
++SEC('heart','Подборки',S.collections.filter(x=>x.clientId===c.id).map(x=>'<div class=mr><b class=sm style="flex:1">'+colUrl(x)+'</b>'+BT('col-preview',' Превью','eye','bg bx',' data-id='+x.id)+'</div>').join('')||'<div class="xs mut">Подборок нет.</div>'):'');
+return '<div class=dh><div class=t>'+av(d.name||'?',id,40)+'<div style="flex:1;min-width:0"><h2>'+esc(d.name||'Новый контакт')+'</h2><div class=sub>'+CRN[d.role]+(!nw?' · '+phoneText(c):'')+'</div></div><button class=ib data-act=drawer-close>'+ic('x',17)+'</button></div>'+drTabs(tabs)+'</div><div class=drb>'+body+'</div><div class=df>'
++(!nw&&perm('del')?BT('client-del','','trash','bd bs2',' data-id='+c.id):'')+(!nw?BT('deal-new',' Сделка','plus','bg bs2',' data-client='+c.id):'')+'<div class=sp></div>'
++(!nw&&t==='match'?BT('col-from-match',' Подборка (<span id=matchSelN>'+ui.matchSel.size+'</span>)','heart','bp',' data-id='+c.id):BT('client-save',' Сохранить','check','bp',' data-id='+id))+'</div>'}
+function drClientMatch(c){if(!c.request)return EMP('target','Заявка не заведена — заполните параметры на вкладке «Карточка»');
+const ms=matchesFor(c.request);
+return '<div class="sect fw">'+B(ic('target',12)+' Найдено '+ms.length,E2)+'<span class="xs mut">Бюджет ±10%, комнаты, площадь, локация</span></div>'
++(ms.length?ms.map(m=>'<div class=mr><input type=checkbox class=check data-chg=match-check data-id='+m.p.id+(ui.matchSel.has(m.p.id)?' checked':'')+'>'+TH(m.p)
++'<div style="flex:1;min-width:0"><b class="sm trunc">'+esc(m.p.title)+'</b><span class="xs mut mono">'+money(m.p.price)+' '+DT[m.p.dealType].unit+'</span><div class=reas>'+m.reasons.map(r=>'<span>'+r+'</span>').join('')+'</div></div>'
++'<div style="text-align:right"><b class=sm style="color:var(--em)">'+m.score+'%</b><div class=scb><i style="width:'+m.score+'%"></i></div></div><button class=pm data-act=prop-open data-id='+m.p.id+'>'+ic('external',13)+'</button></div>').join(''):EMP('search','Подходящих лотов нет — при появлении нового агенты получат уведомление'))}
+function drDeal(id){const nw=id==='new',d=nw?null:D(id),pre=ui.drawer.preset||{};
+if(nw)return '<div class=dh><div class=t><div style="flex:1"><h2>Новая сделка</h2><div class=sub>Лид встанет в начало воронки</div></div><button class=ib data-act=drawer-close>'+ic('x',17)+'</button></div></div><div class=drb>'
++SEC('kanban','Параметры',F('Клиент',SL('clientId',S.contacts.filter(c=>['buyer','tenant'].includes(c.role)).map(c=>[c.id,c.name+' · '+CRN[c.role]]),pre.client||''))
++'<div class="fld mt"><label>Объект</label><select class=input data-f=propertyId><option value="">— подобрать позже —</option>'+S.props.filter(p=>p.status==='active').map(p=>'<option value='+p.id+'>'+esc(p.title)+' · '+shortM(p.price)+' ₽</option>').join('')+'</select></div>'
++R([F('Сумма, ₽',IN('amount',0,'number')),F('Комиссия, %',IN('rate',3,'number')),F('Источник',SL('source',O(CH).map(x=>[x[0],x[1].name]),'site'))],1)
++'<div class="fld mt"><label>Агент</label>'+SL('agentId',S.users.map(u=>[u.id,u.name]),me().role==='intern'?'u2':me().id)+'</div>'
++'<div class="fld mt"><label>Заметки</label><textarea class=input data-f=notes rows=3></textarea></div>')+'</div><div class=df><div class=sp></div>'+BT('deal-save',' Создать сделку','check','bp',' data-id=new')+'</div>';
+if(!d)return EMP('warn','Сделка не найдена');
+const t=ui.drawer.tab,c=C(d.clientId),p=P(d.propertyId);
+let body;
+if(t==='comms')body=drDealComms(d);else if(t==='docs')body=drDealDocs(d);
+else body=SEC('kanban','Параметры сделки',R([F('Этап',SL('stage',STAGES.map(s=>[s.id,s.name]),d.stage)),F('Ответственный',SL('agentId',S.users.map(u=>[u.id,u.name]),d.agentId))])
++R([F('Сумма, ₽',IN('amount',d.amount,'number')),F('Комиссия, %',IN('rate',d.rate,'number')),F('Источник',SL('source',O(CH).map(x=>[x[0],x[1].name]),d.source))],1)
++R([F('Клиент',SL('clientId',S.contacts.map(x=>[x.id,x.name]),d.clientId)),F('Объект',SL('propertyId',[['','—']].concat(S.props.map(x=>[x.id,x.title])),d.propertyId))],1)
++'<div class="fld mt"><label>Заметки</label><div class=flex style="align-items:flex-start"><textarea class=input data-f=notes id=dealNotes rows=3>'+esc(d.notes||'')+'</textarea><button class=ib data-act=mic data-target=dealNotes>'+ic('mic',16)+'</button></div><span class=hint>Голосовой ввод для агента «в полях»</span></div>')
++SEC('users','Стороны','<div class=mr>'+(c?av(c.name,c.id,32):'')+'<div style="flex:1"><b class=sm>'+esc(c?c.name:'')+'</b><div class="xs mut">'+(c?CRN[c.role]+' · '+phoneText(c):'')+'</div></div>'+(c?BT('client-open','Карточка','','bg bx',' data-id='+c.id):'')+'</div>'
++(p?'<div class=mr>'+TH(p)+'<div style="flex:1;min-width:0"><b class="sm trunc">'+esc(p.title)+'</b><div class="xs mut">'+money(p.price)+' '+DT[p.dealType].unit+'</div></div>'+BT('prop-open','Лот','','bg bx',' data-id='+p.id)+'</div>':''));
+return drHead((c?c.name:'—')+' → '+(p?p.title:'объект не выбран'),'Создана '+fmtD(d.createdAt)+' · '+(CH[d.source]||{name:d.source}).name+' · комиссия '+money(d.amount*d.rate/100),[['info','Сделка','kanban'],['comms','Коммуникации ('+d.comms.length+')','wa'],['docs','Документы','doc']])
++'<div class=drb>'+body+'</div><div class=df>'+(perm('del')?BT('deal-del','','trash','bd bs2',' data-id='+d.id):'')+BT('comm-call',' Позвонить','phone','bg bs2',' data-id='+d.id)+'<div class=sp></div>'+BT('deal-save',' Сохранить','check','bp',' data-id='+d.id)+'</div>'}
+function drDealComms(d){const p=P(d.propertyId),M={call:['phone',BL],wa:['wa','#25D366'],tg:['tg',CY],note:['note',MU]},N={call:'Звонок',wa:'WhatsApp',tg:'Telegram',note:'Заметка'};
+return SEC('wa','Омниканальная история','<div class="xs mut" style="margin-bottom:10px">Телефония с подменными номерами, WhatsApp и Telegram — в карточке сделки.'+(p?' Номер лота: <b class=mono>'+esc(p.tracking)+'</b>':'')+'</div>'
++(d.comms.length?d.comms.slice().sort((a,b)=>new Date(a.time)-new Date(b.time)).map(m=>{const x=M[m.ch]||M.note;
+return '<div class="ci'+(m.dir==='out'?' out':'')+'"><div class=cic style="background:'+x[1]+'">'+ic(x[0],15)+'</div><div class=bub><div class="flex xs mut" style="margin-bottom:3px"><b style="color:'+x[1]+'">'+N[m.ch]+'</b><span>'+(m.dir==='in'?'← входящее':'→ исходящее')+'</span><div class=sp></div><span>'+fmtDT(m.time)+'</span></div>'+esc(m.text)+(m.tracking?'<div class="xs mut" style="margin-top:5px">'+ic('phone',10)+' '+esc(m.tracking)+'</div>':'')+'</div></div>'}).join(''):'<div class="empty xs">Коммуникаций нет.</div>'))
++SEC('pen','Новое сообщение','<div class=flex style="margin-bottom:9px"><select class=input id=commCh style="width:160px"><option value=wa>WhatsApp</option><option value=tg>Telegram</option><option value=note>Заметка</option></select><select class=input id=commDir style="width:140px"><option value=out>Исходящее</option><option value=in>Входящее</option></select><div class=sp></div><button class=ib data-act=mic data-target=commText>'+ic('mic',16)+'</button></div><textarea class=input id=commText rows=3 placeholder="Текст или итог разговора…"></textarea><div class=flex style="margin-top:9px"><div class=sp></div>'+BT('comm-send',' В историю','tg','bp bs2',' data-id='+d.id)+'</div>')}
+function drDealDocs(d){return SEC('doc','Документы по сделке',TPLS.map(t=>'<div class=mr><div class=ac style="background:'+t.c+'16;color:'+t.c+'">'+ic(t.i,15)+'</div><div style="flex:1"><b class=sm>'+t.name+'</b><div class="xs mut">'+t.desc+'</div></div>'+BT('doc-gen',' Сформировать','spark','bg bs2',' data-tpl='+t.id+' data-deal='+d.id)+'</div>').join(''))
++SEC('calendar','Показ объекта',BT('cal-new',' Назначить показ','plus','bp bs2',' data-deal='+d.id)
++S.viewings.filter(v=>v.clientId===d.clientId&&v.propertyId===d.propertyId).map(v=>'<div class=mr style="margin-top:9px"><div class=ac style="background:var(--bs);color:'+BL+'">'+ic('calendar',15)+'</div><div style="flex:1"><b class=sm>'+fmtFull(v.date)+' · '+pad(Math.floor(v.start/60))+':'+pad(v.start%60)+'</b><div class="xs mut">'+v.dur+' мин · '+esc(v.note||'')+'</div></div>'+BT('cal-event','Открыть','','bg bx',' data-id='+v.id)+'</div>').join(''))}
+function openModal(k,d){ui.modal=Object.assign({kind:k},d||{});renderModal();document.body.classList.add('locked');snd('tick')}
+function closeModal(){ui.modal=null;$('#modalRoot').classList.remove('open');$('#modalRoot').innerHTML='';if(!ui.drawer)document.body.classList.remove('locked')}
+function renderModal(){if(!ui.modal)return;const m=ui.modal,M={validate:mdValidate,xml:mdXml,price:mdPrice,viewing:mdViewing,viewDetail:mdViewDetail,docForm:mdDocForm,docPreview:mdDocPreview,colPreview:mdColPreview,colNew:mdColNew,viewSave:mdViewSave,more:mdMore};
+$('#modalRoot').innerHTML='<div class=scrim data-act=modal-close></div><div class="modal'+(['xml','docPreview','colPreview'].includes(m.kind)?' wide':'')+'">'+(M[m.kind]||mdMore)(m)+'</div>';
+$('#modalRoot').classList.add('open')}
+const mH=(t,i)=>'<div class=mh>'+ic(i,18)+'<h3>'+t+'</h3><button class=ib data-act=modal-close>'+ic('x',16)+'</button></div>';
+function mdValidate(m){const p=P(m.id),v=validateProp(p);
+return mH('Pre-flight · '+esc(p.title),'shield')+'<div class=mb>'
++(v.errs.length?v.errs.map(e=>'<div class="vi err">'+ic('x',15)+'<span>'+esc(e.msg)+'</span><span class=vch style="color:'+(e.ch?CH[e.ch].color:MU)+'">'+(e.ch?CH[e.ch].name:'все площадки')+'</span></div>').join(''):'<div class="vi ok">'+ic('check',15)+' Критических ошибок нет</div>')
++v.warns.map(w=>'<div class="vi warn">'+ic('warn',15)+'<span>'+esc(w.msg)+'</span></div>').join('')+'<div class=hr></div><h4 style="font-size:12px;margin-bottom:9px">'+ic('spark',13)+' Авто-санитайзер описания</h4>'
++(v.san.changed?'<div class=sb2><div><div class="xs mut b">ДО</div><pre>'+esc(v.san.before)+'</pre></div><div><div class="xs b" style="color:var(--em)">ПОСЛЕ · готово к XML</div><pre class=after>'+esc(v.san.after)+'</pre></div></div>':'<div class="vi ok">'+ic('check',15)+' Описание чистое: &amp; № / \\, HTML и лишние строки не найдены</div>')
++'</div><div class=mf>'+(v.san.changed?BT('san-apply',' Применить очистку','check','ba',' data-id='+p.id):'')+BT('modal-close','Закрыть')+BT('publish',' Выгрузить','upload','bp',' data-id='+p.id)+'</div>'}
+function mdXml(m){const p=P(m.id),k=m.tab||'cian',src=buildFeed(k,p);
+return mH('Фид · '+esc(p.title),'code')+'<div class=mb><div class=fw style="margin-bottom:12px">'+Object.keys(CH).map(x=>'<button class="chip'+(k===x?' on':'')+'" data-act=xml-tab data-id='+p.id+' data-k='+x+'><span class=dot style="background:'+CH[x].color+'"></span>'+CH[x].name+' · '+CH[x].kind+'</button>').join('')+'</div>'
++(k==='cian'&&p.photos.some(x=>x.watermark)?'<div class="vi warn">'+ic('warn',14)+' Фото с водяными знаками исключены из фида</div>':'')
++'<pre class=xp>'+(k==='site'?esc(src):xmlColor(src))+'</pre><div class="xs mut" style="margin-top:9px">'+ic('info',12)+' '+(k==='site'?'Сайт принимает JSON по API':'XML после санитайзера; дубли и мелкие фото исключены')+'</div></div>'
++'<div class=mf>'+BT('copy',' Копировать','copy','bg',' data-copy-el=xmlSrc')+BT('xml-download',' Скачать','download','bp',' data-id='+p.id+' data-k='+k)+'</div><textarea id=xmlSrc hidden>'+esc(src)+'</textarea>'}
+function mdPrice(m){const p=P(m.id);
+return mH('Цена · '+esc(p.title),'ruble')+'<div class=mb><div class=flex style="margin-bottom:14px"><div><div class="xs mut">Текущая</div><b class="disp mono" style="font-size:19px">'+money(p.price)+'</b></div><div class=sp></div>'+sparkSVG(p.priceHistory,160,46)+'</div>'
++F('Новая цена, '+DT[p.dealType].unit,'<input class=input type=number id=newPrice value="'+p.price+'" style="font-size:16px;font-weight:800">')
++'<div class=fw style="margin-top:10px">'+[3,5,7].map(x=>'<button class=chip data-act=price-quick data-pc='+x+' data-base='+p.price+'>−'+x+'% · '+shortM(p.price*(1-x/100))+'</button>').join('')+'</div>'
++'<div class="fld mt"><label>Причина</label><select class=input id=priceReason><option>Корректировка по рынку</option><option>Рекомендация собственника</option><option>Длительная экспозиция</option><option>Рост спроса</option></select></div>'
++'<div class="xs mut" style="margin-top:10px">'+ic('shield',12)+' Изменение пишется в историю и аудит; заявки перепроверяются</div></div>'
++'<div class=mf>'+BT('modal-close','Отмена')+BT('price-save',' Сохранить','check','bp',' data-id='+p.id)+'</div>'}
+function mdViewing(m){const d=m.deal?D(m.deal):null,pid=m.pid||(d?d.propertyId:'')||(S.props.find(p=>p.status==='active')||{}).id,cid=m.cid||(d?d.clientId:'')||(S.contacts.find(c=>['buyer','tenant'].includes(c.role))||{}).id;
+const date=m.date||iso(NOW),start=m.start!=null?m.start:720,dr={propertyId:pid,date,start,dur:m.dur||60,id:'draft'},cf=vConflicts(dr);
+let sg=null;if(cf.length)for(let t=540;t<=1200;t+=30)if(!vConflicts(Object.assign({},dr,{start:t}))){sg=t;break}
+return mH('Новый показ','calendar')+'<div class=mb><div class=frow>'
++F('Объект','<select class=input id=vwProp data-chg=vw-recheck>'+S.props.filter(p=>p.status!=='archived').map(p=>'<option value='+p.id+(pid===p.id?' selected':'')+'>'+esc(p.title)+'</option>').join('')+'</select>')
++R([F('Клиент','<select class=input id=vwClient>'+S.contacts.filter(c=>['buyer','tenant'].includes(c.role)).map(c=>'<option value='+c.id+(cid===c.id?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>'),F('Агент','<select class=input id=vwAgent>'+S.users.map(u=>'<option value='+u.id+((m.aid||(d?d.agentId:me().id))===u.id?' selected':'')+'>'+esc(u.name)+'</option>').join('')+'</select>')])
++R([F('Дата','<input class=input type=date id=vwDate value="'+date+'" data-chg=vw-recheck>'),F('Время','<input class=input type=time id=vwTime value="'+pad(Math.floor(start/60))+':'+pad(start%60)+'" step=1800 data-chg=vw-recheck>'),F('Длительность','<select class=input id=vwDur data-chg=vw-recheck>'+[30,45,60,90].map(x=>'<option value='+x+((m.dur||60)===x?' selected':'')+'>'+x+' мин</option>').join('')+'</select>')])
++F('Комментарий','<input class=input id=vwNote value="'+esc(m.note||'')+'">')
++'<label class="flex sm"><input type=checkbox class=check id=vwRem checked> Автонапоминания клиенту и агенту за 2 часа</label></div>'
++(cf.length?'<div class="vi err" style="margin-top:12px">'+ic('warn',15)+'<div><b>Накладка на объекте!</b> Занято: '+cf.map(x=>pad(Math.floor(x.start/60))+':'+pad(x.start%60)).join(', ')+(sg!==null?'<div style="margin-top:6px">'+BT('vw-suggest','Свободно: '+pad(Math.floor(sg/60))+':'+pad(sg%60),'','bg bx',' data-t='+sg)+'</div>':'')+'</div></div>':'<div class="vi ok" style="margin-top:12px">'+ic('check',15)+' Слот свободен — накладок нет</div>')
++'</div><div class=mf>'+BT('modal-close','Отмена')+BT('cal-save',' Назначить','check','bp',cf.length?' disabled':'')+'</div>'}
+function mdViewDetail(m){const v=V(m.id);if(!v)return mH('Показ','calendar')+'<div class=mb>'+EMP('warn','Не найден')+'</div>';
+const p=P(v.propertyId),c=C(v.clientId),a=U(v.agentId);
+return mH('Показ · '+fmtFull(v.date),'calendar')+'<div class=mb><div class=flex style="margin-bottom:13px"><b class=disp style="font-size:22px">'+pad(Math.floor(v.start/60))+':'+pad(v.start%60)+'</b>'+B(v.dur+' мин',MU)+(v.reminder?B('🔔 за 2 ч',BL):'')+'</div>'
++'<div class=mr>'+TH(p)+'<div style="flex:1;min-width:0"><b class=sm>'+esc(p?p.title:'')+'</b><div class="xs mut">'+esc(p?p.address:'')+'</div></div>'+BT('prop-open','Лот','','bg bx',' data-id='+v.propertyId)+'</div>'
++'<div class=mr>'+(c?av(c.name,c.id,30):'')+'<div style="flex:1"><b class=sm>'+esc(c?c.name:'')+'</b><div class="xs mut">'+(c?phoneText(c):'')+'</div></div></div>'
++'<div class=mr>'+(a?av(a.name,a.id,30):'')+'<div style="flex:1"><b class=sm>'+esc(a?a.name:'')+'</b><div class="xs mut">'+esc(a?a.dept:'')+'</div></div></div>'+(v.note?'<div class=cmt>'+esc(v.note)+'</div>':'')
++'</div><div class=mf>'+BT('cal-del',' Отменить показ','trash','bd',' data-id='+v.id)+'<div class=sp></div>'+BT('modal-close','Закрыть')+'</div>'}
+function mdDocForm(m){const t=TPLS.find(x=>x.id===m.tpl);
+return mH('Документ · '+t.name,'doc')+'<div class=mb>'+F('Основание — сделка','<select class=input id=docDeal>'+S.deals.map(d=>'<option value='+d.id+(m.deal===d.id?' selected':'')+'>'+esc((C(d.clientId)||{}).name||'')+' → '+esc((P(d.propertyId)||{}).title||'без объекта')+'</option>').join('')+'</select>','Реквизиты подтянутся автоматически')+'</div><div class=mf>'+BT('modal-close','Отмена')+BT('doc-preview',' Сформировать','spark','bp',' data-tpl='+t.id)+'</div>'}
+function docHTML(t,d){const c=C(d.clientId)||{},p=P(d.propertyId)||{},a=U(d.agentId)||{},dt=fmtFull(new Date()),pr=money(d.amount||p.price||0);
+const ob=p.id?CATS[p.category]+' по адресу '+p.address+', площадь '+p.areaTotal+' м², этаж '+p.floor+(p.floorsTotal?' из '+p.floorsTotal:'')+', кадастровый номер '+(p.cadastral||'не указан'):'объект, согласованный сторонами';
+const T={exclusive:['Эксклюзивный договор риелторских услуг',[
+'г. Москва. '+(c.name||'____')+', паспорт '+(c.passport||'____')+' («Собственник») и '+AG.name+', ИНН '+AG.inn+', в лице директора '+AG.dir+' («Агентство») заключили договор.',
+'1. Агентство принимает исключительное обязательство найти покупателя и сопроводить сделку продажи: '+ob+'.',
+'2. Цена предложения — '+pr+'. Изменение цены согласуется письменно и фиксируется в CRM.',
+'3. Вознаграждение — '+(d.rate||3)+'% от цены сделки, выплата в день регистрации перехода права.',
+'4. Срок — 3 месяца. Собственник не привлекает иных посредников.']],
+rent:['Договор найма жилого помещения',[
+'г. Москва. '+AG.name+' по поручению Наймодателя ('+((C(p.ownerId)||{}).name||'Собственник')+') и '+(c.name||'____')+', паспорт '+(c.passport||'____')+' («Наниматель») заключили договор.',
+'1. Передаётся помещение: '+ob+'.',
+'2. Срок найма — 11 месяцев с даты акта приёма-передачи.',
+'3. Плата — '+pr+' в месяц до 5-го числа; обеспечительный платёж равен месячной плате.',
+'4. Счётчики оплачивает Наниматель; расторжение — с уведомлением за 30 дней.']],
+advance:['Соглашение об авансе',[
+'г. Москва. '+(c.name||'____')+', паспорт '+(c.passport||'____')+' («Покупатель») и собственник '+((C(p.ownerId)||{}).name||'____')+' в лице '+AG.name+' заключили соглашение.',
+'1. Аванс '+money(Math.round((d.amount||p.price||0)*.02))+' в счёт покупки: '+ob+'.',
+'2. Цена сделки '+pr+' фиксируется; основной договор — до '+fmtFull(daysAgo(-21))+'.',
+'3. При отказе Покупателя аванс удерживается, при отказе Собственника возвращается вдвойне.']],
+act:['Акт показа объекта',[
+'г. Москва. '+(c.name||'____')+', паспорт '+(c.passport||'____')+' («Клиент») осмотрел объект: '+ob+'.',
+'1. Показ проведён агентом '+(a.name||'____')+' ('+AG.name+') '+dt+'.',
+'2. Сведения об объекте и цене ('+pr+') впервые получены от Агентства.',
+'3. При сделке по объекту в течение 12 месяцев, в том числе через третьих лиц, Клиент выплачивает '+(d.rate||3)+'% от цены сделки.']]};
+const x=T[t];
+return{title:x[0],html:'<div class=paper id=docPaper><div class=req>'+AG.name+' · ИНН '+AG.inn+' · ОГРН '+AG.ogrn+' · '+AG.addr+' · '+AG.phone+' · '+AG.bank+'</div><h4>'+x[0]+'</h4><div class=pdt><span>г. Москва</span><span>'+dt+'</span></div>'+x[1].map(y=>'<p>'+esc(y)+'</p>').join('')
++'<div class=sig><div><b>'+(t==='exclusive'?'Агентство':'Сторона 1')+'</b><div class=line></div>'+esc(t==='exclusive'?AG.name:c.name||'')+'<div class="xs mut">подпись / ФИО</div></div><div><b>'+(t==='exclusive'?'Собственник':t==='rent'?'Наниматель':'Сторона 2')+'</b><div class=line></div>'+esc(t==='exclusive'?c.name||'':t==='rent'?c.name||'':(C(p.ownerId)||{}).name||'')+'<div class="xs mut">подпись / ФИО</div></div></div></div>'}}
+const DOCSS='body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 26px;font-size:13px;line-height:1.7;color:#111}.req{font-size:10px;color:#666;border-bottom:1px solid #ccc;padding-bottom:8px}h4{text-align:center;text-transform:uppercase}.pdt{display:flex;justify-content:space-between;color:#666}p{text-align:justify}.sig{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}.line{border-bottom:1px solid #333;height:30px}.xs{font-size:10px;color:#666}';
+function mdDocPreview(m){const d=D(m.deal),t=TPLS.find(x=>x.id===m.tpl),doc=docHTML(m.tpl,d);
+return mH(t.name+' · предпросмотр','doc')+'<div class=mb style="background:var(--s2)">'+doc.html+'</div><div class=mf>'+BT('doc-copy',' Текст','copy','bg',' data-tpl='+m.tpl+' data-deal='+m.deal)+BT('doc-print',' Печать','print','bg',' data-tpl='+m.tpl+' data-deal='+m.deal)+BT('doc-download',' Скачать HTML','download','bp',' data-tpl='+m.tpl+' data-deal='+m.deal)+'</div>'}
+function mdColPreview(m){const c=S.collections.find(x=>x.id===m.id);if(!c)return mH('Подборка','heart')+'<div class=mb>'+EMP('warn','Не найдена')+'</div>';
+const cl=C(c.clientId),a=U(c.agentId);
+return mH('Превью · '+colUrl(c),'eye')+'<div class=mb style="padding:0"><div class=pub><div class=puh><div class=lm style="width:36px;height:36px">'+ic('key',18)+'</div><div style="flex:1"><b>АТЛАС · подборка для '+esc(cl?cl.name:'клиента')+'</b><span>Агент: '+esc(a?a.name:'')+' · '+AG.phone+'</span></div>'+B(fmtD(c.createdAt),E2)+'</div><div class=puc>'
++c.propIds.map(id=>{const p=P(id);if(!p)return '';const r=c.reactions[id]||{vote:0,comments:[]},x=p.photos.find(y=>y.isDefault)||p.photos[0];
+return '<div class=pcard>'+(x?'<img src="'+x.url+'">':'')+'<div class=pcb><b>'+esc(p.title)+'</b><div class="pp2 mono">'+money(p.price)+' <span class="xs mut" style="font-family:Manrope">'+DT[p.dealType].unit+'</span></div><div class="xs mut">'+p.areaTotal+' м²'+(p.rooms?' · '+p.rooms+' комн':'')+' · '+esc(p.metro||p.address)+'</div>'
++'<div class=flex style="margin-top:10px"><button class="vb like'+(r.vote===1?' on':'')+'" data-act=col-vote data-id='+c.id+' data-pid='+id+' data-v=1>👍 Нравится</button><button class="vb dis'+(r.vote===-1?' on':'')+'" data-act=col-vote data-id='+c.id+' data-pid='+id+' data-v=-1>👎 Нет</button></div>'
++r.comments.map(y=>'<div class=cmt>'+esc(y.text)+'<small>Клиент · '+agoTxt(y.time)+'</small></div>').join('')
++'<div class=flex style="margin-top:8px"><input class=input style="font-size:12px" placeholder="Комментарий…" id=cmt-'+id+'>'+BT('col-comment','','tg','bg bx',' data-id='+c.id+' data-pid='+id)+'</div></div></div>'}).join('')+'</div>'
++'<div class="xs mut" style="padding:0 16px 16px">'+ic('lock',12)+' Контакты собственников скрыты. Реакции клиента сразу видны агенту в CRM.</div></div></div>'
++'<div class=mf>'+BT('copy',' Копировать ссылку','copy','bg',' data-copy="'+colUrl(c)+'"')+BT('modal-close','Готово','','bp')+'</div>'}
+function mdColNew(m){return mH('Новая подборка','heart')+'<div class=mb>'+F('Клиент','<select class=input id=colClient>'+S.contacts.filter(c=>['buyer','tenant'].includes(c.role)).map(c=>'<option value='+c.id+(m.client===c.id?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>')
++'<div class="fld mt"><label>Объекты</label><div style="max-height:280px;overflow-y:auto;display:grid;gap:7px">'+S.props.filter(p=>p.status==='active').map(p=>'<label class=mr style="margin:0;cursor:pointer"><input type=checkbox class=check data-colpick='+p.id+((m.picked||[]).includes(p.id)?' checked':'')+'>'+TH(p)+'<div style="flex:1;min-width:0"><b class="sm trunc">'+esc(p.title)+'</b><span class="xs mut">'+money(p.price)+'</span></div></label>').join('')+'</div></div>'
++'</div><div class=mf>'+BT('modal-close','Отмена')+BT('col-create',' Создать ссылку','link','bp')+'</div>'}
+function mdViewSave(){return mH('Сохранить вид','filter')+'<div class=mb>'+F('Название','<input class=input id=viewName placeholder="Например: Аренда до 100 тыс.">')+'<div class="xs mut" style="margin-top:9px">Сохраняются поиск, фильтры и сортировка</div></div><div class=mf>'+BT('modal-close','Отмена')+BT('view-save-do',' Сохранить','check','bp')+'</div>'}
+function mdMore(){return mH('Все разделы','menu')+'<div class=mb><div class="frow gc2">'+NAV.reduce((a,g)=>a.concat(g.it),[]).map(x=>BT('nav',' '+x[1],x[2],'bg',' data-r='+x[0])).join('')+'</div><div class=hr></div><div class=fw>'+BT('sound',' Звук: '+(S.sound?'вкл':'выкл'),S.sound?'sound':'soundOff','bg bs2')+BT('install',' Установить PWA','install','bg bs2')+'</div></div>'}
+const readFields=sc=>{const o={};$$(sc+' [data-f]').forEach(e=>{o[e.dataset.f]=e.value});return o};
+const nf=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n};
+const newCh=en=>{const o={};Object.keys(CH).forEach(k=>{o[k]={enabled:k==='site'&&en,status:'draft',url:null,error:null,promo:'standard',title:'',bid:0,dailyLimit:0,publishedAt:null}});return o};
+const ACT={
+nav:e=>nav(e.dataset.r),'sb-open':()=>$('#sidebar').classList.add('open'),'sb-close':()=>$('#sidebar').classList.remove('open'),more:()=>openModal('more'),
+sound:()=>{S.sound=!S.sound;save();renderChrome();if(ui.modal&&ui.modal.kind==='more')renderModal();toast(S.sound?'Звук включён':'Звук выключен','info')},
+bell:()=>{ui.notifOpen=!ui.notifOpen;renderNotifPanel()},
+'notif-read':()=>{S.notifs.forEach(n=>n.read=true);save();renderChrome()},
+'notif-go':e=>{const n=S.notifs.find(x=>x.id===e.dataset.id);if(!n)return;n.read=true;save();ui.notifOpen=false;if(n.go&&n.go.route)nav(n.go.route);if(n.go&&n.go.drawer)openDrawer(n.go.drawer.kind,n.go.drawer.id,n.go.drawer.tab);else renderChrome()},
+install:()=>{if(window.__bip){window.__bip.prompt();window.__bip=null}else toast('Меню браузера → «Добавить на главный экран»','info')},
+'drawer-close':()=>closeDrawer(),'modal-close':()=>closeModal(),
+'dr-tab':e=>{ui.drawer.tab=e.dataset.k;renderDrawer();snd('tick')},
+'toast-undo':e=>{const f=undoMap[e.dataset.id];if(f)f();dismissToast(e.dataset.id);renderAll()},
+'toast-x':e=>dismissToast(e.dataset.id),
+copy:e=>{if(e.dataset.copyEl){const t=document.getElementById(e.dataset.copyEl);copyTxt(t?t.value:'')}else copyTxt(e.dataset.copy||'')},
+'demo-link':e=>toast('Демо-ссылка объявления: '+e.getAttribute('href'),'info'),
+'phone-deny':e=>{const c=C(e.dataset.id);logAct('contact','Контакт · '+(c?c.name:e.dataset.id),'Просмотр телефона отклонён (роль «'+RN[S.role]+'»)');toast('Телефоны собственников скрыты от стажёров. Событие в аудите.','err');renderPage()},
+'prop-open':e=>openDrawer('prop',e.dataset.id),'prop-new':()=>openDrawer('prop','new','main'),
+'prop-save':e=>{const id=e.dataset.id,nw=id==='new',f=readFields('#drawerRoot');
+const b={title:(f.title||'').trim(),dealType:f.dealType,category:f.category,locationId:f.locationId||'',houseId:f.houseId||'',address:f.address||'',lat:nf(f.lat),lng:nf(f.lng),metro:f.metro||'',year:nf(f.year),floorsTotal:nf(f.floorsTotal),houseType:f.houseType||'',parking:f.parking||'',infra:f.infra||'',bclass:f.bclass||'',rooms:nf(f.rooms),floor:nf(f.floor),areaTotal:nf(f.areaTotal),areaLiving:nf(f.areaLiving),areaKitchen:nf(f.areaKitchen),price:nf(f.price),cadastral:f.cadastral||'',ddu:f.ddu||'',description:f.description||'',tags:(f.tags||'').split(',').map(x=>x.trim()).filter(Boolean),ownerId:f.ownerId||'',agentId:f.agentId,status:f.status||'draft'};
+if(!b.title){toast('Заполните заголовок лота','err');return}
+if(nw){const p=Object.assign({id:uid('p')},b,{photos:[],channels:newCh(true),slots:COMMERCIAL.includes(b.category)?[{id:uid('s'),area:Math.round(b.areaTotal/2),rate:0},{id:uid('s'),area:Math.round(b.areaTotal/2),rate:0}]:[],createdAt:new Date().toISOString(),views:0,leads:0,tracking:'+7 495 120-33-07 · доб. '+(200+S.seq),watermarkSite:true,priceHistory:[{t:new Date().toISOString(),price:b.price}]});
+S.props.unshift(p);logAct('system','Лот · '+p.title,'Создан объект ('+DT[p.dealType].name+' · '+CATS[p.category]+')');
+const rm=reverseMatches(p);if(rm.length){notify('match','Новый лот «'+p.title+'» подходит '+rm.length+' заявкам: '+rm.map(x=>x.c.name.split(' ')[0]+' ('+x.score+'%)').join(', '),{route:'clients',drawer:{kind:'client',id:rm[0].c.id,tab:'match'}});toast('Автоподбор: '+rm.length+' заявок — агенты уведомлены','ok')}else toast('Лот создан','ok');
+save();ui.drawer={kind:'prop',id:p.id,tab:'main'};renderAll()}
+else{const p=P(id),op=p.price,oa=p.agentId;Object.assign(p,b);
+if(op!==p.price){p.priceHistory.push({t:new Date().toISOString(),price:p.price});logAct('price','Лот · '+p.title,'Цена: '+money(op)+' → '+money(p.price));const rm=reverseMatches(p);if(rm.length)notify('match','Новая цена «'+p.title+'» подходит '+rm.length+' заявкам',{route:'clients',drawer:{kind:'client',id:rm[0].c.id,tab:'match'}})}
+if(oa!==p.agentId)logAct('deal','Лот · '+p.title,'Ответственный: '+((U(oa)||{}).name)+' → '+((U(p.agentId)||{}).name));
+if(COMMERCIAL.includes(p.category)&&p.slots.length<2)p.slots=[{id:uid('s'),area:Math.round(p.areaTotal/2),rate:0},{id:uid('s'),area:Math.round(p.areaTotal/2),rate:0}];
+save();toast('Лот сохранён','ok');renderAll()}},
+'prop-del':e=>{const p=P(e.dataset.id);if(S.deals.some(d=>d.propertyId===p.id&&d.stage!=='closed')){toast('Есть активные сделки по лоту — переведите в архив','err');return}
+const i=S.props.indexOf(p);S.props.splice(i,1);logAct('system','Лот · '+p.title,'Лот удалён');save();closeDrawer();renderAll();
+toast('Лот удалён','warn',()=>{S.props.splice(Math.min(i,S.props.length),0,p);save();toast('Восстановлено','ok')})},
+egrn:()=>{const b=$('#egrnBtn'),ce=$('#f-cadastral'),cad=(ce?ce.value:'').trim();if(!cad){toast('Укажите кадастровый номер','err');return}
+if(b){b.innerHTML=ic('refresh',13)+' Запрос…';b.disabled=true}
+setTimeout(()=>{const n=parseInt(cad.split(':').pop())||1000,ar=(38+n%80+n%10/10).toFixed(1),yr=1960+n%64,fl=5+n%22;
+[['f-areaTotal',ar],['f-year',yr],['f-floorsTotal',fl]].forEach(x=>{const el=document.getElementById(x[0]);if(el){el.value=x[1];el.classList.remove('ifl');void el.offsetWidth;el.classList.add('ifl')}});
+const bb=$('#egrnBtn');if(bb){bb.innerHTML=ic('check',13)+' ЕГРН';bb.disabled=false}
+logAct('system','Кадастр '+cad,'ЕГРН: '+ar+' м², '+yr+' г., '+fl+' эт.');toast('ЕГРН: '+ar+' м², '+yr+' год, '+fl+' этажей','ok')},1100)},
+'ai-desc':()=>{const f=readFields('#drawerRoot'),ta=$('#f-desc');if(!ta)return;
+const tg=(f.tags||'').split(',').map(x=>x.trim()).filter(Boolean),cat=CATS[f.category]||'объект',ps=[];
+ps.push(cat.charAt(0).toUpperCase()+cat.slice(1)+(f.areaTotal?' '+f.areaTotal+' м²':'')+(f.rooms?', '+f.rooms+' комн':'')+' — '+DT[f.dealType].name.toLowerCase()+(f.metro?' у метро '+f.metro.split('·')[0].trim():'')+'.');
+if(f.houseType||f.year)ps.push('Дом '+(f.houseType||'').toLowerCase()+(f.year?' '+f.year+' года':'')+(f.floorsTotal?', '+f.floorsTotal+' этажей':'')+(f.floor?', лот на '+f.floor+' этаже':'')+'.');
+if(tg.length)ps.push('Преимущества: '+tg.join(', ')+'.');
+if(f.infra)ps.push('Инфраструктура: '+f.infra+'.');
+if(f.parking)ps.push('Парковка: '+f.parking+'.');
+ps.push(f.dealType==='sale'?'Документы готовы, один собственник, оперативный выход на сделку. Звоните — организуем показ.':'Заселение без формальностей, отчётные документы. Напишите, чтобы забронировать просмотр.');
+const tx=ps.join(' ');ta.value='';let i=0;const st=()=>{i=Math.min(tx.length,i+4);ta.value=tx.slice(0,i);ta.scrollTop=ta.scrollHeight;if(i<tx.length)requestAnimationFrame(st);else{snd('ok');toast('AI-описание готово','ok')}};st();
+logAct('system','Лот · '+(f.title||'новый'),'AI-помощник сгенерировал описание')},
+'sanitize-live':()=>{const t=$('#f-desc');if(!t)return;const b=t.value;t.value=sanitizeText(b);toast(t.value!==b?'Описание очищено':'Описание уже чистое','ok')},
+'photo-upload':()=>{const i=$('#photoInput');i.removeAttribute('capture');i.click()},
+'photo-camera':()=>{const i=$('#photoInput');i.setAttribute('capture','environment');i.click()},
+'photo-demo':e=>{const p=P(e.dataset.id);if(p.photos.length>=50){toast('Лимит 50 фото','err');return}p.photos.push(ph(POOL[p.photos.length%POOL.length]));if(p.photos.length===1)p.photos[0].isDefault=true;save();renderDrawer();snd('pop')},
+'photo-default':e=>{const p=P(e.dataset.pid);p.photos.forEach(x=>x.isDefault=x.id===e.dataset.id);const x=p.photos.find(y=>y.id===e.dataset.id);if(x)x.isLayout=false;save();renderDrawer();snd('tick')},
+'photo-layout':e=>{const p=P(e.dataset.pid),x=p.photos.find(y=>y.id===e.dataset.id);x.isLayout=!x.isLayout;if(x.isLayout)x.isDefault=false;save();renderDrawer();snd('tick')},
+'photo-clean':e=>{const p=P(e.dataset.pid);p.photos.find(y=>y.id===e.dataset.id).watermark=false;save();renderDrawer();toast('Фото заменено оригиналом','ok')},
+'photo-del':e=>{const p=P(e.dataset.pid),i=p.photos.findIndex(x=>x.id===e.dataset.id),r=p.photos.splice(i,1)[0];if(r.isDefault&&p.photos[0])p.photos[0].isDefault=true;save();renderDrawer();
+toast('Фото удалено','warn',()=>{p.photos.splice(Math.min(i,p.photos.length),0,r);save();renderAll()})},
+'ch-remove':e=>{const p=P(e.dataset.id),c=p.channels[e.dataset.k];c.status='removed';c.url=null;logAct('publish','Лот · '+p.title,CH[e.dataset.k].name+': снято');save();renderAll();toast('Снято с '+CH[e.dataset.k].name,'ok')},
+validate:e=>openModal('validate',{id:e.dataset.id}),
+'san-apply':e=>{const p=P(e.dataset.id);p.description=sanitizeText(p.description);save();renderAll();toast('Санитайзер применён','ok')},
+publish:e=>{publishProp(P(e.dataset.id));renderAll()},
+xml:e=>openModal('xml',{id:e.dataset.id,tab:'cian'}),
+'xml-tab':e=>{ui.modal.tab=e.dataset.k;renderModal()},
+'xml-download':e=>{const p=P(e.dataset.id),k=e.dataset.k;download('atlas_'+p.id+'_'+k+'.'+(k==='site'?'json':'xml'),buildFeed(k,p),k==='site'?'application/json':'application/xml');logAct('export','Лот · '+p.title,'Скачан фид '+CH[k].name);toast('Фид скачан','ok')},
+'slot-add':e=>{const p=P(e.dataset.id);if(p.slots.length>=30)return;p.slots.push({id:uid('s'),area:10,rate:0});save();renderDrawer();snd('pop')},
+'slot-del':e=>{const p=P(e.dataset.id);if(p.slots.length<=2){toast('Минимум 2 слота','err');return}p.slots=p.slots.filter(s=>s.id!==e.dataset.sid);save();renderDrawer()},
+'slots-apply':e=>{const p=P(e.dataset.id),t=p.slots.reduce((a,s)=>a+s.area*s.rate,0);if(!t){toast('Заполните ставки','err');return}
+const o=p.price;p.price=Math.round(t);p.priceHistory.push({t:new Date().toISOString(),price:p.price});logAct('price','Лот · '+p.title,'Цена из слотов: '+money(o)+' → '+money(p.price));save();renderAll();toast('Сумма слотов применена','ok')},
+'price-open':e=>openModal('price',{id:e.dataset.id}),
+'price-quick':e=>{const i=$('#newPrice');if(i)i.value=Math.round(+e.dataset.base*(1-+e.dataset.pc/100));snd('tick')},
+'price-save':e=>{const p=P(e.dataset.id),n=nf($('#newPrice').value);if(!(n>0)){toast('Цена должна быть больше нуля','err');return}
+const o=p.price;if(n===o){closeModal();return}
+p.price=n;p.priceHistory.push({t:new Date().toISOString(),price:n});logAct('price','Лот · '+p.title,'Цена: '+money(o)+' → '+money(n)+' ('+$('#priceReason').value+')');
+const rm=reverseMatches(p);if(rm.length)notify('match','Новая цена «'+p.title+'» подходит '+rm.length+' заявкам',{route:'clients',drawer:{kind:'client',id:rm[0].c.id,tab:'match'}});
+save();closeModal();renderAll();toast('Цена: '+money(n),'ok',()=>{p.price=o;p.priceHistory.pop();save();renderAll();toast('Изменение отменено','ok')})},
+'view-set':e=>{const k=e.dataset.k;ui.view=k;ui.sel.clear();
+const M={all:{q:'',deal:'all',cat:'all',status:'all',sort:'new'},mine:{q:'',deal:'all',cat:'mine',status:'all',sort:'new'},stale:{q:'',deal:'all',cat:'stale',status:'active',sort:'days'},commerce:{q:'',deal:'all',cat:'commerce',status:'active',sort:'new'},nophoto:{q:'',deal:'all',cat:'nophoto',status:'all',sort:'new'}};
+if(M[k])ui.pf=M[k];else{const v=S.views.find(x=>x.id===k);if(v)ui.pf=Object.assign({},v.f)}
+renderPage();snd('tick')},
+'view-save':()=>openModal('viewSave'),
+'view-save-do':()=>{const n=($('#viewName').value||'').trim();if(!n){toast('Введите название','err');return}const v={id:uid('vw'),name:n,f:Object.assign({},ui.pf)};S.views.push(v);ui.view=v.id;save();closeModal();renderPage();toast('Вид «'+esc(n)+'» сохранён','ok')},
+'view-del':(e,ev)=>{ev.stopPropagation();S.views=S.views.filter(x=>x.id!==e.dataset.id);if(ui.view===e.dataset.id)ui.view='all';save();renderPage()},
+'bulk-clear':()=>{ui.sel.clear();renderPage()},
+'bulk-publish':()=>{if(!perm('publish')){logAct('publish','Массовая выгрузка','Отклонено: роль «'+RN[S.role]+'»');toast('Публикация недоступна для вашей роли','err');return}
+let ok=0,er=0;ui.sel.forEach(id=>{const p=P(id);if(!p)return;if(p.channels.site.status==='draft')p.channels.site.enabled=true;publishProp(p,true);Object.keys(p.channels).forEach(k=>{const c=p.channels[k];if(c.enabled){if(c.status==='published')ok++;else if(c.status==='error')er++}})});
+logAct('publish','Массовая выгрузка',ui.sel.size+' лотов: '+ok+' ок, '+er+' ошибок');save();renderAll();toast('Выгрузка: '+ok+' опубликовано, '+er+' отклонено',er?'warn':'ok')},
+'bulk-archive':()=>{const pv={};ui.sel.forEach(id=>{const p=P(id);if(p){pv[id]=p.status;p.status='archived'}});const n=ui.sel.size;logAct('system','Массовый архив',n+' лотов');ui.sel.clear();save();renderAll();
+toast(n+' лотов в архиве','warn',()=>{Object.keys(pv).forEach(id=>{const p=P(id);if(p)p.status=pv[id]});save();renderAll()})},
+'bulk-xml':()=>{if(!perm('export')){logAct('export','Массовый экспорт','Отклонено: роль «'+RN[S.role]+'»');toast('Массовый экспорт запрещён для роли «'+RN[S.role]+'»','err');renderPage();return}
+const a=['<?xml version="1.0" encoding="UTF-8"?>','<feed>',' <feed_version>2</feed_version>'];ui.sel.forEach(id=>{const p=P(id);if(p)a.push(buildFeed('cian',p).split('\n').slice(2,-1).join('\n'))});a.push('</feed>');
+download('atlas_bulk_cian.xml',a.join('\n'),'application/xml');logAct('export','Массовый экспорт',ui.sel.size+' лотов в XML');toast('XML по '+ui.sel.size+' лотам скачан','ok')},
+'bulk-xml-all':()=>{if(!perm('export')){logAct('export','Экспорт базы','Отклонено: роль «'+RN[S.role]+'»');toast('Массовый экспорт запрещён для вашей роли','err');return}ui.sel=new Set(propFiltered().map(p=>p.id));ACT['bulk-xml']()},
+'cr-set':e=>{ui.cr=e.dataset.k;renderPage();snd('tick')},
+'client-open':e=>openDrawer('client',e.dataset.id),'client-new':()=>openDrawer('client','new','info'),
+'client-save':e=>{const id=e.dataset.id,nw=id==='new',f=readFields('#drawerRoot');if(!(f.name||'').trim()){toast('Укажите имя','err');return}
+const cats=$$('#drawerRoot [data-fcat]:checked').map(x=>x.dataset.fcat),has=['buyer','tenant'].includes(f.role);
+const rq=has?{dealType:f['r-dealType']||'sale',cats,min:nf(f['r-min']),max:nf(f['r-max']),roomsMin:nf(f['r-roomsMin']),roomsMax:nf(f['r-roomsMax']),areaMin:nf(f['r-areaMin']),query:f['r-query']||''}:null;
+if(nw){const c={id:uid('c'),name:f.name.trim(),role:f.role,phone:f.phone||'',passport:f.passport||'',notes:f.notes||'',request:rq};S.contacts.unshift(c);logAct('system','Контакт · '+c.name,'Создан ('+CRN[c.role]+')');save();ui.drawer={kind:'client',id:c.id,tab:'info'};renderAll();toast('Контакт создан','ok');
+if(rq){const m=matchesFor(rq);if(m.length)notify('match','Заявка «'+c.name+'»: найдено '+m.length+' лотов',{route:'clients',drawer:{kind:'client',id:c.id,tab:'match'}})}}
+else{const c=C(id);c.name=f.name.trim();c.role=f.role;c.passport=f.passport||'';c.notes=f.notes||'';c.request=rq;if(f.phone!==undefined)c.phone=f.phone;save();renderAll();toast('Контакт сохранён','ok')}},
+'client-del':e=>{const c=C(e.dataset.id);if(S.props.some(p=>p.ownerId===c.id)||S.deals.some(d=>d.clientId===c.id)){toast('Контакт связан с лотами или сделками','err');return}
+const i=S.contacts.indexOf(c);S.contacts.splice(i,1);logAct('system','Контакт · '+c.name,'Удалён');save();closeDrawer();renderAll();toast('Контакт удалён','warn',()=>{S.contacts.splice(Math.min(i,S.contacts.length),0,c);save();renderAll()})},
+'col-from-match':e=>{const c=C(e.dataset.id),pk=Array.from(ui.matchSel);if(!pk.length){toast('Отметьте объекты галочками','err');return}
+const col={id:uid('col'),clientId:c.id,agentId:me().id,slug:c.name.split(' ')[0].toLowerCase().replace(/[^a-zа-я]/gi,'')+'-'+Math.random().toString(36).slice(2,6),propIds:pk,createdAt:new Date().toISOString(),reactions:{}};
+pk.forEach(x=>{col.reactions[x]={vote:0,comments:[]}});
+S.collections.unshift(col);logAct('system','Подборка · '+c.name,'Создана из '+pk.length+' лотов');save();ui.matchSel=new Set();renderAll();openModal('colPreview',{id:col.id});toast('Подборка готова к отправке','ok')},
+'col-new':()=>openModal('colNew',{picked:[]}),
+'col-create':()=>{const cid=$('#colClient').value,pk=$$('[data-colpick]:checked').map(x=>x.dataset.colpick);if(!pk.length){toast('Выберите объекты','err');return}
+const c=C(cid),col={id:uid('col'),clientId:cid,agentId:me().id,slug:(c?c.name.split(' ')[0]:'client').toLowerCase().replace(/[^a-zа-я]/gi,'')+'-'+Math.random().toString(36).slice(2,6),propIds:pk,createdAt:new Date().toISOString(),reactions:{}};
+pk.forEach(x=>{col.reactions[x]={vote:0,comments:[]}});
+S.collections.unshift(col);logAct('system','Подборка · '+(c?c.name:''),'Создана из '+pk.length+' лотов');save();renderAll();openModal('colPreview',{id:col.id})},
+'col-preview':e=>openModal('colPreview',{id:e.dataset.id}),
+'col-del':e=>{const i=S.collections.findIndex(x=>x.id===e.dataset.id),c=S.collections.splice(i,1)[0];save();renderAll();toast('Подборка удалена','warn',()=>{S.collections.splice(Math.min(i,S.collections.length),0,c);save();renderAll()})},
+'col-vote':e=>{const c=S.collections.find(x=>x.id===e.dataset.id),id=e.dataset.pid,v=+e.dataset.v,r=c.reactions[id]||(c.reactions[id]={vote:0,comments:[]});r.vote=r.vote===v?0:v;save();renderModal();
+if(ui.route==='collections'||ui.route==='clients')renderPage();snd(r.vote?'pop':'tick');if(r.vote)toast(r.vote===1?'Клиент: «Нравится» '+esc((P(id)||{}).title||''):'Клиент отклонил лот',r.vote===1?'ok':'info')},
+'col-comment':e=>{const c=S.collections.find(x=>x.id===e.dataset.id),id=e.dataset.pid,i=document.getElementById('cmt-'+id),t=(i?i.value:'').trim();if(!t)return;
+const r=c.reactions[id]||(c.reactions[id]={vote:0,comments:[]});r.comments.push({text:t,time:new Date().toISOString()});save();renderModal();if(ui.route==='collections')renderPage();notify('info','Комментарий клиента: «'+t.slice(0,50)+'»',{route:'collections'})},
+'deal-open':e=>openDrawer('deal',e.dataset.id),
+'deal-new':e=>{ui.drawer={kind:'deal',id:'new',tab:'info',preset:{client:e&&e.dataset?e.dataset.client:undefined}};renderDrawer();document.body.classList.add('locked');snd('tick')},
+'deal-save':e=>{const id=e.dataset.id,f=readFields('#drawerRoot');
+if(id==='new'){if(!f.clientId){toast('Выберите клиента','err');return}
+const d={id:uid('d'),clientId:f.clientId,propertyId:f.propertyId||'',agentId:f.agentId,stage:'lead',amount:nf(f.amount)||((P(f.propertyId)||{}).price||0),rate:nf(f.rate)||3,source:f.source||'site',createdAt:new Date().toISOString(),notes:f.notes||'',split:{agency:40,listing:30,client:30},comms:[]};
+S.deals.unshift(d);logAct('deal','Сделка · '+((C(d.clientId)||{}).name||''),'Создан лид');save();ui.drawer={kind:'deal',id:d.id,tab:'info'};ui.route='deals';renderAll();toast('Сделка создана','ok')}
+else{const d=D(id),os=d.stage,oa=d.agentId;d.clientId=f.clientId;d.propertyId=f.propertyId;d.agentId=f.agentId;d.stage=f.stage;d.amount=nf(f.amount);d.rate=nf(f.rate);d.source=f.source;d.notes=f.notes||'';
+if(os!==d.stage)logAct('deal','Сделка · '+((C(d.clientId)||{}).name||''),'Этап: '+STAGES.find(s=>s.id===os).name+' → '+STAGES.find(s=>s.id===d.stage).name);
+if(oa!==d.agentId)logAct('deal','Сделка · '+((C(d.clientId)||{}).name||''),'Ответственный: '+((U(oa)||{}).name)+' → '+((U(d.agentId)||{}).name));
+save();renderAll();toast('Сделка сохранена','ok')}},
+'deal-del':e=>{const d=D(e.dataset.id),i=S.deals.indexOf(d);S.deals.splice(i,1);logAct('deal','Сделка · '+((C(d.clientId)||{}).name||''),'Удалена');save();closeDrawer();renderAll();toast('Сделка удалена','warn',()=>{S.deals.splice(Math.min(i,S.deals.length),0,d);save();renderAll()})},
+'comm-send':e=>{const d=D(e.dataset.id),t=($('#commText').value||'').trim();if(!t){toast('Введите текст','err');return}
+d.comms.push({id:uid('m'),ch:$('#commCh').value,dir:$('#commDir').value,text:t,time:new Date().toISOString()});save();renderDrawer();renderPage();toast('Сохранено в историю','ok')},
+'comm-call':e=>{const d=D(e.dataset.id),p=P(d.propertyId);toast('Соединяем через IP-телефонию…','info');
+setTimeout(()=>{d.comms.push({id:uid('m'),ch:'call',dir:'out',text:'Исходящий '+(2+Math.floor(Math.random()*6))+':'+pad(Math.floor(Math.random()*60))+'. Обсудили следующий шаг.',time:new Date().toISOString(),tracking:p?'Подменный '+p.tracking+' → '+((CH[d.source]||{}).name||'')+' / '+p.id:undefined});
+save();if(ui.drawer&&ui.drawer.kind==='deal')renderDrawer();renderPage();toast('Звонок записан с привязкой к каналу','ok')},1000)},
+mic:e=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Голосовой ввод: используйте Chrome или Edge','err');return}
+if(ui.recog){ui.recog.stop();ui.recog=null;renderDrawer();return}
+const tg=e.dataset.target,rec=new SR();rec.lang='ru-RU';rec.interimResults=true;rec.continuous=true;const el=document.getElementById(tg),base=el?el.value:'';
+rec.onresult=ev=>{let t='';for(let i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;const a=document.getElementById(tg);if(a)a.value=(base?base+' ':'')+t};
+rec.onend=()=>{ui.recog=null;if(ui.drawer)renderDrawer()};rec.onerror=()=>{ui.recog=null;toast('Нет доступа к микрофону','err');if(ui.drawer)renderDrawer()};
+ui.recog=rec;rec.start();toast('🎙 Говорите — заметка записывается','info')},
+'cal-prev':()=>{ui.calOff--;renderPage();snd('tick')},'cal-next':()=>{ui.calOff++;renderPage();snd('tick')},'cal-today':()=>{ui.calOff=0;renderPage()},
+'cal-new':e=>openModal('viewing',{deal:e&&e.dataset?e.dataset.deal:undefined}),
+'cal-slot':e=>openModal('viewing',{date:e.dataset.date,start:+e.dataset.hour*60}),
+'cal-event':e=>openModal('viewDetail',{id:e.dataset.id}),
+'vw-suggest':e=>{const t=+e.dataset.t,i=$('#vwTime');if(i)i.value=pad(Math.floor(t/60))+':'+pad(t%60);ui.modal.start=t;renderModalKeep()},
+'cal-save':()=>{const tm=($('#vwTime').value||'12:00').split(':').map(Number);
+const v={id:uid('v'),propertyId:$('#vwProp').value,clientId:$('#vwClient').value,agentId:$('#vwAgent').value,date:$('#vwDate').value,start:tm[0]*60+(tm[1]||0),dur:+$('#vwDur').value,reminder:$('#vwRem').checked,note:($('#vwNote').value||'').trim()};
+if(vConflicts(v).length){toast('Накладка — выберите другое время','err');return}
+S.viewings.push(v);logAct('system','Показ · '+((P(v.propertyId)||{}).title||''),'Назначен '+fmtD(v.date)+' '+pad(tm[0])+':'+pad(tm[1]||0));
+if(v.reminder)notify('cal','Показ: '+((P(v.propertyId)||{}).title||'')+' — '+fmtD(v.date)+', '+pad(tm[0])+':'+pad(tm[1]||0)+'. Напоминания за 2 часа.',{route:'calendar'});
+save();closeModal();renderAll();toast('Показ назначен'+(v.reminder?' · напоминания включены':''),'ok')},
+'cal-del':e=>{const v=V(e.dataset.id),i=S.viewings.indexOf(v);S.viewings.splice(i,1);save();closeModal();renderAll();toast('Показ отменён','warn',()=>{S.viewings.splice(Math.min(i,S.viewings.length),0,v);save();renderAll()})},
+psrc:e=>{ui.psrc=e.dataset.k;renderPage()},
+'parser-refresh':e=>{const s=e.querySelector('svg');if(s)s.classList.add('spin');e.disabled=true;
+setTimeout(()=>{const it=S.parserPool[Math.floor(Math.random()*S.parserPool.length)],f=Object.assign({},it,{id:uid('f'),time:new Date().toISOString()});S.parser.unshift(f);notify('parser','Парсер: '+f.title+' ('+CH[f.source].name+')',{route:'parser'});save();renderAll();toast('Новое объявление найдено','ok')},1200)},
+'parser-add':e=>{const f=S.parser.find(x=>x.id===e.dataset.id);if(!f)return;
+let ow=S.contacts.find(c=>c.role==='owner'&&c.phone===f.phone);
+if(!ow){ow={id:uid('c'),name:f.owner+' (парсер)',role:'owner',phone:f.phone,passport:'',notes:'С '+CH[f.source].name+' '+fmtD(new Date()),request:null};S.contacts.unshift(ow)}
+const p={id:uid('p'),title:f.title,dealType:f.dealType,category:f.cat,locationId:'',houseId:'',address:f.address,lat:0,lng:0,metro:'',year:0,floorsTotal:0,houseType:'',parking:'',infra:'',bclass:'',rooms:f.cat==='flat'?2:0,floor:0,areaTotal:f.area,areaLiving:0,areaKitchen:0,price:f.price,cadastral:'',ddu:'',description:'',tags:['с парсера'],photos:[],channels:newCh(false),slots:[],status:'draft',agentId:me().role==='intern'?'u2':me().id,ownerId:ow.id,createdAt:new Date().toISOString(),views:0,leads:0,tracking:'+7 495 120-33-07 · доб. '+(200+S.seq),watermarkSite:true,priceHistory:[{t:new Date().toISOString(),price:f.price}]};
+S.props.unshift(p);S.parser=S.parser.filter(x=>x.id!==f.id);logAct('system','Парсер · '+f.title,'Добавлен черновик '+p.id);
+const rm=reverseMatches(p);if(rm.length)notify('match','Лот с парсера подходит '+rm.length+' заявкам',{route:'clients',drawer:{kind:'client',id:rm[0].c.id,tab:'match'}});
+save();renderAll();toast('Собственник и лот добавлены','ok');openDrawer('prop',p.id,'main')},
+'parser-hide':e=>{const i=S.parser.findIndex(x=>x.id===e.dataset.id),f=S.parser.splice(i,1)[0];save();renderAll();toast('Скрыто из ленты','warn',()=>{S.parser.splice(Math.min(i,S.parser.length),0,f);save();renderAll()})},
+'doc-tpl':e=>openModal('docForm',{tpl:e.dataset.id}),'doc-gen':e=>openModal('docForm',{tpl:e.dataset.tpl,deal:e.dataset.deal}),
+'doc-preview':e=>{const dd=$('#docDeal'),id=dd?dd.value:e.dataset.deal,d=D(id);if(!d){toast('Выберите сделку','err');return}
+logAct('doc','Документ · '+((C(d.clientId)||{}).name||''),'Сформирован «'+TPLS.find(t=>t.id===e.dataset.tpl).name+'»');save();openModal('docPreview',{tpl:e.dataset.tpl,deal:id})},
+'doc-download':e=>{const d=D(e.dataset.deal),doc=docHTML(e.dataset.tpl,d);download('atlas_'+e.dataset.tpl+'_'+d.id+'.html','<!DOCTYPE html><html lang=ru><head><meta charset=utf-8><title>'+esc(doc.title)+'</title><style>'+DOCSS+'</style></head><body>'+doc.html+'</body></html>','text/html');toast('Документ скачан','ok')},
+'doc-copy':e=>{const t=document.createElement('div');t.innerHTML=docHTML(e.dataset.tpl,D(e.dataset.deal)).html;copyTxt(t.innerText||t.textContent||'')},
+'doc-print':e=>{const doc=docHTML(e.dataset.tpl,D(e.dataset.deal)),w=window.open('','_blank');if(!w){toast('Разрешите всплывающие окна','err');return}
+w.document.write('<html><head><title>'+esc(doc.title)+'</title><style>'+DOCSS+'</style></head><body>'+doc.html+'</body></html>');w.document.close();setTimeout(()=>w.print(),400)},
+'fin-paid':e=>{const r=S.receivables.find(x=>x.id===e.dataset.id);r.paid=true;logAct('finance','Дебиторка · '+r.title,'Оплачено '+money(r.amount));save();renderAll();toast('Платёж отмечен','ok')},
+'af-set':e=>{ui.af=e.dataset.k;renderPage()},
+'audit-export':()=>{if(!perm('export')){logAct('export','Аудит-лог','Экспорт отклонён');toast('Экспорт запрещён для вашей роли','err');return}
+const rows=[['Время','Пользователь','Тип','Объект','Детали']].concat(S.audit.map(a=>[fmtDT(a.time),(U(a.userId)||{}).name||'',a.type,a.obj,a.details]));
+download('atlas_audit.csv','\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n'),'text/csv');logAct('export','Аудит-лог','Экспорт CSV');toast('Журнал скачан','ok')},
+'demo-reset':()=>{if(S.role!=='admin')return;localStorage.removeItem('atlas_crm');location.reload()}
+};
+function renderModalKeep(){const v={};['vwProp','vwClient','vwAgent','vwDate','vwTime','vwDur','vwNote','vwRem'].forEach(id=>{const e=document.getElementById(id);if(e)v[id]=e.type==='checkbox'?e.checked:e.value});
+renderModal();Object.keys(v).forEach(id=>{const e=document.getElementById(id);if(e){if(e.type==='checkbox')e.checked=v[id];else e.value=v[id]}})}
+const INP={
+pq:e=>{ui.pf.q=e.value;ui.view='custom';renderPage();const i=$('[data-inp=pq]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},
+cq:e=>{ui.cq=e.value;renderPage();const i=$('[data-inp=cq]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},
+aq:e=>{ui.aq=e.value;renderPage();const i=$('[data-inp=aq]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},
+'title-len':e=>{const s=$('#titleLen');if(s){s.textContent=e.value.length+'/33 для Топ';s.style.color=e.value.length>33?'var(--rd)':''}},
+'ch-bid':e=>{P(e.dataset.id).channels[e.dataset.k].bid=nf(e.value);save()},
+'ch-limit':e=>{P(e.dataset.id).channels[e.dataset.k].dailyLimit=nf(e.value);save()},
+'ch-title':e=>{P(e.dataset.id).channels[e.dataset.k].title=e.value;save()},
+slot:e=>{const p=P(e.dataset.id),s=p.slots.find(x=>x.id===e.dataset.sid);if(!s)return;s[e.dataset.k]=nf(e.value);save();
+const se=document.getElementById('slotSum-'+s.id);if(se)se.textContent=shortM(s.area*s.rate);
+const sum=p.slots.reduce((a,x)=>a+x.area,0),tot=p.slots.reduce((a,x)=>a+x.area*x.rate,0),ov=sum>p.areaTotal+.01;
+const b=$('#slotBar');if(b)b.innerHTML=p.slots.map((x,i)=>'<i style="width:'+clamp(x.area/Math.max(p.areaTotal,sum)*100,0,100)+'%;background:'+AVC[i%7]+'"></i>').join('');
+const inf=$('#slotInfo');if(inf){const sp=inf.querySelector('span');if(sp){sp.textContent='Нарезано '+sum.toFixed(1)+' из '+p.areaTotal+' м² '+(ov?'— превышение!':'✓');sp.style.cssText=ov?'color:var(--rd);font-weight:800':'';sp.className=ov?'':'mut'}}
+const t=$('#slotTotal');if(t)t.textContent=money(tot)},
+'fin-rate':e=>{const d=D(e.dataset.id);d.rate=nf(e.value);save();const c=d.amount*d.rate/100,a=document.getElementById('cm-'+d.id),b=document.getElementById('sppay-'+d.id);
+if(a)a.textContent=num(c);if(b)b.textContent=num(c*d.split.agency/100)+' / '+num(c*d.split.listing/100)+' / '+num(c*d.split.client/100)},
+'fin-split':e=>{const d=D(e.dataset.id);d.split[e.dataset.k]=nf(e.value);save();const s=d.split,sum=s.agency+s.listing+s.client,bad=sum!==100;
+$$('[data-inp=fin-split][data-id='+d.id+']').forEach(x=>x.classList.toggle('bad',bad));
+const el=document.getElementById('spsum-'+d.id);if(el){el.textContent=bad?'Сумма '+sum+'% ≠ 100%':'агентство / объект / клиент';el.style.cssText=bad?'color:var(--rd);font-weight:800':''}
+const c=d.amount*d.rate/100,b=document.getElementById('sppay-'+d.id);if(b)b.textContent=num(c*s.agency/100)+' / '+num(c*s.listing/100)+' / '+num(c*s.client/100);
+if(!bad)logAct('finance','Сделка · '+((C(d.clientId)||{}).name||''),'Сплит: '+s.agency+'/'+s.listing+'/'+s.client)},
+'fin-budget':e=>{const b=S.budgets[e.dataset.k];b.spend=nf(e.value);save();const c=document.getElementById('cpl-'+e.dataset.k);if(c)c.textContent=num(b.leads?b.spend/b.leads:0)}
+};
+const CHG={
+role:e=>{S.role=e.value;save();logAct('system','RBAC','Роль: '+RN[S.role]);renderAll();toast('Роль: '+RN[S.role]+(S.role==='intern'?' — телефоны скрыты, экспорт и публикация запрещены':''),'info')},
+dept:e=>{ui.dept=e.value;renderPage()},
+pdeal:e=>{ui.pf.deal=e.value;ui.view='custom';renderPage()},pcat:e=>{ui.pf.cat=e.value;ui.view='custom';renderPage()},pstatus:e=>{ui.pf.status=e.value;ui.view='custom';renderPage()},psort:e=>{ui.pf.sort=e.value;renderPage()},
+'sel-all':e=>{if(e.checked)propFiltered().forEach(p=>ui.sel.add(p.id));else ui.sel.clear();renderPage()},
+'sel-prop':e=>{if(e.checked)ui.sel.add(e.dataset.id);else ui.sel.delete(e.dataset.id);renderPage()},
+ptype:()=>{const f=readFields('#drawerRoot'),w=$('#dduWrap');if(w)w.style.display=f.category==='newBuildingFlat'?'':'none';
+const pe=$('#f-price'),fl=pe?pe.closest('.fld'):null,l=fl?fl.querySelector('label'):null;if(l)l.textContent='Цена, '+DT[f.dealType].unit},
+crole:e=>{const r=$('#reqSect');if(r)r.style.display=['buyer','tenant'].includes(e.value)?'':'none'},
+loc:()=>{const f=readFields('#drawerRoot'),l=L(f.locationId),w=$('#houseWrap'),hs=$('#houseSel');
+if(l&&l.houses){if(w)w.style.display='';if(hs)hs.innerHTML=l.houses.map(h=>'<option value='+h.id+'>'+h.name+' · '+h.year+' · '+h.floors+' эт.</option>').join('')}else{if(w)w.style.display='none';if(hs)hs.innerHTML=''}
+const hid=l&&l.houses?(($('#houseSel')||{}).value||l.houses[0].id):'',i=l?inhOf(l,hid):null,pn=$('#inhPanel');
+if(pn)pn.innerHTML=i?inhHTML(l,i):'';
+if(i){const M={address:i.address,lat:i.lat,lng:i.lng,metro:i.metro,year:i.year,floorsTotal:i.floorsTotal,houseType:i.houseType,parking:i.parking,infra:i.infra,bclass:i.bclass};
+Object.keys(M).forEach(k=>{const el=document.getElementById('f-'+k);if(el){el.value=M[k]==null?'':M[k];el.classList.remove('ifl');void el.offsetWidth;el.classList.add('ifl')}});
+snd('pop');toast('Данные унаследованы из «'+l.name+'»','info')}},
+'wm-site':e=>{P(e.dataset.id).watermarkSite=e.checked;save();toast(e.checked?'Логотип будет на сайте':'Знак для сайта выключен','info')},
+'ch-toggle':e=>{const c=P(e.dataset.id).channels[e.dataset.k];c.enabled=e.checked;if(!e.checked&&c.status==='published'){c.status='removed';c.url=null}if(e.checked&&c.status==='removed')c.status='draft';save();renderDrawer();snd('tick')},
+'ch-promo':e=>{const p=P(e.dataset.id),c=p.channels[e.dataset.k];c.promo=e.value;if(e.value!=='standard'&&!c.title)c.title=p.title;save();renderDrawer()},
+'match-check':e=>{if(e.checked)ui.matchSel.add(e.dataset.id);else ui.matchSel.delete(e.dataset.id);const n=$('#matchSelN');if(n)n.textContent=ui.matchSel.size},
+'vw-recheck':()=>{const tm=($('#vwTime').value||'12:00').split(':').map(Number);
+Object.assign(ui.modal,{pid:$('#vwProp').value,cid:$('#vwClient').value,aid:$('#vwAgent').value,date:$('#vwDate').value,start:tm[0]*60+(tm[1]||0),dur:+$('#vwDur').value,note:$('#vwNote').value});renderModalKeep()}
+};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');
+if(a){if(a.tagName==='TR'&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;const f=ACT[a.dataset.act];
+if(f){if(a.tagName!=='INPUT')e.preventDefault();f(a,e);const d=$('#gsDrop');if(d&&a.closest('.sd'))d.innerHTML=''}return}
+if(!e.target.closest('.gs')){const d=$('#gsDrop');if(d)d.innerHTML=''}
+if(!e.target.closest('#notifPanel')&&!e.target.closest('[data-act=bell]')&&ui.notifOpen){ui.notifOpen=false;renderNotifPanel()}});
+document.addEventListener('input',e=>{const a=e.target.closest('[data-inp]');if(a&&INP[a.dataset.inp])INP[a.dataset.inp](a);if(e.target.id==='gsInput')globalSearch(e.target.value)});
+document.addEventListener('change',e=>{const a=e.target.closest('[data-chg]');if(a&&CHG[a.dataset.chg])CHG[a.dataset.chg](a);if(e.target.id==='photoInput')handlePhotos(e.target)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(ui.modal)closeModal();else if(ui.drawer)closeDrawer();else if(ui.notifOpen){ui.notifOpen=false;renderNotifPanel()}else $('#sidebar').classList.remove('open')}
+if(e.key==='/'&&!e.target.closest('input,textarea,select')){e.preventDefault();const g=$('#gsInput');if(g)g.focus()}});
+document.addEventListener('dragstart',e=>{const d=e.target.closest('[data-drag]');if(!d)return;
+if(d.dataset.drag==='deal'){ui.dragDeal=d.dataset.id;e.dataTransfer.setData('text/plain','deal:'+d.dataset.id)}else{ui.dragPhoto={pid:d.dataset.pid,id:d.dataset.photoId};e.dataTransfer.setData('text/plain','photo:'+d.dataset.photoId)}
+d.classList.add('dragging');e.dataTransfer.effectAllowed='move'});
+document.addEventListener('dragend',()=>{$$('.dragging').forEach(x=>x.classList.remove('dragging'));$$('.dragover').forEach(x=>x.classList.remove('dragover'));ui.dragDeal=null;ui.dragPhoto=null});
+document.addEventListener('dragover',e=>{const c=e.target.closest('[data-drop-stage]');if(c&&ui.dragDeal){e.preventDefault();c.classList.add('dragover');return}
+const p=e.target.closest('[data-drag=photo]');if(p&&ui.dragPhoto&&p.dataset.pid===ui.dragPhoto.pid&&p.dataset.photoId!==ui.dragPhoto.id){e.preventDefault();p.classList.add('dragover')}});
+document.addEventListener('dragleave',e=>{const c=e.target.closest('[data-drop-stage]');if(c&&!c.contains(e.relatedTarget))c.classList.remove('dragover');const p=e.target.closest('[data-drag=photo]');if(p)p.classList.remove('dragover')});
+document.addEventListener('drop',e=>{const c=e.target.closest('[data-drop-stage]');
+if(c&&ui.dragDeal){e.preventDefault();const d=D(ui.dragDeal),st=c.dataset.dropStage;
+if(d&&d.stage!==st){const o=d.stage;d.stage=st;logAct('deal','Сделка · '+((C(d.clientId)||{}).name||''),'Этап: '+STAGES.find(s=>s.id===o).name+' → '+STAGES.find(s=>s.id===st).name);save();renderAll();toast('Этап: '+STAGES.find(s=>s.id===st).name,'ok',()=>{d.stage=o;save();renderAll()})}
+ui.dragDeal=null;return}
+const p=e.target.closest('[data-drag=photo]');
+if(p&&ui.dragPhoto&&p.dataset.pid===ui.dragPhoto.pid){e.preventDefault();const pr=P(ui.dragPhoto.pid),f=pr.photos.findIndex(x=>x.id===ui.dragPhoto.id),t=pr.photos.findIndex(x=>x.id===p.dataset.photoId);
+if(f>-1&&t>-1&&f!==t){const m=pr.photos.splice(f,1)[0];pr.photos.splice(t,0,m);save();renderDrawer();snd('tick')}ui.dragPhoto=null}});
+function handlePhotos(inp){const p=ui.drawer&&ui.drawer.kind==='prop'?P(ui.drawer.id):null;
+if(!p){inp.value='';toast('Сначала сохраните лот','info');return}
+const fs=Array.from(inp.files||[]);if(!fs.length){inp.value='';return}let low=0;
+fs.forEach(f=>{if(p.photos.length>=50){toast('Лимит 50 фото','warn');return}
+const u=URL.createObjectURL(f),im=new Image();
+im.onload=()=>{const w=im.naturalWidth,h=im.naturalHeight;p.photos.push({id:uid('ph'),url:u,key:'upload',w,h,isDefault:p.photos.length===0,isLayout:false,watermark:false,hash:f.name+f.size});if(w<600||h<800)low++;save();renderDrawer();if(low)toast(low+' фото ниже 600×800','warn')};
+im.onerror=()=>toast('Не читается файл '+esc(f.name),'err');im.src=u});
+inp.value='';toast('Фото добавлены','ok')}
+(function(){try{const icn='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0B1F1A"/><circle cx="72" cy="122" r="30" fill="none" stroke="#17A673" stroke-width="14"/><path d="M94 100 156 38M128 66l22 22" stroke="#E8A33D" stroke-width="14" stroke-linecap="round" fill="none"/></svg>');
+const mf={name:'Атлас · CRM недвижимости',short_name:'Атлас CRM',start_url:'.',display:'standalone',background_color:'#F4F1EA',theme_color:'#0B1F1A',icons:[{src:icn,sizes:'192x192',type:'image/svg+xml',purpose:'any'},{src:icn,sizes:'512x512',type:'image/svg+xml',purpose:'any'}]};
+const l=document.createElement('link');l.rel='manifest';l.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(mf));document.head.appendChild(l);
+const f=document.createElement('link');f.rel='icon';f.href=icn;document.head.appendChild(f);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e})}catch(e){}})();
+try{renderAll()}catch(err){const p=$('#page');if(p)p.innerHTML='<div class=card style="padding:24px"><h3 style="color:var(--rd)">Ошибка инициализации</h3><p class="sm mut">'+esc(err&&err.message||err)+'</p></div>'}
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>11.2 Карточка задолженности</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script src="../page-map.js" defer></script>
+  <script src="../page-shell.js" defer></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="11.2">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1>11.2 Карточка задолженности</h1>
+      <p class="lead">ЖК «Северный парк» · Реестр поступлений</p>
+    </header>
+    <section class="section surface screen-panel">
+      <h2>Ожидаемый платёж</h2><span class="status" data-status="review">К получению</span>
+      <dl class="facts">
+        <div>
+          <dt>Остаток</dt>
+          <dd>184 000 ₽</dd>
+        </div>
+        <div>
+          <dt>Срок оплаты</dt>
+          <dd>15 декабря 2026</dd>
+        </div>
+        <div>
+          <dt>Начислено по сделке</dt>
+          <dd>552 000 ₽</dd>
+        </div>
+        <div>
+          <dt>Получено</dt>
+          <dd>368 000 ₽</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="section surface screen-panel">
+      <h2>Поступления</h2>
+      <div class="table-wrap" role="region" aria-label="Поступления" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Дата</th>
+              <th scope="col">Назначение</th>
+              <th scope="col">Сумма</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>3 декабря</td>
+              <td>Первый платёж</td>
+              <td>200 000 ₽</td>
+            </tr>
+            <tr>
+              <td>5 декабря</td>
+              <td>Частичная оплата</td>
+              <td>168 000 ₽</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="button-row">
+        <a class="button" href="11.1-commission.html">К расчёту комиссии</a>
+        <a class="button" href="11-finance.html">К финансам</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

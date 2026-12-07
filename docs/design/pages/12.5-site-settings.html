@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>12.5 Сайт агентства</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script src="../page-map.js" defer></script>
+  <script src="../page-shell.js" defer></script>
+  <script src="../workspace-lots.js" defer></script>
+  <script src="../workspaces.js" defer></script>
+  <script src="../site-editor.js" defer></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="12.5">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1>12.5 Сайт агентства</h1>
+      <p class="lead" data-company></p>
+    </header>
+    <section class="screen-panel" id="unavailable" hidden>
+      <h2>Модуль «Сайт» отключён</h2>
+      <p>Оператор платформы может подключить модуль для этого рабочего пространства.</p>
+    </section>
+    <form id="editor" method="get" action="12.6-site-preview.html" hidden>
+      <section class="screen-panel">
+        <div class="section-head"><h2>Шаблон и адрес</h2><span class="status" id="site-state"></span></div>
+        <div class="form-grid">
+          <label>Шаблон
+            <select name="template">
+              <option value="catalog">Каталог недвижимости</option>
+              <option value="landing">Лендинг агентства</option>
+            </select>
+          </label>
+          <label>Поддомен на платформе
+            <input name="domain" type="text" maxlength="63" required autocomplete="off" spellcheck="false"
+              pattern="[a-z0-9]([a-z0-9\-]{0,61}[a-z0-9])?" aria-describedby="domain-help" placeholder="severny-park">
+          </label>
+        </div>
+        <p class="section-note" id="domain-help">Латинские строчные буквы, цифры и дефисы. Адрес в макете — <strong id="address-preview"></strong>.</p>
+      </section>
+      <section class="section screen-panel">
+        <h2>Оформление и контакты</h2>
+        <div class="form-grid">
+          <label>Заголовок <input name="siteTitle" maxlength="72" required></label>
+          <label>Встроенный логотип
+            <select name="logo">
+              <option value="initials">Монограмма агентства</option>
+              <option value="arch">Арка</option>
+              <option value="roof">Дом</option>
+            </select>
+          </label>
+          <label>Публичная почта <input name="contact" type="email" maxlength="120" required autocomplete="off" placeholder="office@example.test"></label>
+        </div>
+        <div class="form-grid"><label>Описание <textarea name="description" rows="3" maxlength="220" required></textarea></label></div>
+      </section>
+      <section class="section screen-panel">
+        <h2>Объекты на сайте</h2>
+        <div id="lot-options" class="screen-grid"></div>
+        <p id="empty-inventory" hidden>В этом пространстве пока нет объектов для публикации. Лендинг можно открыть с описанием агентства и контактами.</p>
+      </section>
+      <div class="section button-row"><button class="button primary" type="submit">Посмотреть черновик</button></div>
+    </form>
+  </main>
+</body>
+</html>

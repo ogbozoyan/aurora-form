@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>16.3 Модули рабочего пространства</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script defer src="../page-map.js"></script>
+  <script defer src="../page-shell.js"></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="16.3">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1>16.3 Модули рабочего пространства</h1></header>
+    <form data-online-action="Набор модулей не изменён." class="screen-panel" action="16.2-company.html">
+      <h2 id="company-name">Северный парк</h2>
+      <dl class="facts"><div><dt>Пространство</dt><dd id="workspace-id">WS-001</dd></div><div><dt>Базовый продукт</dt><dd>Aurora CRM · включена</dd></div></dl>
+      <fieldset><legend>Дополнительные модули</legend>
+        <label><input type="checkbox" name="site"> Сайт агентства</label><p>Публикация каталога и приём заявок от покупателей.</p>
+        <p class="section-note" id="published" hidden>Сайт этого пространства уже опубликован.</p>
+        <label><input type="checkbox" name="feed"> Выгрузка на площадки</label><p>Подготовка объявлений для внешних каналов публикации.</p>
+      </fieldset>
+      <div class="button-row"><button class="button primary" type="submit">Применить к пространству</button><a class="button" data-context href="16.2-company.html">Отмена</a></div>
+      <p role="alert" hidden>Браузер не смог сохранить модули. Разрешите локальное хранение и повторите попытку.</p>
+    </form>
+  </main>
+<script src="../site-editor.js"></script>
+<script src="../workspaces.js"></script>
+<script>
+const workspaces = window.AuroraWorkspaces;
+const company = workspaces.current();
+const form = document.querySelector("form");
+document.querySelector("#company-name").textContent = company.name;
+document.querySelector("#workspace-id").textContent = company.tenant;
+form.elements.site.checked = company.site;
+form.elements.site.disabled = company.published;
+document.querySelector("#published").hidden = !company.published;
+form.elements.feed.checked = company.feed;
+workspaces.bindLinks(company);
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const updated = {
+    ...company, site: company.published || form.elements.site.checked, feed: form.elements.feed.checked
+  };
+  try { workspaces.save(updated); } catch {
+    form.querySelector('[role="alert"]').hidden = false;
+    return;
+  }
+  location.href = workspaces.url(form.getAttribute("action"), updated);
+});
+</script>
+</body>
+</html>

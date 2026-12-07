@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>17. Сайт агентства</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script defer src="../page-map.js"></script>
+  <script defer src="../page-shell.js"></script>
+  <script defer src="../site-editor.js"></script>
+  <script defer src="../public-site.js"></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="17" data-audience="visitor">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1>17. Сайт агентства</h1></header>
+    <section class="hero" data-site-content hidden>
+      <p class="overline" data-agency-name></p>
+      <h2 id="site-title"></h2>
+      <p id="site-description"></p>
+    </section>
+    <section class="section" id="landing-intro" data-site-content hidden>
+      <div class="screen-grid">
+        <div class="screen-panel">
+          <h2>Какую недвижимость вы ищете?</h2>
+          <p>Расскажите, какие районы и квартиры вам интересны. Специалист агентства свяжется с вами для консультации.</p>
+          <a class="button primary" href="17.2-inquiry.html?about=agency">Обсудить покупку</a>
+        </div>
+        <div class="screen-panel">
+          <h2>Контакты агентства</h2>
+          <p data-agency-name></p><p data-agency-contact></p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="properties" data-site-content hidden>
+      <div class="section-head">
+        <h2 id="catalogue-heading">Каталог квартир</h2>
+        <label class="select-label" id="room-filter">Комнат
+          <select id="rooms">
+            <option value="">Любое количество</option>
+          </select>
+        </label>
+      </div>
+      <div class="screen-grid" id="property-cards"></div>
+      <div class="screen-panel" id="catalogue-empty" hidden>
+        <h3>Объявлений пока нет</h3><p>Оставьте запрос, и агентство подберёт варианты по вашим пожеланиям.</p>
+        <a class="button" href="17.2-inquiry.html?about=agency">Оставить запрос</a>
+      </div>
+      <p class="section-note" id="filter-empty" hidden>Квартир с таким числом комнат пока нет.</p>
+      <template id="property-card">
+        <article class="screen-panel">
+          <img width="800" height="600" alt="" style="display:block;width:100%;height:auto;max-height:205px;object-fit:cover;border-radius:var(--control-radius)">
+          <h3 data-lot-name></h3><p data-lot-type></p><p class="lead" data-lot-address></p><strong class="amount number" data-lot-price></strong>
+          <div><a href="17.1-property.html" class="button">Посмотреть квартиру</a></div>
+        </article>
+      </template>
+    </section>
+    <section class="section screen-panel" id="catalogue-contact" data-site-content hidden>
+      <h2>Связаться с агентством</h2><p data-agency-contact></p>
+      <div><a class="button" href="17.2-inquiry.html?about=agency">Задать вопрос</a></div>
+    </section>
+  </main>
+</body>
+</html>

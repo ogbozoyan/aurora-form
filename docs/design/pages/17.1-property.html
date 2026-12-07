@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>17.1 Объявление о продаже</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script defer src="../page-map.js"></script>
+  <script defer src="../page-shell.js"></script>
+  <script defer src="../site-editor.js"></script>
+  <script defer src="../public-site.js"></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="17.1" data-audience="visitor">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1>17.1 Объявление о продаже</h1></header>
+    <div class="screen-grid" data-site-content hidden>
+      <section class="screen-panel">
+        <img id="lot-photo" width="800" height="600" alt="" style="display:block;width:100%;height:auto;max-height:350px;object-fit:cover;border-radius:var(--control-radius)">
+        <h2 data-lot-name></h2><p data-lot-address></p>
+      </section>
+      <section class="screen-panel">
+        <p data-agency-name></p><h2 data-lot-price></h2>
+        <dl class="facts">
+          <div><dt>Площадь</dt><dd data-lot-size></dd></div><div><dt>Этаж</dt><dd data-lot-floor></dd></div>
+          <div><dt>Комнат</dt><dd data-lot-rooms></dd></div><div><dt>Объявление</dt><dd data-lot-id></dd></div>
+        </dl>
+        <div class="button-row"><a class="button primary" href="17.2-inquiry.html" data-current-lot>Записаться на просмотр</a><a class="button" href="17-agency-site.html">К каталогу</a></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>2.2 Создание объекта</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script defer src="../page-map.js"></script>
+  <script defer src="../page-shell.js"></script>
+  <script defer src="../workspace-object.js"></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="2.2">
+  <main class="canvas page-enter" id="main">
+    <h1>2.2 Создание объекта</h1>
+    <section class="screen-panel"><h2>Параметры квартиры</h2>
+    <form action="2.16-object-preview.html"><div class="form-grid"><label>Название<input name="name" required maxlength="90" value=""></label>
+    <label>Адрес<input name="address" required maxlength="160" value=""></label>
+    <label>Комнат<input type="number" min="1" max="30" name="rooms" required value=""></label>
+    <label>Общая площадь, м²<input type="number" min="1" max="10000" step="0.1" name="area" required value=""></label>
+    <label>Цена, ₽<input type="number" name="price" required min="1" max="99999999999" value=""></label></div><div class="button-row"><button class="button primary" type="submit">Посмотреть карточку</button></div></form>
+    </section>
+  </main>
+</body>
+</html>

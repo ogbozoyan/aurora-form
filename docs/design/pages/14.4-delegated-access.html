@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>14.4 Делегированный доступ</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script src="../page-map.js" defer></script>
+  <script src="../page-shell.js" defer></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="14.4">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1>14.4 Делегированный доступ</h1>
+      <p class="lead">Права на просмотр объекта AF-1031 · Квартал «Маяк»</p>
+    </header>
+    <section class="section surface screen-panel">
+      <h2>Цепочка прав</h2>
+      <div class="table-wrap" role="region" aria-label="Цепочка делегирования" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Кому выдан доступ</th>
+              <th scope="col">Основание</th>
+              <th scope="col">Что разрешено</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Елена Котова, руководитель</td>
+              <td>Разрешение администратора компании</td>
+              <td>Просмотр объекта и делегирование</td>
+            </tr>
+            <tr>
+              <td>Анна Лебедева, агент</td>
+              <td>Делегировано Еленой Котовой</td>
+              <td>Просмотр объекта</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section surface screen-panel">
+      <h2>При отзыве исходного права</h2>
+      <p>Елена Котова потеряет выданный доступ к объекту. Производное разрешение Анны Лебедевой будет отозвано вместе с ним.</p>
+      <div class="button-row">
+        <a class="button" href="14.2-role-matrix.html">Матрица доступа</a>
+        <a class="button" href="14-audit.html">К журналу</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

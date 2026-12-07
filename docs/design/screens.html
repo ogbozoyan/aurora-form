@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/app-192.png">
+  <title>Макеты страниц · Aurora Form</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="screens.css">
+  <script defer src="page-map.js"></script>
+  <script defer src="screen-index.js"></script>
+  <link rel="stylesheet" href="pwa.css">
+  <script defer src="pwa.js"></script>
+</head>
+<body>
+  <header class="map-header"><a href="index.html" class="wordmark">Aurora <small>Form</small></a><a href="index.html">Дизайн-код</a></header>
+  <main class="map-main">
+    <header class="mast"><h1>Макеты Aurora Form</h1><p>Начните с Backoffice, чтобы подключить компанию к Aurora CRM. Или выберите отдельный экран по роли, номеру или названию.</p>
+      <nav class="map-jumps" aria-label="Навигация по каталогу"><a href="#platform">Платформа</a><a href="#access">Вход</a><a href="#crm">CRM агентства</a><a href="#site">Публичный сайт</a><a href="index.html#pwa">Приложение на устройстве</a></nav>
+    </header>
+    <label class="map-search">Найти макет<input type="search" id="screen-search" placeholder="Номер или название" autocomplete="off"></label>
+    <p class="map-meta" id="map-count" aria-live="polite"></p>
+    <div id="screen-list"></div>
+  </main>
+</body>
+</html>

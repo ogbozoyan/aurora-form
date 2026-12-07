@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Aurora Form · Макеты платформы и CRM",
+  "short_name": "Макеты Aurora",
+  "description": "Локальный каталог макетов платформы, CRM и сайтов агентств недвижимости.",
+  "lang": "ru",
+  "start_url": "./screens.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#17243d",
+  "background_color": "#f5f7fb",
+  "icons": [
+    { "src": "assets/icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Компании платформы", "url": "./pages/16-backoffice.html" },
+    { "name": "Мои рабочие пространства", "url": "./pages/15.1-workspaces.html" },
+    { "name": "Пример сайта агентства", "url": "./pages/17-agency-site.html" }
+  ]
+}

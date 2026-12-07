@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/app-192.png">
+  <title>14. Аудит и доступ</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../screens.css">
+  <script src="../page-map.js" defer></script>
+  <script src="../page-shell.js" defer></script>
+  <link rel="stylesheet" href="../pwa.css">
+  <script defer src="../pwa.js"></script>
+</head>
+<body data-screen="14">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1>14. Аудит и доступ</h1>
+      <p class="lead">Московский офис · Видимость руководителя подразделения</p>
+    </header>
+    <section class="section surface screen-panel">
+      <h2>Журнал событий</h2>
+      <div class="table-wrap" role="region" aria-label="Журнал аудита" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Время, UTC</th>
+              <th scope="col">Действие</th>
+              <th scope="col">Пользователь</th>
+              <th scope="col">Сущность</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>07.12 · 07:20</td>
+              <td><a href="14.1-audit-event.html">Изменена цена</a></td>
+              <td>Анна Лебедева</td>
+              <td>AF-1042</td>
+            </tr>
+            <tr>
+              <td>07.12 · 07:10</td>
+              <td>Передано в выгрузку</td>
+              <td>Марина Соколова</td>
+              <td>AF-1026</td>
+            </tr>
+            <tr>
+              <td>06.12 · 13:40</td>
+              <td><a href="14.4-delegated-access.html">Делегирован просмотр</a></td>
+              <td>Елена Котова</td>
+              <td>AF-1031</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section surface screen-panel">
+      <h2>На согласовании</h2>
+      <dl class="facts">
+        <div>
+          <dt>Запрос</dt>
+          <dd>Снятие ответственности за объявление</dd>
+        </div>
+        <div>
+          <dt>Инициатор</dt>
+          <dd>Михаил Орлов</dd>
+        </div>
+        <div>
+          <dt>Объект</dt>
+          <dd>Дом на Набережной · AF-1038</dd>
+        </div>
+      </dl>
+      <div class="button-row">
+        <a class="button primary" href="14.3-approval.html">Открыть запрос</a>
+        <a class="button" href="14.2-role-matrix.html">Матрица доступа</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

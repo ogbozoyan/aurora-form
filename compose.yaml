@@ -12,5 +12,19 @@ services:
     volumes:
       - postgres-data:/var/lib/postgresql/data
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: [ "start-dev", "--import-realm" ]
+    environment:
+      KC_HOSTNAME: http://localhost:8180
+      KC_BOOTSTRAP_ADMIN_USERNAME:
+      KC_BOOTSTRAP_ADMIN_PASSWORD:
+    ports:
+      - "127.0.0.1:8180:8080"
+    volumes:
+      - keycloak-data:/opt/keycloak/data
+      - ./keycloak/aurora-realm.json:/opt/keycloak/data/import/aurora-realm.json:ro
+
 volumes:
   postgres-data:
+  keycloak-data:

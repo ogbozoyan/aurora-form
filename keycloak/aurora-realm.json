@@ -1,0 +1,52 @@
+{
+  "realm": "aurora",
+  "enabled": true,
+  "roles": {
+    "client": {
+      "aurora-backoffice": [
+        {
+          "name": "PLATFORM_ADMIN"
+        }
+      ]
+    }
+  },
+  "clients": [
+    {
+      "clientId": "aurora-backoffice",
+      "protocol": "openid-connect",
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    },
+    {
+      "clientId": "aurora-backoffice-web",
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/auth/callback"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": [
+        "basic",
+        "roles",
+        "profile"
+      ],
+      "protocolMappers": [
+        {
+          "name": "backoffice-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "aurora-backoffice",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ]
+}

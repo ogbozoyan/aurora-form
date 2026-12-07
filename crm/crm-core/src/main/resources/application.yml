@@ -3,6 +3,12 @@ spring:
     name: aurora-form
   profiles:
     default: local
+  security.oauth2.resourceserver.jwt:
+    issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/aurora}
+    audiences: aurora-backoffice
+    authorities-claim-expressions:
+      - "['resource_access']?.['aurora-backoffice']?.['roles']"
+    authority-prefix: ROLE_
   liquibase:
     change-log: classpath:database_changelog.xml
     parameters:

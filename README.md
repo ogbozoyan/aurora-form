@@ -22,19 +22,19 @@ CRM и публичные сайты работают на Next.js и развё
 агентств и выбирает опубликованный сайт по домену. Создание рабочего пространства и публикация сайта выполняются через
 платформу без отдельной сборки приложения для клиента.
 
-| Каталог                          | Назначение                                                                                 |
-|----------------------------------|--------------------------------------------------------------------------------------------|
-| `frontend/crm/`                  | Кабинет агентства на Next.js, TypeScript и shadcn/ui                                       |
-| `frontend/sites/`                | Публичные сайты и лендинги на Next.js                                                      |
-| `common-lib/`                    | Библиотеки Outbox, Audit, request-utils, API версии и инфраструктура интеграционных тестов |
-| `user-admin/`                    | Заготовка модуля администрирования и RBAC                                                  |
-| `crm/crm-core/`                  | Приложение на Spring Boot 4 и Java 25. Гексагональная архитектура, JUnit и Testcontainers  |
-| `crm/crm-contract/`              | Java-интерфейсы REST API и DTO                                                             |
-| `crm/crm-contract-yaml/`         | Генерация и проверка OpenAPI YAML                                                          |
-| `crm/crm-migrations/`            | Все миграции Liquibase, включая таблицы Outbox и Settings                                  |
-| `test/`                          | Функциональные автотесты на Cucumber JVM и Java                                            |
-| `tests/load/`                    | Нагрузочные сценарии и профили                                                             |
-| `docs/`                          | [Спецификация продукта](docs/spec.md) · глоссарий, роли и границы платформы и CRM          |
+| Каталог                  | Назначение                                                                                 |
+|--------------------------|--------------------------------------------------------------------------------------------|
+| `frontend/crm/`          | Кабинет агентства на Next.js, TypeScript и shadcn/ui                                       |
+| `frontend/sites/`        | Публичные сайты и лендинги на Next.js                                                      |
+| `common-lib/`            | Библиотеки Outbox, Audit, request-utils, API версии и инфраструктура интеграционных тестов |
+| `user-admin/`            | Заготовка модуля администрирования и RBAC                                                  |
+| `crm/crm-core/`          | Приложение на Spring Boot 4 и Java 25. Гексагональная архитектура, JUnit и Testcontainers  |
+| `crm/crm-contract/`      | Java-интерфейсы REST API и DTO                                                             |
+| `crm/crm-contract-yaml/` | Генерация и проверка OpenAPI YAML                                                          |
+| `crm/crm-migrations/`    | Все миграции Liquibase, включая таблицы Outbox и Settings                                  |
+| `test/`                  | Функциональные автотесты на Cucumber JVM и Java                                            |
+| `tests/load/`            | Нагрузочные сценарии и профили                                                             |
+| `docs/`                  | [Спецификация продукта](docs/spec.md) · глоссарий, роли и границы платформы и CRM          |
 
 Бэкенд развёртывается одним исполняемым Spring Boot JAR из `crm/crm-core`. Maven включает в него
 библиотеки и `user-admin` по зависимостям в POM. Версии внутренних артефактов задаёт
@@ -45,19 +45,27 @@ CRM и публичные сайты работают на Next.js и развё
 
 Открой корневой `pom.xml` в IntelliJ IDEA как Maven-проект и выбери JDK 25.
 Из корня репозитория выполни `mvn clean verify`. Maven запускает JUnit,
-интеграционные тесты с PostgreSQL в Docker и генерацию общей спецификации OpenAPI и отдельных спецификаций FrontApi и Backoffice.
+интеграционные тесты с PostgreSQL в Docker и генерацию общей спецификации OpenAPI и отдельных спецификаций FrontApi и
+Backoffice.
 
-Для локальной разработки:
+Для локальной разработки введи пароль первого администратора Keycloak в терминале и запусти сервисы.
 
-```sh
-docker compose up -d postgres
+```bash
+read -rs KC_BOOTSTRAP_ADMIN_PASSWORD
+export KC_BOOTSTRAP_ADMIN_USERNAME=admin KC_BOOTSTRAP_ADMIN_PASSWORD
+docker compose up -d postgres keycloak
 java -jar crm/crm-core/target/crm-core-0.1.0-SNAPSHOT.jar
-curl http://localhost:8080/api/v0/common/version
 ```
 
+В [админ-консоль Keycloak](http://localhost:8180/admin/) войди под именем `admin` с введённым паролем.
+Realm `aurora` импортируется при первом запуске и хранится в отдельном локальном томе. Порядок выдачи роли и параметры
+токена описаны в [доступе к Backoffice](docs/backoffice-settings.md).
+Версию работающего бэкенда можно проверить командой `curl http://localhost:8080/api/v0/common/version`.
+
 По умолчанию профиль `local` подключается к базе `aurora` на `localhost:5432`. Для управляемого PostgreSQL
-включи `SPRING_PROFILES_ACTIVE=cloud` и передай `DATABASE_JDBC_URL`, `DATABASE_USERNAME` и `DATABASE_PASSWORD`
-через окружение. В JDBC URL укажи параметры TLS своего провайдера. При запуске Liquibase применяет миграции
+включи `SPRING_PROFILES_ACTIVE=cloud` и передай `DATABASE_JDBC_URL`, `DATABASE_USERNAME` и `DATABASE_PASSWORD`.
+Для этого профиля также задай `KEYCLOAK_ISSUER_URI` — полный HTTPS-адрес realm. В JDBC URL укажи параметры TLS своего
+провайдера. При запуске Liquibase применяет миграции
 Outbox, Settings и аудита. Чтобы записывать успешные операции с `@Audit` в таблицу `audit_event`, задай
 `AUDIT_ENABLED=true`.
 

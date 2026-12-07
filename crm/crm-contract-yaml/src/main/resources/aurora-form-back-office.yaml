@@ -3,10 +3,10 @@ info:
   title: Aurora Form
   version: v0
 servers:
-- url: /
+  - url: /
 tags:
-- description: Операции администратора платформы
-  name: Настройки платформы
+  - description: Операции администратора платформы
+    name: Настройки платформы
 paths:
   /api/v0/back-office/settings:
     get:
@@ -18,18 +18,20 @@ paths:
               schema:
                 $ref: "#/components/schemas/Page"
           description: OK
+      security:
+        - backofficeBearer: [ ]
       summary: Получить активные настройки
       tags:
-      - Настройки платформы
+        - Настройки платформы
   /api/v0/back-office/settings/{key}:
     get:
       operationId: get
       parameters:
-      - in: path
-        name: key
-        required: true
-        schema:
-          type: string
+        - in: path
+          name: key
+          required: true
+          schema:
+            type: string
       responses:
         "200":
           content:
@@ -37,24 +39,26 @@ paths:
               schema:
                 $ref: "#/components/schemas/Setting"
           description: OK
+      security:
+        - backofficeBearer: [ ]
       summary: Получить значение и текущий ETag
       tags:
-      - Настройки платформы
+        - Настройки платформы
   /api/v0/back-office/settings/{key}/revert:
     post:
       operationId: revert
       parameters:
-      - in: path
-        name: key
-        required: true
-        schema:
-          type: string
-      - in: query
-        name: version
-        required: false
-        schema:
-          type: integer
-          format: int32
+        - in: path
+          name: key
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: version
+          required: false
+          schema:
+            type: integer
+            format: int32
       responses:
         "200":
           content:
@@ -62,24 +66,26 @@ paths:
               schema:
                 $ref: "#/components/schemas/Restored"
           description: OK
+      security:
+        - backofficeBearer: [ ]
       summary: Сохранить выбранную или предпоследнюю версию как новую
       tags:
-      - Настройки платформы
+        - Настройки платформы
   /api/v0/back-office/settings/{key}/schema:
     get:
       operationId: schema
       parameters:
-      - in: path
-        name: key
-        required: true
-        schema:
-          type: string
-      - in: query
-        name: version
-        required: false
-        schema:
-          type: string
-          default: DRAFT_2020_12
+        - in: path
+          name: key
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: version
+          required: false
+          schema:
+            type: string
+            default: DRAFT_2020_12
       responses:
         "200":
           content:
@@ -87,23 +93,25 @@ paths:
               schema:
                 $ref: "#/components/schemas/JsonNode"
           description: OK
+      security:
+        - backofficeBearer: [ ]
       summary: Получить JSON Schema настройки
       tags:
-      - Настройки платформы
+        - Настройки платформы
   /api/v1/back-office/settings/{key}:
     put:
       operationId: updateV1
       parameters:
-      - in: path
-        name: key
-        required: true
-        schema:
-          type: string
-      - in: header
-        name: If-Match
-        required: false
-        schema:
-          type: string
+        - in: path
+          name: key
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: If-Match
+          required: false
+          schema:
+            type: string
       requestBody:
         content:
           application/json:
@@ -117,9 +125,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Setting"
           description: OK
+      security:
+        - backofficeBearer: [ ]
       summary: Обновить настройку по If-Match
       tags:
-      - Настройки платформы
+        - Настройки платформы
 components:
   schemas:
     Item:
@@ -174,15 +184,15 @@ components:
         nodeType:
           type: string
           enum:
-          - ARRAY
-          - BINARY
-          - BOOLEAN
-          - MISSING
-          - "NULL"
-          - NUMBER
-          - OBJECT
-          - POJO
-          - STRING
+            - ARRAY
+            - BINARY
+            - BOOLEAN
+            - MISSING
+            - "NULL"
+            - NUMBER
+            - OBJECT
+            - POJO
+            - STRING
         "null":
           type: boolean
         number:
@@ -230,7 +240,7 @@ components:
           description: "Общее количество страниц после фильтрации. При использован\
             ии offset, limit отсутствует"
       required:
-      - content
+        - content
     Restored:
       type: object
       properties:
@@ -255,3 +265,8 @@ components:
         version:
           type: integer
           format: int32
+  securitySchemes:
+    backofficeBearer:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http

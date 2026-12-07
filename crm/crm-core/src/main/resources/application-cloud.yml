@@ -1,4 +1,5 @@
 spring:
+  security.oauth2.resourceserver.jwt.issuer-uri: ${KEYCLOAK_ISSUER_URI}
   datasource:
     url: ${DATABASE_JDBC_URL}
     username: ${DATABASE_USERNAME}

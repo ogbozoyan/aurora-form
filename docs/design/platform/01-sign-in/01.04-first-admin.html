@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s15_4.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="platform/01.04">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1 data-i18n="screen.s15_4.heading"></h1></header>
+    <section class="screen-panel">
+      <h2 id="company-name" data-i18n="common.shoreline"></h2>
+      <p data-i18n="screen.s15_4.continueWithTheDemoAccountAssignedDuringCompany"></p>
+      <dl class="facts">
+        <div><dt data-i18n="screen.s15_2.account"></dt><dd id="admin-name" data-i18n="common.annaLebedeva"></dd></div>
+        <div><dt data-i18n="common.role"></dt><dd data-i18n="screen.s14_2.companyAdministrator"></dd></div>
+        <div><dt data-i18n="screen.s1_4.workspace"></dt><dd id="workspace-id">WS-002</dd></div>
+        <div><dt data-i18n="screen.s15_4.availableInTheWorkspace"></dt><dd id="modules" data-i18n="screen.s1_4.auroraCrm"></dd></div>
+      </dl>
+      <div class="button-row"><a class="button primary" id="enter" href="../../crm/01-overview/01.04-new-workspace.html" data-i18n="screen.s15_4.enterCompanyWorkspace"></a></div>
+    </section>
+    <a class="button" data-context href="../../platform/02-backoffice/02.02-company.html" data-i18n="screen.s15_4.backToOperatorDemo"></a>
+  </main>
+  <script src="../../site-editor.js"></script>
+  <script src="../../workspaces.js"></script>
+  <script>
+i18n.render(document);
+    const workspaces = window.AuroraWorkspaces;
+    const company = workspaces.current("WS-002");
+    document.querySelector("#company-name").textContent = company.name;
+    document.querySelector("#workspace-id").textContent = company.tenant;
+    document.querySelector("#admin-name").textContent = workspaces.adminName(company);
+    document.querySelector("#modules").textContent = workspaces.modules(company);
+    document.querySelector("#enter").href = company.tenant === "WS-001"
+      ? "../../crm/01-overview/01-overview.html" : workspaces.url("../../crm/01-overview/01.04-new-workspace.html", company);
+    workspaces.bindLinks(company);
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s17_1.heading"></title>
+  <meta name="description" data-i18n-content="screen.s17_1.apartmentListingOnTheAgencyWebsitePriceProperty">
+  <script defer src="../../site-editor.js"></script>
+  <script defer src="../../public-site.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="site/01.01" data-audience="visitor">
+  <main class="canvas page-enter" id="main">
+    <article class="property-stage" data-site-content hidden>
+      <div class="property-cover">
+        <template id="lot-photo-slot"></template>
+        <a class="photo-back" href="../../site/01-agency-site/01-agency-site.html#properties" data-i18n="screen.s17_1.backToCatalog"></a>
+      </div>
+      <div class="property-sheet">
+        <header class="property-heading">
+          <p class="spec-label" data-lot-type></p>
+          <h1 data-lot-name data-i18n="screen.s17_1.title"></h1>
+          <p data-lot-address></p>
+        </header>
+        <dl class="facts property-facts">
+          <div><dt data-i18n="common.floorArea"></dt><dd data-lot-size></dd></div>
+          <div><dt data-i18n="common.rooms"></dt><dd data-lot-rooms></dd></div>
+          <div><dt data-i18n="common.floor"></dt><dd data-lot-floor></dd></div>
+        </dl>
+        <p class="property-number"><span data-i18n="screen.s17_1.171Listing"></span> <span data-lot-id></span></p>
+        <div class="booking-track">
+          <div class="booking-shelf">
+            <p class="spec-label" data-i18n="catalog.askingPrice"></p>
+            <p class="amount" data-lot-price></p>
+            <a class="button primary" href="../../site/01-agency-site/01.02-inquiry.html" data-current-lot data-i18n="screen.s17_1.bookAViewing"></a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

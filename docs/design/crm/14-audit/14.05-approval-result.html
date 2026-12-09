@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s14_5.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/14.05">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s14_5.heading"></h1>
+      <p class="lead" data-i18n="screen.s14_5.exampleOutcomeForRequestRq43"></p>
+    </header>
+    <section class="section surface screen-panel">
+      <h2 data-i18n="screen.s14_5.managerSDecision"></h2>
+      <p id="approval-state" class="status" data-status="published" data-i18n="screen.s14_5.assignmentRemovalApproved"></p>
+      <dl class="facts">
+        <div>
+          <dt data-i18n="common.property"></dt>
+          <dd data-i18n="screen.s14.riversideHouseAf1038"></dd>
+        </div>
+        <div>
+          <dt data-i18n="screen.s14.requestedBy"></dt>
+          <dd data-i18n="common.mikhailOrlov"></dd>
+        </div>
+        <div>
+          <dt data-i18n="screen.s6_2.outcome"></dt>
+          <dd><span id="approval-effect" data-i18n="screen.s14_5.mikhailOrlovIsReleasedFromTheListingAssignment"></span></dd>
+        </div>
+        <div>
+          <dt data-i18n="screen.s14_3.comment"></dt>
+          <dd><span id="approval-note" data-i18n="screen.s14_5.noComment"></span></dd>
+        </div>
+      </dl>
+      <div class="button-row">
+        <a class="button" href="../../crm/14-audit/14.03-approval.html" data-i18n="screen.s14_5.backToRequest"></a>
+        <a class="button" href="../../crm/14-audit/14-audit.html" data-i18n="common.backToLog"></a>
+      </div>
+    </section>
+  </main>
+  <script>
+i18n.render(document);
+    const query = new URLSearchParams(location.search);
+    if (query.get("decision") === "reject") {
+      const state = document.querySelector("#approval-state");
+      state.textContent = i18n.t("screen.s14_5.requestDeclined");
+      state.dataset.status = "review";
+      document.querySelector("#approval-effect").textContent = i18n.t("screen.s14_5.mikhailOrlovRemainsAssignedToThisListing");
+    }
+    const note = query.get("note")?.trim();
+    if (note) document.querySelector("#approval-note").textContent = note.slice(0, 180);
+  </script>
+</body>
+</html>

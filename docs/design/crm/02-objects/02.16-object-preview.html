@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s2_16.heading"></title>
+  <script defer src="../../property-forms.js"></script>
+  <script defer src="../../workspaces.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/02.16">
+  <main class="canvas page-enter" id="main">
+    <h1 data-i18n="screen.s2_16.heading"></h1>
+    <section class="screen-panel"><h2><span data-query="name" data-i18n="common.northParkApartments"></span></h2>
+    <p data-query="description" hidden></p>
+    <dl class="facts"><div><dt data-i18n="common.address"></dt><dd><span data-query="address" data-i18n="common.7ParkovayaStBuilding2"></span></dd></div><div><dt data-i18n="screen.s2_16.rooms"></dt><dd><span data-query="rooms">2</span></dd></div><div><dt data-i18n="screen.s2_16.floorAreaM"></dt><dd><span data-query="area" data-i18n="common.area648"></span></dd></div><div><dt data-i18n="common.price"></dt><dd><span data-price data-i18n="common.18400000"></span></dd></div><div id="preview-floor" hidden><dt data-i18n="common.floor"></dt><dd data-query="floor"></dd></div></dl><div class="button-row"><button type="button" class="button primary" hidden id="save-lot" data-i18n-data-online-action="screen.s2_16.propertyWasNotSaved" data-i18n="screen.s2_16.saveProperty"></button><a class="button" id="return-to-catalog" href="../../crm/02-objects/02-objects.html" data-i18n="screen.s2_16.backToCatalog"></a></div><output id="lot-status" aria-live="polite"></output>
+    </section>
+  </main>
+</body>
+</html>

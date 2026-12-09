@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s17_2.heading"></title>
+  <script defer src="../../site-editor.js"></script>
+  <script defer src="../../public-site.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="site/01.02" data-audience="visitor">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1 data-i18n="screen.s17_2.heading"></h1></header>
+    <div class="screen-grid" data-site-content hidden>
+      <section class="screen-panel">
+        <h2 id="inquiry-subject"></h2><p id="inquiry-address"></p><strong class="amount number" data-lot-price></strong>
+        <dl class="facts"><div><dt data-i18n="finance.agency"></dt><dd data-agency-name></dd></div><div><dt data-i18n="screen.s17_2.contactDetails"></dt><dd data-agency-contact></dd></div></dl>
+        <a href="../../site/01-agency-site/01.01-property.html" data-current-lot id="return-lot" data-i18n="screen.s17_2.backToListing"></a>
+      </section>
+      <form data-i18n-data-online-action="screen.s17_2.inquiryWasNotSent" action="../../site/01-agency-site/01.03-received.html" class="screen-panel" id="inquiry-form">
+        <h2 data-i18n="screen.s17_2.howCanWeReachYou"></h2>
+        <div class="form-grid">
+          <label><span data-i18n="screen.s17_2.yourName"></span> <input required id="buyer-name" maxlength="80" pattern=".*\S.*" data-i18n-title="screen.s17_2.enterYourName" autocomplete="off" data-i18n-placeholder="screen.s4_1.name"></label>
+          <label><span data-i18n="common.email"></span> <input type="email" required id="buyer-email" maxlength="180" autocomplete="off" data-i18n-placeholder="screen.s17_2.buyerExampleTest"></label>
+        </div>
+        <label id="note-label"><span data-i18n="screen.s4_5.preferences"></span> <textarea id="buyer-note" rows="3" maxlength="300" data-i18n-placeholder="screen.s17_2.forExampleAfter1800WorksForMe"></textarea></label>
+        <p class="section-note" data-i18n="screen.s17_2.useTestContactDetailsThisPrototypeStoresThe"></p>
+        <p role="alert" id="inquiry-error" hidden></p>
+        <button class="button primary" type="submit" data-i18n="screen.s17_2.sendInquiry"></button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

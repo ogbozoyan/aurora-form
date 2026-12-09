@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s12_2.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/12.02">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s12_2.heading"></h1>
+      <p class="lead" data-i18n="screen.s12_2.theCompanyAdministratorSelectsPermissionsForTheNew"></p>
+    </header>
+    <section class="section surface screen-panel">
+      <h2 data-i18n="screen.s12_2.invitationSettings"></h2>
+      <form class="form-grid" action="../../crm/12-settings/12.03-invitation-preview.html" method="get">
+        <label><span data-i18n="screen.s12_2.workEmail"></span><input type="email" name="email" value="agent@example.test" required maxlength="180" autocomplete="off"></label>
+        <label><span data-i18n="common.department"></span><select name="unit">
+        <option value="residential" data-i18n="screen.s12.residentialProperty"></option>
+        <option value="commercial" data-i18n="screen.s12_2.commercialProperty"></option></select></label>
+        <label><span data-i18n="common.role"></span><select name="role">
+        <option value="agent" data-i18n="common.agent"></option>
+        <option value="lead" data-i18n="screen.s12_2.departmentManager"></option></select></label>
+        <div class="button-row">
+          <button class="button primary" type="submit" data-i18n="screen.s12_2.reviewInvitation"></button>
+          <a class="button" href="../../crm/12-settings/12-settings.html" data-i18n="screen.s12_2.backToTeam"></a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

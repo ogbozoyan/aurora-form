@@ -1,4 +1,4 @@
-importScripts("./precache.js");
+importScripts("./precache.js", "./routes.js");
 
 const scopePrefix = "aurora-form-design:" + encodeURIComponent(self.registration.scope) + ":";
 const cacheName = scopePrefix + precache.version;
@@ -6,6 +6,20 @@ const base = new URL("./", self.location.href);
 const resources = new Map(
   Object.entries(precache.files).map(([path, integrity]) => [new URL(path, base).href, integrity])
 );
+
+const legacyScreens = new Map();
+for (const screen of designScreens) {
+  if (!screen.legacy) continue;
+  const [area, directory, filename] = screen.file.split("/");
+  const section = screen.legacy.split(".")[0].padStart(2, "0");
+  const formerDirectory = directory.replace(/^\d+/, section);
+  const formerFile = filename.replace(/^[\d.]+(?=-)/, screen.legacy);
+  legacyScreens.set("pages/" + formerFile, screen.file);
+  const formerPath = area + "/" + formerDirectory + "/" + formerFile;
+  if (formerPath !== screen.file) legacyScreens.set(formerPath, screen.file);
+}
+legacyScreens.set("pages/objects.html", legacyScreens.get("pages/2-objects.html"));
+legacyScreens.set("pages/overview.html", legacyScreens.get("pages/1-overview.html"));
 
 async function fetchStatic(url, integrity) {
   const response = await fetch(url, {
@@ -55,6 +69,15 @@ self.addEventListener("fetch", event => {
   if (url.origin !== base.origin) return;
 
   const documentNavigation = request.mode === "navigate" && (url.pathname === base.pathname || url.pathname.endsWith(".html"));
+  if (documentNavigation && url.pathname.startsWith(base.pathname)) {
+    const path = legacyScreens.get(url.pathname.slice(base.pathname.length));
+    if (path) {
+      const destination = new URL(path, base);
+      destination.search = url.search;
+      event.respondWith(Response.redirect(destination.href, 302));
+      return;
+    }
+  }
   if (url.search && !documentNavigation) return;
   if (documentNavigation && url.pathname === base.pathname) url.pathname += "index.html";
   url.search = "";

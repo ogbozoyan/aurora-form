@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s4_3.heading"></title>
+  <script defer src="../../crm-workflows.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/04.03">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s4_3.heading"></h1>
+      <p><span data-value="client" data-i18n="common.elenaVlasova"></span> <span data-request-caption data-i18n="screen.s4_3.apartmentPurchaseBrief"></span></p>
+      <a href="../../crm/04-clients/04.01-client-card.html" class="button" data-i18n="screen.s4_1.title"></a>
+    </header>
+    <section class="screen-panel">
+    <h2 data-i18n="screen.s4_3.searchCriteria"></h2>
+    <form class="crm-form" method="get" action="../../crm/04-clients/04.04-client-matches.html" data-forward="client request">
+    <div class="form-grid">
+    <label><span data-i18n="screen.s4_3.maximumPrice"></span><input type="number" name="budget" value="19000000" required min="1" step="1"></label>
+    <label><span data-i18n="screen.s4_3.minimumAreaM"></span><input type="number" name="area" value="38" required min="1" step="0.1"></label>
+    <label><span data-i18n="screen.s2_16.rooms"></span><select name="rooms"><option value="1" data-i18n="screen.s4_3.atLeastOne"></option><option value="2" data-i18n="screen.s4_3.atLeastTwo"></option><option value="3" data-i18n="screen.s4_3.atLeastThree"></option></select></label>
+    <label><span data-i18n="screen.s4_3.propertyStatus"></span><select name="publication"><option value="published" data-i18n="common.published"></option></select></label>
+    </div>
+    <button class="button primary" type="submit" data-i18n="screen.s4_3.findProperties"></button>
+    </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s9_1.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/09.01">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s9_1.heading"></h1>
+      <p class="lead" data-i18n="screen.s9_1.detailsOfTheSelectedDealWillAppearIn"></p>
+    </header>
+    <section class="section surface screen-panel">
+      <h2 data-i18n="screen.s9_1.documentSettings"></h2>
+      <form class="form-grid" action="../../crm/09-documents/09.02-document-preview.html" method="get">
+        <label><span data-i18n="common.template"></span><select name="template">
+        <option value="viewing" data-i18n="screen.s9.viewingReport"></option>
+        <option value="advance" data-i18n="screen.s9_1.depositAgreement"></option>
+        <option value="exclusive" data-i18n="screen.s9_1.exclusiveAgencyAgreement"></option>
+        <option value="rent" data-i18n="screen.s9.residentialLease"></option></select></label>
+        <label><span data-i18n="common.transaction"></span><select name="deal">
+        <option value="park" data-i18n="screen.s9_1.northParkApartmentsIrinaBelova"></option>
+        <option value="beacon" data-i18n="screen.s9_1.mayakQuarterOlegVoronov"></option></select></label>
+        <label><span data-i18n="screen.s9_1.documentDate"></span><input type="date" name="date" value="2026-12-07" required></label>
+        <div class="button-row">
+          <button class="button primary" type="submit" data-i18n="screen.s9_1.preview"></button>
+          <a class="button" href="../../crm/09-documents/09-documents.html" data-i18n="screen.s9_1.backToDocuments"></a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

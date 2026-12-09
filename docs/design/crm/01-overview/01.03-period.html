@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s1_3.heading"></title>
+  <script defer src="../../period.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/01.03">
+  <main class="canvas page-enter" id="main">
+    <h1 data-i18n="screen.s1_3.heading"></h1>
+    <section class="screen-panel"><h2 data-i18n="screen.s1_3.agencyActivity"></h2>
+    <div class="form-grid period-controls">
+      <label><span data-i18n="screen.s1_3.period"></span><span class="select-chevron"><select id="period"><option value="week" data-i18n="screen.s1_3.lastWeek"></option><option value="month" data-i18n="screen.s1_3.lastMonth"></option><option value="custom" data-i18n="screen.s1_3.customRange"></option></select></span></label>
+      <label><span data-i18n="screen.s1_3.startDate"></span><input type="date" id="period-from" min="2026-11-09" max="2026-12-08" value="2026-12-02" required aria-describedby="period-note period-error"></label>
+      <label><span data-i18n="screen.s1_3.endDate"></span><input type="date" id="period-to" min="2026-11-09" max="2026-12-08" value="2026-12-08" required aria-describedby="period-note period-error"></label>
+    </div>
+    <p class="section-note" id="period-note" data-i18n="screen.s1_3.demoDataCoversNovember9ThroughDecember8"></p>
+    <p id="period-error" class="field-error" role="alert" hidden></p>
+    <dl class="facts" id="period-results" aria-live="polite" aria-atomic="true"><div><dt data-i18n="screen.s1_3.newProperties"></dt><dd id="new-count">2</dd></div><div><dt data-i18n="screen.s1_3.viewings"></dt><dd id="visit-count">6</dd></div><div><dt data-i18n="finance.inquiries"></dt><dd id="lead-count">9</dd></div></dl><div class="button-row"><a class="button" href="../../crm/10-analytics/10-analytics.html" data-i18n="screen.s1_3.detailedAnalytics"></a></div>
+    </section>
+  </main>
+</body>
+</html>

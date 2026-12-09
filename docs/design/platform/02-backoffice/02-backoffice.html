@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s16.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="platform/02">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1 data-i18n="screen.s16.heading"></h1></header>
+    <section class="registry" aria-labelledby="registry-title">
+      <div class="registry-filters" role="search">
+        <label class="select-label"><span data-i18n="registry.search"></span>
+          <input type="search" id="company-search" data-i18n-placeholder="registry.placeholder" autocomplete="off">
+        </label>
+        <a class="button primary" href="../../platform/02-backoffice/02.01-new-company.html" data-i18n="screen.s16.onboardCompany"></a>
+      </div>
+      <p class="creation-notice" id="created-notice" role="status" hidden data-i18n="screen.s16.workspaceCreated"></p>
+      <div class="section-head"><h2 id="registry-title" data-i18n="screen.s16.connectedAgencies"></h2><span class="spec-label" id="company-count" aria-live="polite"></span></div>
+      <p id="copy-result" class="creation-notice" role="status" hidden></p>
+      <div id="company-empty" class="screen-panel" hidden>
+        <p data-i18n="registry.noResults"></p>
+        <button type="button" class="button" id="clear-company-search" data-i18n="registry.clear"></button>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th scope="col" data-i18n="screen.s12_4.company"></th><th scope="col" data-i18n="screen.s1_4.workspace"></th><th scope="col" data-i18n="screen.s1_4.productAndModules"></th></tr></thead>
+      <tbody id="companies"></tbody></table></div>
+    </section>
+    <section class="screen-panel"><h2 data-i18n="screen.s16.platformConfiguration"></h2><p data-i18n="screen.s16.theCoreSettingDefinesTheDefaultPageSize"></p><div class="button-row"><a class="button" href="../../platform/02-backoffice/02.04-core.html" data-i18n="screen.s16.coreSettings"></a><a class="button" href="../../platform/02-backoffice/02.06-history.html" data-i18n="screen.s16.versionHistory"></a></div></section>
+  </main>
+  <script src="../../site-editor.js"></script>
+  <script src="../../workspaces.js"></script>
+<script>
+i18n.render(document);
+const workspaces = window.AuroraWorkspaces;
+const companies = new Map(workspaces.all().map(company => [company.tenant, company]));
+const active = workspaces.current();
+companies.set(active.tenant, active);
+const table = document.querySelector("#companies");
+const created = new URLSearchParams(location.search).get("created") === active.tenant;
+document.querySelector("#created-notice").hidden = !created;
+const search = document.querySelector("#company-search");
+const feedback = document.querySelector("#copy-result");
+const ordered = [...companies.values()].sort((left, right) => (right.createdAt || 0) - (left.createdAt || 0));
+for (const company of ordered) {
+  const row = table.insertRow();
+  const link = document.createElement("a");
+  link.className = "property-name";
+  link.href = workspaces.url("../../platform/02-backoffice/02.02-company.html", company);
+  link.textContent = company.name;
+  if (created && company.tenant === active.tenant) row.className = "new-company";
+  row.insertCell().append(link);
+  const cell = row.insertCell();
+  const id = document.createElement("span");
+  id.textContent = company.tenant;
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "copy-id";
+  copy.title = i18n.t("registry.copy", {id: company.tenant});
+  copy.setAttribute("aria-label", copy.title);
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(company.tenant);
+      feedback.textContent = i18n.t("registry.copied");
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(id);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent = i18n.t("registry.copyManual");
+    }
+    feedback.hidden = false;
+  });
+  const identifier = document.createElement("div");
+  identifier.className = "workspace-id";
+  identifier.append(id, copy);
+  cell.append(identifier);
+  row.insertCell().textContent = workspaces.modules(company);
+}
+function filterCompanies() {
+  const term = search.value.trim().toLocaleLowerCase(i18n.localeTag);
+  let count = 0;
+  for (const [index, company] of ordered.entries()) {
+    const matches = [company.name, company.tenant].some(value => value.toLocaleLowerCase(i18n.localeTag).includes(term));
+    table.rows[index].hidden = !matches;
+    if (matches) count++;
+  }
+  document.querySelector("#company-count").textContent = term ? i18n.t("catalog.results", {shown: count, total: companies.size}) : i18n.t("screen.s16.total") + " " + count;
+  table.closest(".table-wrap").hidden = !count;
+  document.querySelector("#company-empty").hidden = Boolean(count);
+  feedback.hidden = true;
+}
+search.addEventListener("input", filterCompanies);
+document.querySelector("#clear-company-search").addEventListener("click", () => {
+  search.value = "";
+  filterCompanies();
+  search.focus();
+});
+filterCompanies();
+</script>
+</body>
+</html>

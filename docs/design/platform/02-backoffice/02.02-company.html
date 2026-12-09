@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s16_2.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="platform/02.02">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1 data-i18n="screen.s16_2.heading"></h1></header>
+    <section class="screen-panel">
+      <div class="section-head"><h2 id="company-name" data-i18n="common.northPark"></h2><span class="status" data-status="published" data-i18n="screen.s16_2.companyActive"></span></div>
+      <dl class="facts"><div><dt data-i18n="nav.workspace"></dt><dd id="workspace-id">WS-001</dd></div><div><dt data-i18n="guide.firstAdministrator"></dt><dd id="admin-name" data-i18n="common.annaLebedeva"></dd></div><div><dt data-i18n="screen.s16_2.baseProduct"></dt><dd data-i18n="screen.s1_4.auroraCrm"></dd></div></dl>
+    </section>
+    <section class="screen-panel">
+      <div class="section-head"><h2 data-i18n="screen.s16_1.optionalModules"></h2><a class="button" data-context href="../../platform/02-backoffice/02.03-modules.html" data-i18n="screen.s16_2.configureModules"></a></div>
+      <dl class="facts">
+        <div><dt data-i18n="screen.s17.title"></dt><dd id="site-state" data-i18n="screen.s16_2.enabled"></dd></div>
+        <div><dt data-i18n="screen.s16_2.marketplaceExport"></dt><dd id="feed-state" data-i18n="screen.s16_2.disabled"></dd></div>
+        <div id="publication"><dt data-i18n="screen.s16_2.publicWebsite"></dt><dd id="publication-state"></dd></div>
+      </dl>
+    </section>
+    <section class="screen-panel">
+      <h2 data-i18n="screen.s16_2.firstAdministratorSignIn"></h2>
+      <p data-i18n="screen.s16_2.switchFromTheOperatorDemoToTheAssigned"></p>
+      <a class="button primary" data-context href="../../platform/01-sign-in/01.04-first-admin.html" data-i18n="screen.s16_2.previewFirstAdministratorSignIn"></a>
+    </section>
+    <div class="button-row"><a class="button" data-context href="../../platform/02-backoffice/02-backoffice.html" data-i18n="screen.s16_2.backToCompanies"></a></div>
+  </main>
+  <script src="../../site-editor.js"></script>
+  <script src="../../workspaces.js"></script>
+<script>
+i18n.render(document);
+const workspaces = window.AuroraWorkspaces;
+const company = workspaces.current();
+document.querySelector("#company-name").textContent = company.name;
+document.querySelector("#workspace-id").textContent = company.tenant;
+document.querySelector("#admin-name").textContent = workspaces.adminName(company);
+document.querySelector("#site-state").textContent = company.site ? i18n.t("screen.s16_2.enabled") : i18n.t("screen.s16_2.disabled2");
+document.querySelector("#feed-state").textContent = company.feed ? i18n.t("screen.s16_2.enabled2") : i18n.t("screen.s16_2.disabled");
+document.querySelector("#publication").hidden = !company.site;
+const publication = window.getAgencyPublication(company.tenant);
+document.querySelector("#publication-state").textContent = publication
+  ? publication.domain + ".aurora.test" : company.published ? i18n.t("screen.s16_2.published") : i18n.t("screen.s12_7.awaitingPublication");
+workspaces.bindLinks(company);
+</script>
+</body>
+</html>

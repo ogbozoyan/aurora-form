@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s4_1.heading"></title>
+  <script defer src="../../crm-workflows.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/04.01">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s4_1.heading"></h1>
+      <p><span data-value="client" data-i18n="common.elenaVlasova"></span> · <span data-value="role" data-i18n="common.buyer"></span></p>
+      <a href="../../crm/04-clients/04-clients.html" class="button" data-i18n="screen.s4_1.backToClientDirectory"></a>
+    </header>
+    <div class="screen-grid client-card-grid">
+    <section class="screen-panel">
+    <h2 data-i18n="screen.s4.contact"></h2>
+    <dl class="facts">
+    <div><dt data-i18n="screen.s4_1.name"></dt><dd><span data-value="client" data-i18n="common.elenaVlasova"></span></dd></div>
+    <div><dt data-i18n="common.role"></dt><dd><span data-value="role" data-i18n="common.buyer"></span></dd></div>
+    <div><dt data-i18n="screen.s4_1.contactChannel"></dt><dd><span data-value="contactChannel" data-i18n="common.telegram"></span></dd></div>
+    <div class="client-staff"><dt data-i18n="crm.assignedStaff"></dt><dd><ul id="client-staff" role="list"></ul></dd></div>
+    </dl>
+    </section>
+    <section class="screen-panel">
+    <h2 data-i18n="crm.clientRequests"></h2>
+    <ul id="client-requests" class="client-requests" role="list" data-existing-only></ul>
+    <div data-created-only hidden>
+      <p data-i18n="screen.s4_1.theBriefIsStillEmpty"></p>
+      <a href="../../crm/04-clients/04.03-client-request.html" class="button" data-i18n="screen.s4_1.openBrief"></a>
+    </div>
+    </section>
+    </div>
+
+    <div data-existing-only><section class="screen-panel">
+    <h2 data-i18n="screen.s4_1.relatedRecords"></h2>
+    <div class="button-row"><a href="../../crm/03-deals/03.01-deal-card.html" class="button" data-i18n="screen.s4_1.dealDl2047"></a>
+    <a href="../../crm/08-selections/08.01-selection-card.html" class="button" data-i18n="screen.s4_1.apartmentsNearTheParkShortlist"></a></div>
+    </section></div>
+  </main>
+</body>
+</html>

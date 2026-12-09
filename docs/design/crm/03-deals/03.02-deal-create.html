@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s3_2.heading"></title>
+  <script defer src="../../crm-workflows.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/03.02">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s3_2.heading"></h1>
+      <p data-i18n="screen.s3_2.createADealInTheSalesPipeline"></p>
+      <a href="../../crm/03-deals/03-deals.html" class="button" data-i18n="screen.s3_2.backToPipeline"></a>
+    </header>
+    <section class="screen-panel">
+    <h2 data-i18n="screen.s3_2.participantsAndTerms"></h2>
+    <form data-i18n-data-online-action="screen.s3_2.dealWasNotCreated" class="crm-form" method="get" action="../../crm/03-deals/03.01-deal-card.html" >
+    <div class="form-grid">
+    <input type="hidden" name="deal" value="DL-2050"><input type="hidden" name="created" value="yes">
+    <label><span data-i18n="screen.s3_2.clientName"></span><input type="text" name="client" data-i18n-value="common.elenaVlasova" required maxlength="80"></label>
+    <label><span data-i18n="common.property"></span><select name="lot"><option value="AF-1042" data-i18n="screen.s3_2.northParkApartments18400000"></option></select></label>
+    <label><span data-i18n="screen.s3_2.inquiryChannel"></span><select name="channel"><option value="screen.s17.title" data-i18n="screen.s17.title"></option><option value="screen.s3_2.phone" data-i18n="screen.s3_2.phone"></option><option value="Telegram" data-i18n="common.telegram"></option></select></label>
+    <label><span data-i18n="common.assignedAgent"></span><select name="agent"><option value="common.annaLebedeva" data-i18n="common.annaLebedeva"></option><option value="common.mikhailOrlov" data-i18n="common.mikhailOrlov"></option></select></label>
+    <label><span data-i18n="screen.s3_1.stage"></span><select name="stage"><option value="screen.s3.newLead" data-i18n="screen.s3.newLead"></option><option value="screen.s3.shortlisting" data-i18n="screen.s3.shortlisting"></option><option value="common.viewing" data-i18n="common.viewing"></option><option value="screen.s3.reservationDeposit" data-i18n="screen.s3.reservationDeposit"></option><option value="common.transaction" data-i18n="common.transaction"></option><option value="screen.s3.closed" data-i18n="screen.s3.closed"></option></select></label>
+    </div>
+    <button class="button primary" type="submit" data-i18n="screen.s3_2.createDeal"></button>
+    </form>
+    </section>
+  </main>
+</body>
+</html>

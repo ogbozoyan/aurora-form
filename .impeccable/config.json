@@ -5,45 +5,9 @@
     "ignoreValues": [
       {
         "rule": "overused-font",
-        "value": "inter",
-        "files": [
-          "docs/design/references/gpt.css"
-        ],
-        "createdAt": "2026-12-07T07:32:31.548Z",
-        "reason": "Агент: Inter задан в исходном CSS GPT версии 4. Копия сохраняет типографику референса для сравнения с Aurora."
-      },
-      {
-        "rule": "overused-font",
-        "value": "inter",
-        "files": [
-          "docs/design/references/gpt.html"
-        ],
-        "createdAt": "2026-12-07T07:32:31.613Z",
-        "reason": "Агент: HTML показывает исходную типографику GPT версии 4 с Inter и системными запасными шрифтами."
-      },
-      {
-        "rule": "low-contrast",
-        "value": "*",
-        "files": [
-          "docs/design/references/gpt.html"
-        ],
-        "createdAt": "2026-12-07T07:32:31.677Z",
-        "reason": "Агент: исходная навигационная строка .crumb в образце GPT версии 4 использует #7D899A на белом с контрастом 3,5:1. Она сохранена для визуального сравнения."
-      },
-      {
-        "rule": "dark-glow",
-        "value": "*",
-        "files": [
-          "docs/design/references/gpt.html"
-        ],
-        "createdAt": "2026-12-07T07:32:31.740Z",
-        "reason": "Агент: штатная тень dialog 0 15px 80px #15274940 входит в образец GPT версии 4 со светлым фоном #F5F7FB. Стиль сохранён для сравнения."
-      },
-      {
-        "rule": "overused-font",
         "value": "geist",
         "files": [
-          "docs/design/skills/taste-skill/scripts/fx-gallery.template.html"
+          ".agents/skills/design-taste-frontend/scripts/fx-gallery.template.html"
         ],
         "createdAt": "2026-12-07T13:21:47.155Z",
         "reason": "Проверено при ревью: Geist задан автором Taste Skill 2.5.1 в шаблоне демонстрационной галереи эффектов. Шаблон хранится в оригинальном виде."
@@ -52,7 +16,7 @@
         "rule": "side-tab",
         "value": "*",
         "files": [
-          "docs/design/skills/taste-skill/assets/ui/search/fragment.css"
+          ".agents/skills/design-taste-frontend/assets/ui/search/fragment.css"
         ],
         "createdAt": "2026-12-07T13:26:53.680Z",
         "reason": "Проверено при ревью: в демонстрационном поиске Taste Skill 2.5.1 полоса шириной 2 px отмечает выбранную строку .is-sel."
@@ -61,10 +25,43 @@
         "rule": "overused-font",
         "value": "geist",
         "files": [
-          "docs/design/skills/taste-skill/assets/ui/index.html"
+          ".agents/skills/design-taste-frontend/assets/ui/index.html"
         ],
         "createdAt": "2026-12-07T13:26:53.708Z",
         "reason": "Проверено при ревью: Geist задан автором Taste Skill 2.5.1 в галерее образцов UI fragment kit."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "docs/design/screens.css"
+        ],
+        "createdAt": "2026-12-08T07:58:08.578Z",
+        "reason": "Ревью «Картотеки»: у первой ячейки линия замыкает общий контур строки реестра, у характеристик квартиры тонкая линия разделяет соседние числовые значения."
+      },
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "files": [
+          "docs/design/crm/02-objects/02.16-object-preview.html",
+          "docs/design/crm/03-deals/03.01-deal-card.html",
+          "docs/design/crm/03-deals/03.03-deal-stage.html",
+          "docs/design/crm/04-clients/04-clients.html",
+          "docs/design/index.html",
+          "docs/design/tokens.css"
+        ],
+        "createdAt": "2026-12-08T14:11:56.486Z",
+        "reason": "Агент: Roboto с шириной 95% выбран для русской локали после сравнения пяти открытых гарнитур с Trip Geom по референсу Trip.com. Отмеченные страницы получают его из общего токена."
+      },
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "files": [
+          "docs/design/crm/01-overview/01.03-period.html",
+          "docs/design/crm/01-overview/01.04-new-workspace.html"
+        ],
+        "createdAt": "2026-12-08T14:14:53.394Z",
+        "reason": "Агент: оба экрана CRM используют общий токен русской локали. Roboto с шириной 95% выбран после сравнения открытых гарнитур с Trip Geom по референсу Trip.com."
       }
     ]
   }

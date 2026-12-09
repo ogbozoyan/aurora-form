@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s12_1.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/12.01">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s12_1.heading"></h1>
+      <p class="lead" data-i18n="screen.s12_1.northParkAgencyDepartments"></p>
+    </header>
+    <section class="section surface screen-panel">
+      <h2 data-i18n="screen.s12_1.departmentHierarchy"></h2>
+      <ul>
+        <li><strong data-i18n="screen.s12_1.northParkAgency"></strong>
+        <ul>
+          <li><span data-i18n="screen.s12_1.centralRegion"></span>
+          <ul>
+            <li><span data-i18n="screen.s12.moscowOffice"></span>
+            <ul>
+              <li data-i18n="finance.residentialPropertyDepartment"></li><li data-i18n="screen.s12_1.commercialPropertyDepartment"></li>
+            </ul>
+            </li>
+          </ul>
+          </li><li><span data-i18n="screen.s12_1.northwestRegion"></span>
+          <ul>
+            <li data-i18n="screen.s12_1.stPetersburgOffice"></li>
+          </ul>
+          </li>
+        </ul>
+        </li>
+      </ul>
+    </section>
+    <section class="section surface screen-panel">
+      <h2 data-i18n="screen.s12.moscowOffice"></h2>
+      <dl class="facts">
+        <div>
+          <dt data-i18n="screen.s12_1.manager"></dt>
+          <dd data-i18n="nav.elenaKotova"></dd>
+        </div>
+        <div>
+          <dt data-i18n="screen.s12_1.parentUnit"></dt>
+          <dd data-i18n="screen.s12_1.centralRegion"></dd>
+        </div>
+        <div>
+          <dt data-i18n="screen.s12_1.childUnits"></dt>
+          <dd data-i18n="screen.s12_1.2Departments"></dd>
+        </div>
+        <div>
+          <dt data-i18n="screen.s12_1.managerSScope"></dt>
+          <dd data-i18n="screen.s12_1.officeAndItsDepartments"></dd>
+        </div>
+      </dl>
+      <div class="button-row">
+        <a class="button" href="../../crm/12-settings/12.04-policies.html" data-i18n="screen.s12_1.checkInheritance"></a>
+        <a class="button" href="../../crm/12-settings/12.02-invitation.html" data-i18n="screen.s12_1.inviteToDepartment"></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

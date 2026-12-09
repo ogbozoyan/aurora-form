@@ -1,22 +1,31 @@
 (() => {
-  const registryKey = "aurora.design.agency-publications.v1:" + new URL(".", location.href).pathname;
+  const registryKey = "aurora.design.agency-publications.v1:" + designStoragePath;
   const demoTenant = "WS-001";
-  const demoName = "Северный парк";
+  const demoName = i18n.t("common.northPark");
   const suffix = ".aurora.test";
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const allowedDomain = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
   const fields = ["siteTitle", "description", "template", "contact", "domain", "logo"];
   const sample = [
-    {id: "AF-1042", name: "ЖК «Северный парк»", address: "Парковая ул., 7, корпус 2", rooms: 2, area: 64.8, price: 18400000},
-    {id: "AF-1031", name: "Квартал «Маяк»", address: "Маячная ул., 18", rooms: 1, area: 38.4, price: 12600000}
+    {id: "AF-1042", name: i18n.t("common.northParkApartments"), address: i18n.t("common.7ParkovayaStBuilding2"), rooms: 2, area: 64.8, price: 18400000},
+    {id: "AF-1031", name: i18n.t("common.mayakQuarter"), address: i18n.t("catalog.18MayachnayaSt"), rooms: 1, area: 38.4, price: 12600000}
   ];
   const text = (value, max) => String(value ?? "").trim().slice(0, max);
   const validTenant = value => /^WS-[a-z0-9-]{1,64}$/i.test(value);
-  const format = new Intl.NumberFormat("ru-RU");
+  const format = new Intl.NumberFormat(i18n.localeTag);
 
   function getInventory(tenant) {
     const byId = new Map();
-    if (tenant === demoTenant) sample.forEach(lot => byId.set(lot.id, lot));
+    if (tenant === demoTenant) {
+      for (const lot of sample) {
+        const saved = window.propertyEdits?.(lot.id, tenant).values;
+        const record = {...lot};
+        for (const field of ["name", "address", "rooms", "area", "price", "floor"]) {
+          if (saved?.[field] !== undefined) record[field] = saved[field];
+        }
+        byId.set(lot.id, record);
+      }
+    }
     const prefix = "LOT-" + tenant + "/";
     const own = window.workspaceLots?.list(tenant) || [];
     for (const lot of own) {
@@ -41,8 +50,8 @@
   function defaults(tenant, name) {
     const demo = tenant === demoTenant;
     return {
-      tenant, name, siteTitle: demo ? "Квартиры в продаже" : text("Недвижимость от агентства «" + name + "»", 72),
-      description: demo ? "Объявления агентства с ценами и характеристиками. Выберите квартиру, чтобы договориться о просмотре." : "Поможем подобрать объект и договориться о просмотре.",
+      tenant, name, siteTitle: demo ? i18n.t("site.apartmentsForSale") : text(i18n.t("site.agencyProperties", {name}), 72),
+      description: demo ? i18n.t("site.agencyListingsWithPricesAndDetailsChooseAn") : i18n.t("site.weCanHelpYouFindAPropertyAnd"),
       template: demo ? "catalog" : "landing", logo: "initials", contact: demo ? "office@severny-park.example.test" : "",
       domain: demo ? "severny-park" : "", lots: demo ? sample.map(lot => lot.id) : [], listings: demo ? [...sample] : []
     };
@@ -83,13 +92,13 @@
   }
 
   function issueFor(site) {
-    if (!validTenant(site.tenant)) return "Рабочее пространство не определено. Откройте сайт из кабинета компании.";
-    if (!allowedDomain.test(site.domain)) return "Укажите поддомен длиной до 63 символов. Первый и последний символы должны быть буквой или цифрой.";
+    if (!validTenant(site.tenant)) return i18n.t("site.workspaceUnavailableOpenTheWebsiteFromTheAgency");
+    if (!allowedDomain.test(site.domain)) return i18n.t("site.enterASubdomainOfUpTo63Characters");
     const existing = findByDomain(site.domain);
-    if (existing && existing.tenant !== site.tenant) return "Этот адрес уже принадлежит другому агентству. Выберите другой поддомен.";
-    if (!site.name || !site.siteTitle || !site.description) return "Заполните название и описание сайта.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.contact)) return "Укажите публичную электронную почту агентства.";
-    if (site.template === "catalog" && !site.lots.length) return "Для каталога выберите хотя бы один объект. Чтобы опубликовать сайт без объектов, выберите лендинг.";
+    if (existing && existing.tenant !== site.tenant) return i18n.t("site.anotherAgencyAlreadyUsesThisAddressChooseA");
+    if (!site.name || !site.siteTitle || !site.description) return i18n.t("site.enterAWebsiteNameAndDescription");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.contact)) return i18n.t("site.enterTheAgencySPublicEmailAddress");
+    if (site.template === "catalog" && !site.lots.length) return i18n.t("site.selectAtLeastOnePropertyForTheCatalog");
     return "";
   }
 
@@ -103,7 +112,7 @@
   function agencySiteLogo(site) {
     if (site.logo === "arch") return "⌒";
     if (site.logo === "roof") return "⌂";
-    return site.name.split(/\s+/).slice(0, 2).map(word => word[0]).join("").toLocaleUpperCase("ru");
+    return site.name.split(/\s+/).slice(0, 2).map(word => word[0]).join("").toLocaleUpperCase(i18n.localeTag);
   }
 
   window.getAgencyPublication = getAgencyPublication;
@@ -111,7 +120,7 @@
   window.agencySiteLogo = agencySiteLogo;
 
   const page = document.body?.dataset.screen;
-  if (!["12.5", "12.6", "12.7"].includes(page)) return;
+  if (!["crm/12.05", "crm/12.06", "crm/12.07"].includes(page)) return;
 
   const params = new URLSearchParams(location.search);
   const demoEntry = !["tenant", "name", "configured", "site"].some(key => params.has(key));
@@ -119,7 +128,7 @@
   const previous = getAgencyPublication(tenant);
   const workspace = () => window.AuroraWorkspaces?.all().find(company => company.tenant === tenant);
   const registered = workspace();
-  const name = registered?.name || text(params.get("name"), 100) || previous?.name || "Агентство";
+  const name = registered?.name || text(params.get("name"), 100) || previous?.name || i18n.t("finance.agency");
   function moduleEnabled() {
     const company = workspace();
     if (!validTenant(tenant) || (company && !company.site)) return false;
@@ -149,12 +158,12 @@
     }
     if (published) query.set("published", "1");
     target.search = query;
-    return target.href;
+    return i18n.link(target);
   }
 
   function showSite(site) {
     const values = {agency: site.name, title: site.siteTitle, description: site.description, contact: site.contact,
-      logo: agencySiteLogo(site), address: site.domain + suffix, template: site.template === "catalog" ? "Каталог недвижимости" : "Лендинг агентства"};
+      logo: agencySiteLogo(site), address: site.domain + suffix, template: site.template === "catalog" ? i18n.t("site.propertyCatalog") : i18n.t("site.agencyLandingPage")};
     for (const [key, value] of Object.entries(values)) {
       for (const node of document.querySelectorAll("[data-" + key + "]")) node.textContent = value;
     }
@@ -164,7 +173,7 @@
     const form = document.querySelector("#editor");
     form.hidden = false;
     const state = document.querySelector("#site-state");
-    state.textContent = previous ? "Есть опубликованная версия" : "Черновик";
+    state.textContent = previous ? i18n.t("site.publishedVersionAvailable") : i18n.t("common.draft");
     state.dataset.status = previous ? "published" : "draft";
     for (const key of fields) form.elements.namedItem(key).value = site[key];
     const inventory = getInventory(tenant);
@@ -179,13 +188,13 @@
       check.checked = site.lots.includes(lot.id);
       const address = document.createElement("span");
       address.className = "section-note";
-      address.textContent = lot.address + " · " + format.format(lot.price) + " ₽";
+      address.textContent = lot.address + " · " + i18n.money(lot.price);
       label.append(check, " " + lot.name, document.createElement("br"), address);
       options.append(label);
     }
     document.querySelector("#empty-inventory").hidden = inventory.length > 0;
     const updateAddress = () => {
-      document.querySelector("#address-preview").textContent = (form.elements.domain.value || "поддомен") + suffix;
+      document.querySelector("#address-preview").textContent = (form.elements.domain.value || i18n.t("site.subdomain")) + suffix;
       form.elements.domain.setCustomValidity("");
     };
     form.elements.domain.addEventListener("input", updateAddress);
@@ -197,29 +206,29 @@
       const draft = cleanDraft(site, entered);
       const owner = findByDomain(draft.domain);
       if (owner && owner.tenant !== tenant) {
-        form.elements.domain.setCustomValidity("Этот поддомен уже занят другим агентством.");
+        form.elements.domain.setCustomValidity(i18n.t("site.anotherAgencyAlreadyUsesThisSubdomain"));
         form.elements.domain.reportValidity();
         return;
       }
-      location.assign(destination("12.6-site-preview.html", draft));
+      location.assign(destination("../../crm/12-settings/12.06-site-preview.html", draft));
     });
   }
 
   function configurePreview() {
     document.querySelector("#draft").hidden = false;
-    document.querySelector("#edit").href = destination("12.5-site-settings.html", site);
+    document.querySelector("#edit").href = destination("../../crm/12-settings/12.05-site-settings.html", site);
     showSite(site);
     document.querySelector("#catalog-section").hidden = !site.listings.length;
     if (site.template === "landing") {
       document.querySelector("#landing-intro").hidden = false;
-      document.querySelector("#lots-heading").textContent = "Предложения агентства";
+      document.querySelector("#lots-heading").textContent = i18n.t("site.agencyListings");
     }
     for (const lot of site.listings) {
       const article = document.createElement("article");
       article.className = "record";
       if (sample.some(item => item.id === lot.id)) {
         const image = document.createElement("img");
-        image.src = "../assets/property/" + (lot.id === "AF-1042" ? "newbuild.svg" : "living.svg");
+        image.src = "../../assets/" + (lot.id === "AF-1042" ? "af-1042-living.jpg" : "af-1031.webp");
         image.alt = "";
         image.style.cssText = "display:block;width:100%;height:auto;max-height:205px;object-fit:cover;border-radius:var(--control-radius)";
         article.append(image);
@@ -227,10 +236,10 @@
       const title = document.createElement("h3");
       title.textContent = lot.name;
       const address = document.createElement("p");
-      address.textContent = lot.address + " · " + format.format(lot.area) + " м²";
+      address.textContent = lot.address + " · " + format.format(lot.area) + (" " + i18n.t("catalog.m"));
       const price = document.createElement("strong");
       price.className = "amount number";
-      price.textContent = format.format(lot.price) + " ₽";
+      price.textContent = i18n.money(lot.price);
       article.append(title, address, price);
       document.querySelector("#selected-lots").append(article);
     }
@@ -239,8 +248,8 @@
     const validate = () => {
       const inventory = getInventory(tenant);
       let message = issueFor(site);
-      if (site.lots.some(id => !inventory.some(lot => lot.id === id))) message = "Список объектов изменился. Проверьте состав сайта в настройках.";
-      if (!moduleEnabled()) message = "Оператор отключил модуль «Сайт». Публикация недоступна.";
+      if (site.lots.some(id => !inventory.some(lot => lot.id === id))) message = i18n.t("site.thePropertyListChangedReviewTheWebsiteContents");
+      if (!moduleEnabled()) message = i18n.t("site.theOperatorDisabledTheWebsiteModulePublishingIs");
       issue.textContent = message;
       issue.hidden = !message;
       button.disabled = Boolean(message);
@@ -254,32 +263,32 @@
       try {
         localStorage.setItem(registryKey, JSON.stringify(updated));
       } catch {
-        issue.textContent = "Браузер не сохранил публикацию. Проверьте доступ к локальному хранилищу и повторите попытку.";
+        issue.textContent = i18n.t("site.theBrowserCouldNotSaveThePublicationAllow");
         issue.hidden = false;
         return;
       }
-      location.assign(destination("12.7-site-published.html", site, true));
+      location.assign(destination("../../crm/12-settings/12.07-site-published.html", site, true));
     });
   }
 
   function configureResult() {
-    const result = demoEntry && !params.size ? previous : params.get("published") === "1" && readPublishedAgencySite(params);
+    const result = demoEntry && !Array.from(params.keys()).some(key => key !== "lang") ? previous : params.get("published") === "1" && readPublishedAgencySite(params);
     if (!result || result.tenant !== tenant) {
       document.querySelector("#unpublished").hidden = false;
-      document.querySelector("#review").href = destination("12.6-site-preview.html", site);
+      document.querySelector("#review").href = destination("../../crm/12-settings/12.06-site-preview.html", site);
       return;
     }
     document.querySelector("#published").hidden = false;
     showSite(result);
     document.querySelector("#lot-count").textContent = result.lots.length;
-    const publicPage = new URL("17-agency-site.html", location.href);
+    const publicPage = new URL("../../site/01-agency-site/01-agency-site.html", location.href);
     publicPage.searchParams.set("domain", result.domain);
     document.querySelector("#visit").href = publicPage.href;
-    document.querySelector("#edit").href = destination("12.5-site-settings.html", result);
-    document.querySelector("#inquiries").href = destination("4.5-site-inquiry.html");
+    document.querySelector("#edit").href = destination("../../crm/12-settings/12.05-site-settings.html", result);
+    document.querySelector("#inquiries").href = destination("../../crm/04-clients/04.05-site-inquiry.html");
   }
 
-  if (page === "12.5") configureEditor();
-  if (page === "12.6") configurePreview();
-  if (page === "12.7") configureResult();
+  if (page === "crm/12.05") configureEditor();
+  if (page === "crm/12.06") configurePreview();
+  if (page === "crm/12.07") configureResult();
 })();

@@ -6,29 +6,62 @@
   <meta name="theme-color" content="#17243d">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Макеты Aurora">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/app-192.png">
-  <title>Макеты страниц · Aurora Form</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/app-192.png">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="screens.css">
-  <script defer src="page-map.js"></script>
-  <script defer src="screen-index.js"></script>
-  <link rel="stylesheet" href="pwa.css">
+  <script src="ru.js"></script>
+  <script src="en.js"></script>
+  <script src="i18n.js"></script>
+  <script defer src="routes.js"></script>
+  <script defer src="navigation.js"></script>
+  <title data-i18n="directory.screenCatalogAuroraForm"></title>
+  <script defer src="guide.js"></script>
   <script defer src="pwa.js"></script>
 </head>
 <body>
-  <header class="map-header"><a href="index.html" class="wordmark">Aurora <small>Form</small></a><a href="index.html">Дизайн-код</a></header>
-  <main class="map-main">
-    <header class="mast"><h1>Макеты Aurora Form</h1><p>Начните с Backoffice, чтобы подключить компанию к Aurora CRM. Или выберите отдельный экран по роли, номеру или названию.</p>
-      <nav class="map-jumps" aria-label="Навигация по каталогу"><a href="#platform">Платформа</a><a href="#access">Вход</a><a href="#crm">CRM агентства</a><a href="#site">Публичный сайт</a><a href="index.html#pwa">Приложение на устройстве</a></nav>
-    </header>
-    <label class="map-search">Найти макет<input type="search" id="screen-search" placeholder="Номер или название" autocomplete="off"></label>
-    <p class="map-meta" id="map-count" aria-live="polite"></p>
-    <div id="screen-list"></div>
+  <a class="skip" href="#main" data-i18n="guide.skipToContent"></a>
+  <header class="map-header"><a href="screens.html" class="wordmark"><span data-i18n="guide.aurora"></span> <small data-i18n="guide.form"></small></a><a href="index.html" data-i18n="directory.designSystem"></a></header>
+  <main class="map-main" id="main">
+    <section class="prototype-home page-enter" id="prototype-home" aria-labelledby="prototype-title">
+      <div class="guide-cover prototype-cover">
+        <div class="cover-copy">
+          <p class="eyebrow" data-i18n="directory.auroraFormPrototypes"></p>
+          <h1 id="prototype-title" data-i18n="prototype.title"></h1>
+          <p class="lead" data-i18n="prototype.example"></p>
+          <nav class="button-row" data-i18n-aria-label="prototype.entryPoints">
+            <a class="button primary" href="crm/01-overview/01-overview.html" data-i18n="prototype.openCrm"></a>
+            <a class="button" href="#catalogue" data-i18n="prototype.allScreens"></a>
+          </nav>
+        </div>
+        <a class="cover-example" href="site/01-agency-site/01.01-property.html?lot=AF-1042">
+          <img src="assets/af-1042-living-780.webp" width="780" height="521" data-i18n-alt="guide.livingRoomOfTheSampleApartment">
+          <span><small>AF-1042</small><strong data-i18n="common.northParkApartments"></strong><b class="number" data-i18n="common.18400000"></b></span>
+        </a>
+      </div>
+      <nav class="surface prototype-journey" data-i18n-aria-label="prototype.journey">
+        <ol role="list">
+          <li><a href="platform/02-backoffice/02.02-company.html"><small data-i18n="guide.platformOperator"></small><strong data-i18n="prototype.companyModules"></strong></a></li>
+          <li><a href="crm/02-objects/02-objects.html#AF-1042"><small data-i18n="guide.crmStaffMember"></small><strong data-i18n="prototype.propertyInCrm"></strong></a></li>
+          <li><a href="site/01-agency-site/01.01-property.html?lot=AF-1042"><small data-i18n="guide.websiteVisitor"></small><strong data-i18n="prototype.bookViewing"></strong></a></li>
+          <li><a href="crm/04-clients/04.05-site-inquiry.html"><small data-i18n="guide.crmStaffMember"></small><strong data-i18n="prototype.inquiryInCrm"></strong></a></li>
+        </ol>
+      </nav>
+    </section>
+    <section id="catalogue" aria-labelledby="catalogue-title">
+      <header class="mast">
+        <h2 id="catalogue-title" data-i18n="prototype.allScreens"></h2>
+        <nav class="map-jumps" data-i18n-aria-label="directory.prototypeCatalogs"><a href="screens.html?area=crm" data-area="crm" data-i18n="guide.crmPrototypes"></a><a href="screens.html?area=platform" data-area="platform" data-i18n="common.platformPrototypes"></a><a href="screens.html?area=site" data-area="site" data-i18n="guide.websitePrototypes"></a></nav>
+        <a href="screens.html#catalogue" id="all-areas" hidden data-i18n="directory.showAllSections"></a>
+      </header>
+      <label class="map-search"><span data-i18n="directory.findAScreen"></span><input type="search" id="screen-search" data-i18n-placeholder="directory.screenNumberOrName" autocomplete="off"></label>
+      <p class="map-meta" id="map-count" aria-live="polite"></p>
+      <div id="screen-list"></div>
+    </section>
   </main>
 </body>
 </html>

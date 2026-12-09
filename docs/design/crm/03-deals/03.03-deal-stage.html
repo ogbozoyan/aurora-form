@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s3_3.heading"></title>
+  <script defer src="../../crm-workflows.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/03.03">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s3_3.heading"></h1>
+      <p><span data-value="deal">DL-2047</span> · <span data-value="client" data-i18n="common.elenaVlasova"></span></p>
+      <a href="../../crm/03-deals/03.01-deal-card.html" class="button" data-i18n="screen.s3_1.title"></a>
+    </header>
+    <section class="screen-panel">
+    <h2 data-i18n="screen.s3_3.pipelineTransition"></h2>
+    <dl class="facts">
+    <div><dt data-i18n="screen.s3_3.currentStage"></dt><dd><span data-value="stage" data-i18n="common.viewing"></span></dd></div>
+    <div><dt data-i18n="screen.s3_3.propertyPrice"></dt><dd data-i18n="common.18400000"></dd></div>
+    </dl>
+    <form data-i18n-data-online-action="screen.s3_3.dealStageWasNotUpdated" class="crm-form" method="get" action="../../crm/03-deals/03.01-deal-card.html" data-forward="client agent channel deal created">
+    <div class="form-grid">
+    <label><span data-i18n="screen.s3_3.newStage"></span><select name="stage"><option value="screen.s3.reservationDeposit" data-i18n="screen.s3.reservationDeposit"></option><option value="common.transaction" data-i18n="common.transaction"></option><option value="screen.s3.closed" data-i18n="screen.s3.closed"></option><option value="screen.s3.newLead" data-i18n="screen.s3.newLead"></option><option value="screen.s3.shortlisting" data-i18n="screen.s3.shortlisting"></option><option value="common.viewing" data-i18n="common.viewing"></option></select></label>
+    </div>
+    <button class="button primary" type="submit" data-i18n="screen.s3_3.applyStage"></button>
+    </form>
+    </section>
+  </main>
+</body>
+</html>

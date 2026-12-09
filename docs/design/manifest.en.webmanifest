@@ -1,0 +1,46 @@
+{
+  "id": "./",
+  "name": "Aurora Form · Platform and CRM prototypes",
+  "short_name": "Aurora prototypes",
+  "description": "Offline catalog of platform, CRM and real estate agency website prototypes.",
+  "lang": "en",
+  "start_url": "./screens.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#17243d",
+  "background_color": "#f5f7fb",
+  "icons": [
+    {
+      "src": "assets/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Platform companies",
+      "url": "./platform/02-backoffice/02-backoffice.html"
+    },
+    {
+      "name": "My workspaces",
+      "url": "./platform/01-sign-in/01.01-workspaces.html"
+    },
+    {
+      "name": "Demo agency website",
+      "url": "./site/01-agency-site/01-agency-site.html"
+    }
+  ]
+}

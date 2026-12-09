@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s14_3.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/14.03">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s14_3.heading"></h1>
+      <p class="lead" data-i18n="screen.s14_3.requestRq43MoscowOfficeManager"></p>
+    </header>
+    <section class="section surface screen-panel">
+      <h2 data-i18n="screen.s14_3.removeAssignment"></h2><span class="status" data-status="review" data-i18n="screen.s14_3.awaitingDecision"></span>
+      <dl class="facts">
+        <div>
+          <dt data-i18n="common.property"></dt>
+          <dd data-i18n="screen.s14.riversideHouseAf1038"></dd>
+        </div>
+        <div>
+          <dt data-i18n="common.assignedAgent"></dt>
+          <dd data-i18n="common.mikhailOrlov"></dd>
+        </div>
+        <div>
+          <dt data-i18n="common.department"></dt>
+          <dd data-i18n="screen.s12.residentialProperty"></dd>
+        </div>
+        <div>
+          <dt data-i18n="screen.s7_2.cause"></dt>
+          <dd data-i18n="screen.s14_3.transferToTheCommercialPropertyDepartment"></dd>
+        </div>
+      </dl>
+    </section>
+    <section class="section surface screen-panel">
+      <h2 data-i18n="screen.s14_3.reviewRequest"></h2>
+      <form class="form-grid" method="get" action="../../crm/14-audit/14.05-approval-result.html">
+        <label><span data-i18n="screen.s14_3.decision"></span><select name="decision">
+        <option value="approve" data-i18n="screen.s14_3.approveRemoval"></option>
+        <option value="reject" data-i18n="screen.s14_3.declineRequest"></option></select></label>
+        <label><span data-i18n="screen.s14_3.comment"></span><input type="text" maxlength="180" name="note" data-i18n-placeholder="screen.s14_3.reasonForTheDecision"></label>
+        <div class="button-row">
+          <button class="button primary" type="submit" data-i18n="screen.s14_3.viewResult"></button>
+          <a class="button" href="../../crm/14-audit/14-audit.html" data-i18n="common.backToLog"></a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

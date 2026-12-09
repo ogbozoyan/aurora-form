@@ -1,15 +1,15 @@
 @font-face {
   font-family: "Manrope";
-  src: url("assets/fonts/manrope.ttf") format("truetype");
+  src: url("assets/manrope.ttf") format("truetype");
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Unbounded";
-  src: url("assets/fonts/unbounded.ttf") format("truetype");
-  font-weight: 200 900;
+  font-family: "Roboto";
+  src: url("assets/roboto-ru.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -20,30 +20,36 @@
   --surface: #ffffff;
   --ink: #17243d;
   --muted: #516078;
-  --line: #e0e5ee;
+  --line: #d6dde8;
   --action: #2658df;
   --action-hover: #173fae;
   --action-active: #12338c;
   --selected: #e9efff;
   --control-border: #78869c;
-  --nav-text: #e1e9fa;
-  --nav-muted: #b2bfd7;
-  --nav-hover: #243552;
-  --nav-current: #2d4775;
+  --nav-text: #17243d;
+  --nav-muted: #516078;
+  --nav-hover: #edf2fb;
+  --nav-current: #e9efff;
   --positive: #176448;
   --positive-bg: #e4f4eb;
   --review: #80500e;
   --review-bg: #fff1d6;
+  --calendar-online-ink: #59358d;
+  --calendar-online-bg: #f0e8ff;
   --danger: #a02c36;
   --danger-bg: #fff0f1;
   --font-body: "Manrope", system-ui, sans-serif;
-  --font-display: "Unbounded", var(--font-body);
-  --title-size: clamp(1.75rem, 1.25rem + 1.4vw, 2.5rem);
-  --section-size: clamp(1.25rem, 1.05rem + .7vw, 1.625rem);
+  --font-display: var(--font-body);
+  --title-size: clamp(1.625rem, 1.375rem + 1vw, 2rem);
+  --section-size: clamp(1.25rem, 1.125rem + .4vw, 1.375rem);
   --subheading-size: clamp(1rem, .95rem + .25vw, 1.125rem);
-  --body-size: .875rem;
-  --amount-size: 1.25rem;
-  --caption-size: .75rem;
+  --body-size: 1rem;
+  --amount-size: 2rem;
+  --caption-size: .8125rem;
+  --weight-text: 400;
+  --weight-label: 500;
+  --weight-action: 600;
+  --weight-title: 700;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -51,17 +57,29 @@
   --space-6: 24px;
   --space-8: 32px;
   --control-height: 44px;
-  --control-radius: 8px;
-  --panel-radius: 12px;
+  --control-radius: 12px;
+  --panel-radius: 20px;
+  --entry-inset: 24px;
   --focus-ring: 3px solid var(--action);
   --focus-on-dark: 3px solid #b9cfff;
   --shadow: 0 12px 40px -12px rgb(23 36 61 / 24%);
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --feedback-time: 180ms;
-  --page-time: 380ms;
+  --feedback-time: 120ms;
+  --page-time: 180ms;
   --group-time: 450ms;
   --group-step: 55ms;
   --panel-time: 320ms;
+  --panel-close-time: 220ms;
+  --ease-close: cubic-bezier(.4, 0, .8, .2);
+  --page-gutter: 48px;
+  --glass-fill: rgb(255 255 255 / 82%);
+  --glass-filter: blur(26px);
+  --glass-shadow: 0 6px 22px rgb(23 36 61 / 9%);
+  --sheet-edge: #e0e8f5;
+}
+
+:root:lang(ru) {
+  --font-body: "Roboto", system-ui, sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -71,5 +89,18 @@
     --group-time: 0ms;
     --group-step: 0ms;
     --panel-time: 0ms;
+    --panel-close-time: 0ms;
   }
+}
+
+@media (max-width: 1199px) { :root { --page-gutter: 32px; } }
+@media (max-width: 599px) { :root { --page-gutter: 20px; } }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root { --glass-fill: var(--surface); --glass-filter: none; }
+}
+:root[data-opaque-panels] { --glass-fill: var(--surface); --glass-filter: none; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-fill: var(--surface); }
 }

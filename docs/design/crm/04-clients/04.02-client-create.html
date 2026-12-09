@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s4_2.heading"></title>
+  <script defer src="../../crm-workflows.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/04.02">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s4_2.heading"></h1>
+      <p data-i18n="screen.s4_2.contactInTheAgencyWorkspace"></p>
+      <a href="../../crm/04-clients/04-clients.html" class="button" data-i18n="screen.s4_1.backToClientDirectory"></a>
+    </header>
+    <section class="screen-panel">
+    <h2 data-i18n="screen.s4_2.clientDetails"></h2>
+    <form data-i18n-data-online-action="screen.s4_2.contactWasNotCreated" class="crm-form" method="get" action="../../crm/04-clients/04.01-client-card.html" >
+    <div class="form-grid">
+    <input type="hidden" name="created" value="yes">
+    <label><span data-i18n="screen.s4_2.nameOrOrganization"></span><input type="text" name="client" data-i18n-value="screen.s4_2.alexeyLavrov" required maxlength="70"></label>
+    <label><span data-i18n="screen.s4_2.clientRole"></span><select name="role"><option value="common.buyer" data-i18n="common.buyer"></option><option value="screen.s4_2.tenant" data-i18n="screen.s4_2.tenant"></option><option value="screen.s4.owner" data-i18n="screen.s4.owner"></option><option value="screen.s4.businessPartner" data-i18n="screen.s4.businessPartner"></option></select></label>
+    <label><span data-i18n="screen.s4_1.contactChannel"></span><select name="contactChannel"><option value="screen.s3_2.phone" data-i18n="screen.s3_2.phone"></option><option value="Telegram" data-i18n="common.telegram"></option><option value="WhatsApp" data-i18n="screen.s4_2.whatsapp"></option></select></label>
+    <label><span data-i18n="common.assignedAgent"></span><select name="agent"><option value="common.annaLebedeva" data-i18n="common.annaLebedeva"></option><option value="common.mikhailOrlov" data-i18n="common.mikhailOrlov"></option></select></label>
+    </div>
+    <button class="button primary" type="submit" data-i18n="screen.s4_2.createContact"></button>
+    </form>
+    </section>
+  </main>
+</body>
+</html>

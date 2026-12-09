@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s1.title"></title>
+  <script defer src="../../catalog.js"></script>
+  <script defer src="../../site-editor.js"></script>
+  <script defer src="../../public-site.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/01">
+  <main class="canvas page-enter" id="main">
+    <header class="overview-head">
+      <h1 data-i18n="screen.s1.title"></h1>
+      <a class="button primary" href="../../crm/02-objects/02-objects.html" data-i18n="overview.openCatalog"></a>
+    </header>
+    <div class="overview-grid">
+      <section class="overview-metrics" aria-labelledby="metric-title">
+        <h2 id="metric-title" data-i18n="screen.s1.catalogStatus"></h2>
+        <div class="metric-grid">
+          <a class="surface metric" href="../../crm/02-objects/02-objects.html"><span data-i18n="screen.s1.totalProperties"></span><strong data-count="all"></strong></a>
+          <a class="surface metric" href="../../crm/02-objects/02-objects.html?status=published"><span data-i18n="screen.s1.published"></span><strong data-count="published"></strong></a>
+          <a class="surface metric" href="../../crm/02-objects/02-objects.html?status=review"><span data-i18n="common.inReview"></span><strong data-count="review"></strong></a>
+          <a class="surface metric" href="../../crm/02-objects/02-objects.html?status=draft"><span data-i18n="screen.s1.drafts"></span><strong data-count="draft"></strong></a>
+        </div>
+      </section>
+      <section class="screen-panel overview-inbox" aria-labelledby="inbox-title">
+        <h2 id="inbox-title" data-i18n="screen.s4.websiteInquiries"></h2>
+        <div aria-live="polite">
+          <p class="lead" id="inbox-empty" data-i18n="overview.noWebsiteInquiries"></p>
+          <div id="inbox-inquiry" hidden><strong id="inbox-name"></strong><span class="subline" id="inbox-subject"></span></div>
+        </div>
+        <div class="button-row">
+          <a class="button" href="../../crm/04-clients/04.05-site-inquiry.html" data-i18n="overview.openInquiries"></a>
+          <a class="button" href="../../site/01-agency-site/01-agency-site.html" data-i18n="overview.openWebsite"></a>
+        </div>
+      </section>
+      <section class="surface" aria-labelledby="latest-title">
+        <h2 class="list-heading" id="latest-title" data-i18n="screen.s1.recentProperties"></h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col" data-i18n="common.property"></th><th scope="col" data-i18n="common.price"></th><th scope="col" data-i18n="catalog.publication"></th></tr></thead>
+            <tbody id="property-rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <nav class="screen-panel overview-shortcuts" aria-labelledby="shortcuts-title">
+        <h2 id="shortcuts-title" data-i18n="overview.shortcuts"></h2>
+        <a href="../../crm/03-deals/03-deals.html" data-i18n="screen.s3.title"></a>
+        <a href="../../crm/05-calendar/05-calendar.html" data-i18n="screen.s5.title"></a>
+        <a href="../../crm/01-overview/01.01-search.html" data-i18n="screen.s1_1.title"></a>
+        <a href="../../crm/01-overview/01.02-notifications.html" data-i18n="screen.s1_2.title"></a>
+        <a href="../../crm/01-overview/01.03-period.html" data-i18n="screen.s1_3.title"></a>
+      </nav>
+    </div>
+    <template id="property-row">
+      <tr>
+        <td><a class="property-name" data-field="name"></a><span class="subline" data-field="address"></span></td>
+        <td class="number" data-field="price"></td>
+        <td><span class="status" data-field="publication"></span></td>
+      </tr>
+    </template>
+  </main>
+</body>
+</html>

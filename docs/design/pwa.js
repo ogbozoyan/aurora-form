@@ -3,6 +3,21 @@
   const main = document.querySelector("main");
   if (!main) return;
 
+  const opaqueKey = "aurora.design.opaque-panels";
+  const opaqueControl = document.getElementById("opaque-panels");
+  function applyOpacity(opaque) {
+    document.documentElement.toggleAttribute("data-opaque-panels", opaque);
+    if (opaqueControl) opaqueControl.checked = opaque;
+  }
+  try { applyOpacity(localStorage.getItem(opaqueKey) === "on"); } catch {}
+  opaqueControl?.addEventListener("change", () => {
+    applyOpacity(opaqueControl.checked);
+    try { localStorage.setItem(opaqueKey, opaqueControl.checked ? "on" : "off"); } catch {}
+  });
+  window.addEventListener("storage", event => {
+    if (event.key === opaqueKey || event.key === null) applyOpacity(event.newValue === "on");
+  });
+
   const viewport = window.visualViewport;
   if (viewport) {
     const updateKeyboard = () => {
@@ -25,7 +40,7 @@
     if (retry) retry.hidden = !canRetry;
   }
   if (location.protocol === "file:") {
-    showCacheState("Файл открыт с диска. Для установки откройте каталог через локальный сервер.");
+    showCacheState(i18n.t("pwa.thisFileIsOpenFromDiskUseThe"));
     return;
   }
 
@@ -40,8 +55,8 @@
   let serverUnavailable = false;
   function reflectConnection() {
     offlineNotice.hidden = navigator.onLine && !serverUnavailable;
-    offlineNotice.textContent = !navigator.onLine ? "Без сети. Вы можете просматривать макеты и заполнять формы."
-      : serverUnavailable ? "Сервер макетов недоступен. Сохранённые страницы можно просматривать." : "";
+    offlineNotice.textContent = !navigator.onLine ? i18n.t("pwa.youAreOfflineYouCanBrowsePrototypesAnd")
+      : serverUnavailable ? i18n.t("pwa.thePrototypeServerIsUnavailableSavedPagesAre") : "";
     if (offlineNotice.hidden) actionMessage.remove();
   }
   reflectConnection();
@@ -87,7 +102,7 @@
     if (!action.isConnected) return;
     if (!reachable) {
       (control.closest(".button-row") || control).after(actionMessage);
-      actionMessage.textContent = action.dataset.onlineAction + " Проверьте соединение и повторите действие.";
+      actionMessage.textContent = action.dataset.onlineAction + (" " + i18n.t("pwa.checkYourConnectionAndTryAgain"));
       return;
     }
     confirmed.add(action);
@@ -111,14 +126,14 @@
     back = document.createElement("button");
     back.type = "button";
     back.className = "pwa-back";
-    back.textContent = "← Назад";
+    back.textContent = i18n.t("pwa.back");
     back.addEventListener("click", () => history.back());
     offlineNotice.after(back);
   }
   let promptEvent;
   function reflectInstall() {
     const inApp = standalone.matches || navigator.standalone === true;
-    if (mode) mode.textContent = inApp ? "Открыто с домашнего экрана" : "Открыто в браузере";
+    if (mode) mode.textContent = inApp ? i18n.t("pwa.openedFromTheHomeScreen") : i18n.t("pwa.openedInABrowser");
     if (back) back.hidden = !inApp;
     if (install) install.hidden = inApp || !promptEvent;
   }
@@ -148,13 +163,13 @@
   }
 
   if (!window.isSecureContext || !("serviceWorker" in navigator)) {
-    showCacheState("Офлайн-копия недоступна в этом браузере или по этому адресу. Используйте HTTPS или localhost.");
+    showCacheState(i18n.t("pwa.offlineAccessIsUnavailableHereUseHttpsOr"));
     return;
   }
 
   let observedRegistration;
   async function prepareOffline(retryUpdate = false) {
-    showCacheState("Проверяем офлайн-копию…");
+    showCacheState(i18n.t("pwa.checkingTheOfflineCopy"));
     try {
       const existing = await navigator.serviceWorker.getRegistration(appRoot.href);
       const registration = !navigator.onLine && existing?.scope === appRoot.href && existing.active
@@ -162,13 +177,13 @@
         : await navigator.serviceWorker.register(workerURL, {updateViaCache: "none"});
       function reportWorker() {
         if (registration.waiting) {
-          showCacheState("Обновление загружено. Закройте окна приложения и откройте его снова.");
+          showCacheState(i18n.t("pwa.anUpdateIsReadyCloseTheAppWindows"));
         } else if (registration.active?.state === "activated") {
-          showCacheState("Макеты готовы к работе без сети.");
+          showCacheState(i18n.t("pwa.prototypesAreReadyToUseOffline"));
         } else if (registration.installing || registration.active) {
-          showCacheState("Сохраняем страницы и изображения на устройстве…");
+          showCacheState(i18n.t("pwa.savingPagesAndImagesOnThisDevice"));
         } else {
-          showCacheState("Не удалось сохранить офлайн-копию. Проверьте соединение и свободное место.", true);
+          showCacheState(i18n.t("pwa.couldNotSaveTheOfflineCopyCheckYour"), true);
         }
       }
       function watchWorker() {
@@ -185,7 +200,7 @@
       }
       if (retryUpdate && !registration.installing) await registration.update();
     } catch {
-      showCacheState("Браузер не смог подготовить офлайн-копию. Проверьте соединение и доступ к хранилищу.", true);
+      showCacheState(i18n.t("pwa.theBrowserCouldNotPrepareTheOfflineCopy"), true);
     }
   }
   retry?.addEventListener("click", () => prepareOffline(true));

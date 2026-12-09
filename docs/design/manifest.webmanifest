@@ -10,13 +10,37 @@
   "theme_color": "#17243d",
   "background_color": "#f5f7fb",
   "icons": [
-    { "src": "assets/icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icons/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "assets/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Компании платформы", "url": "./pages/16-backoffice.html" },
-    { "name": "Мои рабочие пространства", "url": "./pages/15.1-workspaces.html" },
-    { "name": "Пример сайта агентства", "url": "./pages/17-agency-site.html" }
+    {
+      "name": "Компании платформы",
+      "url": "./platform/02-backoffice/02-backoffice.html"
+    },
+    {
+      "name": "Мои рабочие пространства",
+      "url": "./platform/01-sign-in/01.01-workspaces.html"
+    },
+    {
+      "name": "Пример сайта агентства",
+      "url": "./site/01-agency-site/01-agency-site.html"
+    }
   ]
 }

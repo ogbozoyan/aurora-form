@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s16_6.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="platform/02.06">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1 data-i18n="screen.s16_6.heading"></h1></header>
+    <section class="screen-panel">
+      <div class="section-head"><h2 data-i18n="screen.s16_6.pagesizeVersions"></h2><a class="button" data-versions href="../../platform/02-backoffice/02.04-core.html" data-i18n="screen.s16_6.currentValue"></a></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col" data-i18n="screen.s7_3.version"></th><th scope="col" data-i18n="screen.s16_6.pageSize"></th><th scope="col" data-i18n="guide.action"></th></tr></thead><tbody id="versions"></tbody></table></div>
+    </section>
+  </main>
+<script>
+i18n.render(document);
+const query = new URLSearchParams(location.search);
+const values = (query.get("versions") || "20,50,30").split(",").map(Number);
+const versions = values.length >= 3 && values.every(value => Number.isSafeInteger(value) && value > 0) ? values : [20, 50, 30];
+function versionLink(page, list = versions) {
+  return i18n.link(page + "?versions=" + encodeURIComponent(list.join(",")));
+}
+for (const link of document.querySelectorAll("[data-versions]")) {
+  link.href = versionLink(link.getAttribute("href"));
+}
+const list = document.querySelector("#versions");
+versions.forEach((value, index) => {
+  const row = list.insertRow(0);
+  const revision = index + 1;
+  row.insertCell().textContent = String(revision);
+  row.insertCell().textContent = String(value);
+  const action = row.insertCell();
+  if (revision === versions.length) {
+    action.textContent = i18n.t("screen.s16_6.active");
+  } else if (revision === 1) {
+    action.textContent = i18n.t("screen.s16_6.initialValue");
+  } else {
+    const link = document.createElement("a");
+    link.textContent = (i18n.t("screen.s16_6.restoreVersion") + " ") + revision;
+    link.href = versionLink("../../platform/02-backoffice/02.07-restore.html") + "&revision=" + revision;
+    action.append(link);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s1_4.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/01.04">
+  <main class="canvas page-enter" id="main">
+    <h1 data-i18n="screen.s1_4.heading"></h1>
+    <section class="screen-panel">
+      <h2 id="company-name" data-i18n="common.shoreline"></h2>
+      <dl class="facts">
+        <div><dt data-i18n="screen.s1_4.workspace"></dt><dd id="workspace-id">WS-002</dd></div>
+        <div><dt data-i18n="nav.administrator"></dt><dd id="admin-name" data-i18n="common.annaLebedeva"></dd></div>
+        <div><dt data-i18n="screen.s1_4.productAndModules"></dt><dd id="modules" data-i18n="screen.s1_4.auroraCrm"></dd></div>
+      </dl>
+    </section>
+    <section class="screen-panel">
+      <h2 id="catalog-title" data-i18n="screen.s1_4.theAgencyCatalogIsEmpty"></h2>
+      <p id="empty" data-i18n="screen.s1_4.startWithTheAddressAreaAndPriceThe"></p>
+      <ul id="lots" hidden></ul>
+      <a class="button primary" id="create" data-context href="../../crm/02-objects/02.02-object-create.html" data-i18n="screen.s1_4.addTheFirstProperty"></a>
+    </section>
+    <section class="screen-panel" id="site-panel" hidden>
+      <h2 data-i18n="screen.s17.title"></h2>
+      <p data-i18n="screen.s1_4.configureTheAddressAndAppearanceOfTheBuyer"></p>
+      <a class="button" data-context href="../../crm/12-settings/12.05-site-settings.html" data-i18n="screen.s1_4.setUpAgencyWebsite"></a>
+    </section>
+  </main>
+  <script src="../../site-editor.js"></script>
+  <script src="../../workspaces.js"></script>
+  <script>
+i18n.render(document);
+    const workspaces = window.AuroraWorkspaces;
+    const company = workspaces.current("WS-002");
+    document.querySelector("#company-name").textContent = company.name;
+    document.querySelector("#workspace-id").textContent = company.tenant;
+    document.querySelector("#admin-name").textContent = workspaces.adminName(company);
+    document.querySelector("#modules").textContent = workspaces.modules(company);
+    document.querySelector("#site-panel").hidden = !company.site;
+    workspaces.bindLinks(company);
+    const lots = window.workspaceLots.list(company.tenant);
+    if (lots.length) {
+      document.querySelector("#catalog-title").textContent = (i18n.t("screen.s1_4.agencyProperties") + " ") + lots.length;
+      document.querySelector("#empty").hidden = true;
+      document.querySelector("#create").textContent = i18n.t("catalog.addProperty");
+      const list = document.querySelector("#lots");
+      list.hidden = false;
+      for (const lot of lots) {
+        const item = document.createElement("li");
+        item.textContent = lot.name + " · " + lot.address;
+        list.append(item);
+      }
+    }
+  </script>
+</body>
+</html>

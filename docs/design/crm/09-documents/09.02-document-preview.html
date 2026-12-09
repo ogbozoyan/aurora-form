@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s9_2.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/09.02">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s9_2.heading"></h1>
+      <p class="lead" data-i18n="screen.s9_2.reviewTheDetailsBeforeIssuingTheDocument"></p>
+    </header>
+    <section class="section surface screen-panel">
+      <h2><span id="doc-kind" data-i18n="screen.s9.viewingReport"></span></h2>
+      <p id="doc-date" data-i18n="screen.s9_2.december72026"></p>
+      <dl class="facts">
+        <div>
+          <dt data-i18n="common.property"></dt>
+          <dd><span id="doc-property" data-i18n="common.northParkApartments"></span></dd>
+        </div>
+        <div>
+          <dt data-i18n="common.address"></dt>
+          <dd><span id="doc-address" data-i18n="common.7ParkovayaStBuilding2"></span></dd>
+        </div>
+        <div>
+          <dt data-i18n="common.client"></dt>
+          <dd><span id="doc-client" data-i18n="screen.s9_2.irinaBelova"></span></dd>
+        </div>
+        <div>
+          <dt data-i18n="screen.s9_2.agencyRepresentative"></dt>
+          <dd data-i18n="common.annaLebedeva"></dd>
+        </div>
+      </dl>
+      <p id="doc-purpose" data-i18n="screen.s9_2.viewingOfATwoRoomApartmentWithA"></p>
+      <p data-i18n="screen.s9_2.clientSignature"></p>
+      <p data-i18n="screen.s9_2.representativeSignature"></p>
+      <div class="button-row">
+        <a class="button" href="../../crm/09-documents/09.01-document-create.html" data-i18n="screen.s9_2.chooseSettings"></a>
+        <a class="button" href="../../crm/09-documents/09-documents.html" data-i18n="screen.s9_1.backToDocuments"></a>
+      </div>
+    </section>
+  </main>
+  <script>
+i18n.render(document);
+    const query = new URLSearchParams(location.search);
+    const templates = new Map([
+      ["viewing", [i18n.t("screen.s9.viewingReport"), i18n.t("screen.s9_2.propertyViewing")]],
+      ["advance", [i18n.t("screen.s9_1.depositAgreement"), i18n.t("screen.s9_2.propertyDetailsForADepositAgreement")]],
+      ["exclusive", [i18n.t("screen.s9_1.exclusiveAgencyAgreement"), i18n.t("screen.s9_2.propertyDetailsForAnAgencyAgreement")]],
+      ["rent", [i18n.t("screen.s9.residentialLease"), i18n.t("screen.s9_2.unitDetailsForAResidentialLease")]]
+    ]);
+    if (templates.has(query.get("template"))) {
+      const [kind, purpose] = templates.get(query.get("template"));
+      document.querySelector("#doc-kind").textContent = kind;
+      document.querySelector("#doc-purpose").textContent = purpose;
+    }
+    if (query.get("deal") === "beacon") {
+      document.querySelector("#doc-property").textContent = i18n.t("common.mayakQuarter");
+      document.querySelector("#doc-address").textContent = i18n.t("catalog.18MayachnayaSt");
+      document.querySelector("#doc-client").textContent = i18n.t("screen.s9_2.olegVoronov");
+    }
+    const date = query.get("date");
+    if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      const time = Date.parse(date + "T12:00:00Z");
+      if (Number.isFinite(time)) {
+        document.querySelector("#doc-date").textContent = new Intl.DateTimeFormat(i18n.localeTag, {dateStyle: "long", timeZone: "UTC"}).format(time);
+      }
+    }
+  </script>
+</body>
+</html>

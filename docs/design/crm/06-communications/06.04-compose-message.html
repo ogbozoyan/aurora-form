@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s6_4.heading"></title>
+  <script defer src="../../crm-workflows.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/06.04">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s6_4.heading"></h1>
+      <p data-i18n="screen.s6_4.outgoingMessageForDealDl2047"></p>
+      <a href="../../crm/06-communications/06-communications.html" class="button" data-i18n="screen.s6_1.contactHistory"></a>
+    </header>
+    <section class="screen-panel">
+    <h2 data-i18n="screen.s6_4.messageToClient"></h2>
+    <form class="crm-form" method="get" action="../../crm/06-communications/06.01-conversation.html" >
+    <div class="form-grid">
+    <label><span data-i18n="screen.s6_4.recipient"></span><select name="recipient"><option data-i18n-value="common.elenaVlasova" data-i18n="common.elenaVlasova"></option></select></label>
+    <label><span data-i18n="common.channel"></span><select name="channel"><option value="Telegram" data-i18n="common.telegram"></option></select></label>
+    <label><span data-i18n="screen.s6_4.message"></span><textarea rows="4" name="message" required maxlength="500" data-i18n="screen.s6_4.helloConfirmingOurViewingOnDecember8At"></textarea></label>
+    </div>
+    <button class="button primary" type="submit" data-i18n="screen.s6_4.addToLocalConversation"></button>
+    </form>
+    </section>
+  </main>
+</body>
+</html>

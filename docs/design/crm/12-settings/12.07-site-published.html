@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s12_7.heading"></title>
+  <script defer src="../../workspaces.js"></script>
+  <script defer src="../../site-editor.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/12.07">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s12_7.heading"></h1>
+      <p class="lead" data-company></p>
+    </header>
+    <section class="screen-panel" id="unavailable" hidden>
+      <h2 data-i18n="screen.s12_5.websiteModuleDisabled"></h2>
+      <p data-i18n="screen.s12_5.thePlatformOperatorCanEnableThisModuleFor"></p>
+    </section>
+    <section class="screen-panel" id="unpublished" hidden>
+      <h2 data-i18n="screen.s12_7.awaitingPublication"></h2>
+      <p data-i18n="screen.s12_7.reviewTheDraftAndConfirmPublication"></p>
+      <a class="button" id="review" href="../../crm/12-settings/12.06-site-preview.html" data-i18n="screen.s12_5.previewDraft"></a>
+    </section>
+    <section class="screen-panel" id="published" hidden>
+      <div class="section-head"><h2 data-title></h2><span class="status" data-status="published" data-i18n="guide.published"></span></div>
+      <dl class="facts">
+        <div><dt data-i18n="screen.s12_7.platformAddress"></dt><dd data-address></dd></div>
+        <div><dt data-i18n="common.template"></dt><dd data-template></dd></div>
+        <div><dt data-i18n="screen.s12_7.propertiesInThisPublication"></dt><dd id="lot-count"></dd></div>
+        <div><dt data-i18n="screen.s12_5.publicEmail"></dt><dd data-contact></dd></div>
+      </dl>
+      <div class="button-row">
+        <a class="button primary" id="visit" href="../../site/01-agency-site/01-agency-site.html" data-i18n="screen.s12_7.openAgencyWebsite"></a>
+        <a class="button" id="inquiries" href="../../crm/04-clients/04.05-site-inquiry.html" data-i18n="screen.s4.websiteInquiries"></a>
+        <a class="button" id="edit" href="../../crm/12-settings/12.05-site-settings.html" data-i18n="screen.s12_7.editSettings"></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

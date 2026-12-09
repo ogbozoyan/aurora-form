@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s16_5.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="platform/02.05">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1 data-i18n="screen.s16_5.heading"></h1></header>
+    <section class="screen-panel">
+      <span class="status" data-status="review" data-i18n="screen.s16_5.http409VersionChanged"></span>
+      <h2 data-i18n="screen.s16_5.anotherAdministratorUpdatedThisSetting"></h2>
+      <p data-i18n="screen.s16_5.aNewerVersionAppearedWhileTheFormWas"></p>
+      <dl class="facts"><div><dt data-i18n="screen.s16_5.whenTheFormOpened"></dt><dd id="previous"></dd></div><div><dt data-i18n="screen.s16_5.now"></dt><dd id="current"></dd></div></dl>
+      <a class="button primary" data-versions href="../../platform/02-backoffice/02.04-core.html" data-i18n="screen.s16_5.openCurrentVersion"></a>
+    </section>
+  </main>
+<script>
+i18n.render(document);
+const query = new URLSearchParams(location.search);
+const values = (query.get("versions") || "20,50,30").split(",").map(Number);
+const versions = values.length >= 3 && values.every(value => Number.isSafeInteger(value) && value > 0) ? values : [20, 50, 30];
+function versionLink(page, list = versions) {
+  return i18n.link(page + "?versions=" + encodeURIComponent(list.join(",")));
+}
+for (const link of document.querySelectorAll("[data-versions]")) {
+  link.href = versionLink(link.getAttribute("href"));
+}
+document.querySelector("#previous").textContent = (i18n.t("screen.s7_3.version") + " ") + (versions.length - 1) + " · " + versions.at(-2) + (" " + i18n.t("screen.s16_5.records"));
+document.querySelector("#current").textContent = (i18n.t("screen.s7_3.version") + " ") + versions.length + " · " + versions.at(-1) + (" " + i18n.t("screen.s16_5.records"));
+</script>
+</body>
+</html>

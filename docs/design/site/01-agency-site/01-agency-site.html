@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s17.heading"></title>
+  <script defer src="../../site-editor.js"></script>
+  <script defer src="../../public-site.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="site/01" data-audience="visitor">
+  <main class="canvas page-enter" id="main">
+    <header class="mast site-intro" data-site-content hidden>
+      <h1 id="site-title"></h1>
+      <label class="select-label" id="room-filter"><span data-i18n="common.rooms"></span>
+        <span class="select-chevron"><select id="rooms">
+          <option value="" data-i18n="screen.s17.anyNumber"></option>
+        </select></span>
+      </label>
+      <p id="site-description"></p>
+    </header>
+    <section class="section" id="landing-intro" data-site-content hidden>
+      <div class="screen-grid">
+        <div class="screen-panel">
+          <h2 data-i18n="screen.s12_6.whatKindOfPropertyAreYouLookingFor"></h2>
+          <p data-i18n="screen.s12_6.tellUsWhichAreasAndApartmentsInterestYou"></p>
+          <a class="button primary" href="../../site/01-agency-site/01.02-inquiry.html?about=agency" data-i18n="screen.s17.discussAPurchase"></a>
+        </div>
+        <div class="screen-panel">
+          <h2 data-i18n="screen.s12_6.agencyContactDetails"></h2>
+          <p data-agency-name></p><p data-agency-contact></p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="properties" data-site-content hidden>
+      <h2 id="catalogue-heading" data-i18n="site.apartmentCatalog"></h2>
+      <div class="screen-grid" id="property-cards"></div>
+      <div class="screen-panel" id="catalogue-empty" hidden>
+        <h3 data-i18n="screen.s17.noListingsYet"></h3><p data-i18n="screen.s17.sendAnInquiryAndTheAgencyWillFind"></p>
+        <a class="button" href="../../site/01-agency-site/01.02-inquiry.html?about=agency" data-i18n="screen.s17.sendInquiry"></a>
+      </div>
+      <p class="section-note" id="filter-empty" hidden data-i18n="screen.s17.noApartmentsWithThisNumberOfRoomsYet"></p>
+      <template id="property-card">
+        <article class="property-card">
+          <div class="card-photo"><template data-photo></template></div>
+          <div class="card-copy">
+            <h3 data-lot-name></h3>
+            <p data-lot-type></p>
+            <p class="lead" data-lot-address></p>
+            <strong class="amount number" data-lot-price></strong>
+            <a href="../../site/01-agency-site/01.01-property.html" class="button" data-i18n="screen.s17.viewApartment"></a>
+          </div>
+        </article>
+      </template>
+    </section>
+    <section class="section screen-panel" id="catalogue-contact" data-site-content hidden>
+      <h2 data-i18n="screen.s12_6.contactTheAgency"></h2><p data-agency-contact></p>
+      <div><a class="button" href="../../site/01-agency-site/01.02-inquiry.html?about=agency" data-i18n="screen.s17.askAQuestion"></a></div>
+    </section>
+  </main>
+</body>
+</html>

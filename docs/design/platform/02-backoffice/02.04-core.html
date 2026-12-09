@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s16_4.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="platform/02.04">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1 data-i18n="screen.s16_4.heading"></h1></header>
+    <section class="screen-panel">
+      <div class="section-head"><h2 data-i18n="screen.s16_4.defaultPageSize"></h2><span class="status" id="revision" data-i18n="screen.s16_4.version3"></span></div>
+      <p data-i18n="screen.s16_4.numberOfRecordsPerListPageEnterA"></p>
+      <form data-i18n-data-online-action="screen.s16_4.platformSettingWasNotSaved" id="settings"><div class="form-grid"><label><span data-i18n="screen.s16_4.recordsPerPage"></span> <input type="number" name="pageSize" min="1" step="1" required value="30"></label></div>
+      <button class="button primary" type="submit" data-i18n="screen.s16_4.saveValue"></button></form>
+    </section>
+    <section class="screen-panel">
+      <h2 data-i18n="screen.s16_4.changeControl"></h2><div class="button-row"><a class="button" data-versions href="../../platform/02-backoffice/02.06-history.html" data-i18n="screen.s16.versionHistory"></a><a class="button" data-versions href="../../platform/02-backoffice/02.05-conflict.html" data-i18n="screen.s16_4.versionConflictExample"></a></div>
+    </section>
+  </main>
+<script>
+i18n.render(document);
+const query = new URLSearchParams(location.search);
+const values = (query.get("versions") || "20,50,30").split(",").map(Number);
+const versions = values.length >= 3 && values.every(value => Number.isSafeInteger(value) && value > 0) ? values : [20, 50, 30];
+function versionLink(page, list = versions) {
+  return i18n.link(page + "?versions=" + encodeURIComponent(list.join(",")));
+}
+for (const link of document.querySelectorAll("[data-versions]")) {
+  link.href = versionLink(link.getAttribute("href"));
+}
+const form = document.querySelector("#settings");
+form.elements.pageSize.value = versions.at(-1);
+document.querySelector("#revision").textContent = (i18n.t("screen.s7_3.version") + " ") + versions.length;
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const value = Number(form.elements.pageSize.value);
+  if (Number.isSafeInteger(value) && value > 0) location.href = versionLink("../../platform/02-backoffice/02.04-core.html", [...versions, value]);
+});
+</script>
+</body>
+</html>

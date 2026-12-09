@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s17_4.heading"></title>
+  <script defer src="../../site-editor.js"></script>
+  <script defer src="../../public-site.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="site/01.04" data-audience="visitor">
+  <main class="canvas page-enter" id="main">
+    <header class="mast"><h1 data-i18n="screen.s17_4.heading"></h1></header>
+    <section class="hero" data-site-content hidden><p class="overline" data-agency-name></p><h2 id="selection-name" data-i18n="common.apartmentsNearThePark"></h2><p data-i18n="screen.s17_4.rateTheApartmentsAndNoteAnyQuestionsFor"></p></section>
+    <section class="section" data-site-content hidden><h2 data-i18n="screen.s17_4.shortlistedApartments"></h2><p data-i18n="screen.s17_4.feedbackIsSavedInThisTabForThe"></p>
+    <p id="empty-selection" hidden data-i18n="screen.s17_4.thisShortlistHasNoAvailableListings"></p>
+    <div class="screen-grid" id="selection-cards"></div>
+    <template id="selection-card">
+      <article class="screen-panel">
+        <div class="card-photo"><template data-photo></template></div>
+        <h3 data-lot-name></h3><p data-lot-type></p><strong class="amount number" data-lot-price></strong>
+        <div><a class="button" href="../../site/01-agency-site/01.01-property.html" data-i18n="screen.s17_4.apartmentDetails"></a></div>
+        <form class="feedback">
+          <fieldset><legend data-i18n="screen.s17_4.whatDoYouThinkOfThisApartment"></legend>
+            <label><input type="radio" required name="reaction" value="yes"> <span data-i18n="screen.s17_4.interested"></span></label>
+            <label><input type="radio" name="reaction" value="no"> <span data-i18n="screen.s17_4.notInterested"></span></label>
+          </fieldset>
+          <label><span data-i18n="screen.s17_4.apartmentComment"></span> <textarea name="comment" rows="2" maxlength="300" data-i18n-placeholder="screen.s17_4.questionsForTheAgent"></textarea></label>
+          <div><button class="button" type="submit" data-i18n="screen.s17_4.saveDemoFeedback"></button></div>
+          <output aria-live="polite"></output>
+        </form>
+      </article>
+    </template>
+    </section>
+  </main>
+</body>
+</html>

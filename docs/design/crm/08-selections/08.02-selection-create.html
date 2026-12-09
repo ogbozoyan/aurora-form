@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s8_2.heading"></title>
+  <script defer src="../../crm-workflows.js"></script>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/08.02">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s8_2.heading"></h1>
+      <p data-i18n="screen.s8_2.theClientWillSeePricesPhotosAndDetails"></p>
+      <a href="../../crm/08-selections/08-selections.html" class="button" data-i18n="screen.s8_2.backToShortlists"></a>
+    </header>
+    <section class="screen-panel">
+    <h2 data-i18n="screen.s8_2.title"></h2>
+    <form class="crm-form" method="get" action="../../crm/08-selections/08.01-selection-card.html" id="selection-form">
+    <input type="hidden" name="created" value="yes">
+    <div class="form-grid">
+    <label><span data-i18n="screen.s8_2.shortlistName"></span><input type="text" name="selection" data-i18n-value="common.apartmentsNearThePark" required maxlength="80"></label>
+    <label><span data-i18n="common.client"></span><input type="text" name="client" data-i18n-value="common.elenaVlasova" required maxlength="70"></label>
+    <fieldset class="crm-choices"><legend data-i18n="screen.s2.title"></legend><label><input type="checkbox" name="lot" value="AF-1042" checked><span data-i18n="screen.s3_2.northParkApartments18400000"></span></label><label><input type="checkbox" name="lot" value="AF-1031" checked><span data-i18n="screen.s8_2.mayakQuarter12600000"></span></label></fieldset>
+    </div>
+    <button class="button primary" type="submit" data-i18n="screen.s8_2.createShortlist"></button>
+    </form>
+    </section>
+  </main>
+</body>
+</html>

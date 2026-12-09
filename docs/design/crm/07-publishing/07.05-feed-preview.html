@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17243d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="common.auroraPrototypes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/app-192.png">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../screens.css">
+  <script src="../../ru.js"></script>
+  <script src="../../en.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="../../routes.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <title data-i18n="screen.s7_5.heading"></title>
+  <script defer src="../../pwa.js"></script>
+</head>
+<body data-screen="crm/07.05">
+  <main class="canvas page-enter" id="main">
+    <header class="mast">
+      <h1 data-i18n="screen.s7_5.heading"></h1>
+      <p class="lead" data-i18n="screen.s7_4.quietGardenApartmentsAf1026Cian"></p>
+    </header>
+    <section class="section surface screen-panel">
+      <h2 data-i18n="screen.s7_5.xmlFragment"></h2>
+      <p data-i18n="screen.s7_5.theSelectedPropertySIdTransactionTypeArea"></p>
+      <div class="table-wrap" role="region" data-i18n-aria-label="screen.s7_5.listingXml" tabindex="0">
+        <pre><code id="fragment"></code></pre>
+      </div>
+      <div class="button-row">
+        <a id="download" class="button primary" download="AF-1026-preview.xml" data-i18n="screen.s7_5.downloadXmlFragment"></a>
+        <a class="button" href="../../crm/07-publishing/07.04-channel-settings.html" data-i18n="screen.s7_5.backToFeedProfile"></a>
+      </div>
+    </section>
+  </main>
+  <script>
+i18n.render(document);
+    const query = new URLSearchParams(location.search);
+    const plans = new Set(["premium", "top", "standard"]);
+    const plan = plans.has(query.get("plan")) ? query.get("plan") : "premium";
+    function amount(key, fallback, max) {
+      const val = Number(query.get(key));
+      return Number.isSafeInteger(val) && val >= 1 && val <= max ? val : fallback;
+    }
+    const bid = amount("bid", 120, 100000);
+    const limit = Math.max(bid, amount("limit", 2400, 1000000));
+    const xml = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      "<feed>",
+      "  <feed_version>2</feed_version>",
+      "  <object>",
+      "    <ExternalId>AF-1026</ExternalId>",
+      "    <Category>flatSale</Category>",
+      ("    <Address>" + i18n.t("catalog.6SadovyLane") + "</Address>"),
+      "    <TotalArea>54</TotalArea>",
+      "    <BargainTerms><Price>15950000</Price><Currency>RUB</Currency></BargainTerms>"
+    ];
+    if (plan !== "standard") {
+      xml.push("    <Promotion>", "      <Type>" + plan + "</Type>",
+        "      <Auction><Bid>" + bid + "</Bid></Auction>",
+        "      <AuctionPerClick><DailyLimit>" + limit + "</DailyLimit></AuctionPerClick>",
+        "    </Promotion>");
+    }
+    xml.push("  </object>", "</feed>");
+    const fragment = xml.join("\n");
+    document.querySelector("#fragment").textContent = fragment;
+    document.querySelector("#download").href = "data:application/xml;charset=utf-8," + encodeURIComponent(fragment);
+  </script>
+</body>
+</html>

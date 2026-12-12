@@ -51,7 +51,7 @@ const i18n = (() => {
   }
 
   const fields = new Set();
-  const editable = "input:not([type=hidden]):not([type=password]):not([type=file]),textarea,select";
+  const editable = 'input:not([type=hidden], [type=password], [type=file], [autocomplete~="new-password"], [autocomplete~="current-password"], [data-no-draft]),textarea,select';
   function track(event) {
     if (event.target.matches(editable) && !event.target.matches(".language-switch")) fields.add(event.target);
   }
@@ -91,7 +91,8 @@ const i18n = (() => {
     for (const field of fields) {
       const index = all.indexOf(field);
       if (index < 0) continue;
-      const value = field.tagName === "SELECT" ? field.selectedIndex :
+      const value = field.type === "select-multiple" ? Array.from(field.selectedOptions, option => option.index) :
+        field.tagName === "SELECT" ? field.selectedIndex :
         ["checkbox", "radio"].includes(field.type) ? field.checked : field.value;
       draft.push({index, id: field.id, name: field.name, type: field.type, value});
     }
@@ -113,7 +114,12 @@ const i18n = (() => {
     }
     field.value = language;
     field.addEventListener("change", () => changeLanguage(field.value));
-    parent.append(field);
+    if (parent.matches(".visitor-shell .audience-bar")) {
+      const label = document.createElement("label");
+      label.className = "site-language";
+      label.append(t("language.label"), field);
+      parent.append(label);
+    } else parent.append(field);
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -138,16 +144,23 @@ const i18n = (() => {
     delete rest.auroraLocale;
     history.replaceState(rest, "");
     const all = document.querySelectorAll(editable);
+    const restored = [];
     for (const item of state.draft) {
       const field = item.id ? document.getElementById(item.id) : all[item.index];
-      if (!field || field.name !== item.name || field.type !== item.type) continue;
-      if (field.tagName === "SELECT") field.selectedIndex = item.value;
+      if (!field?.matches(editable) || field.name !== item.name || field.type !== item.type) continue;
+      if (field.type === "select-multiple" && Array.isArray(item.value)) {
+        for (const option of field.options) option.selected = item.value.includes(option.index);
+      } else if (field.tagName === "SELECT") field.selectedIndex = item.value;
       else if (["checkbox", "radio"].includes(field.type)) field.checked = item.value;
       else field.value = item.value;
-      field.dispatchEvent(new Event(field.tagName === "SELECT" || typeof item.value === "boolean" ? "change" : "input", {bubbles: true}));
+      restored.push(field);
+    }
+    for (const field of restored) {
+      const change = field.tagName === "SELECT" || ["checkbox", "radio"].includes(field.type);
+      field.dispatchEvent(new Event(change ? "change" : "input", {bubbles: true}));
     }
     requestAnimationFrame(() => scrollTo(state.x, state.y));
   });
 
-  return {t, render, choice, money, link, language, localeTag: language === "en" ? "en-US" : "ru-RU"};
+  return {t, render, choice, money, link, mount, language, localeTag: language === "en" ? "en-US" : "ru-RU"};
 })();

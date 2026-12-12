@@ -38,30 +38,6 @@
         ],
         "createdAt": "2026-12-08T07:58:08.578Z",
         "reason": "Ревью «Картотеки»: у первой ячейки линия замыкает общий контур строки реестра, у характеристик квартиры тонкая линия разделяет соседние числовые значения."
-      },
-      {
-        "rule": "overused-font",
-        "value": "roboto",
-        "files": [
-          "docs/design/crm/02-objects/02.16-object-preview.html",
-          "docs/design/crm/03-deals/03.01-deal-card.html",
-          "docs/design/crm/03-deals/03.03-deal-stage.html",
-          "docs/design/crm/04-clients/04-clients.html",
-          "docs/design/index.html",
-          "docs/design/tokens.css"
-        ],
-        "createdAt": "2026-12-08T14:11:56.486Z",
-        "reason": "Агент: Roboto с шириной 95% выбран для русской локали после сравнения пяти открытых гарнитур с Trip Geom по референсу Trip.com. Отмеченные страницы получают его из общего токена."
-      },
-      {
-        "rule": "overused-font",
-        "value": "roboto",
-        "files": [
-          "docs/design/crm/01-overview/01.03-period.html",
-          "docs/design/crm/01-overview/01.04-new-workspace.html"
-        ],
-        "createdAt": "2026-12-08T14:14:53.394Z",
-        "reason": "Агент: оба экрана CRM используют общий токен русской локали. Roboto с шириной 95% выбран после сравнения открытых гарнитур с Trip Geom по референсу Trip.com."
       }
     ]
   }

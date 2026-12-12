@@ -3,6 +3,7 @@ importScripts("./precache.js", "./routes.js");
 const scopePrefix = "aurora-form-design:" + encodeURIComponent(self.registration.scope) + ":";
 const cacheName = scopePrefix + precache.version;
 const base = new URL("./", self.location.href);
+const localPreview = ["localhost", "127.0.0.1", "[::1]"].includes(base.hostname);
 const resources = new Map(
   Object.entries(precache.files).map(([path, integrity]) => [new URL(path, base).href, integrity])
 );
@@ -48,6 +49,7 @@ async function installVersion() {
     if (!existed) await caches.delete(cacheName);
     throw failed.reason;
   }
+  if (localPreview) await self.skipWaiting();
 }
 
 self.addEventListener("install", event => {
@@ -86,6 +88,12 @@ self.addEventListener("fetch", event => {
   if (!integrity) return;
 
   event.respondWith((async () => {
+    if (localPreview) {
+      try {
+        const live = await fetch(url.href, {cache: "no-store", credentials: "omit", redirect: "error"});
+        if (live.status < 500) return live;
+      } catch {}
+    }
     const cached = await caches.match(url.href, {cacheName});
     return cached || fetchStatic(url.href, integrity);
   })());

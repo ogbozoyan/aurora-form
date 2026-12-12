@@ -300,7 +300,7 @@ function setupEditComparison(form, preview) {
     caption.id = "caption-" + field.name;
     field.setAttribute("aria-labelledby", caption.id);
     const note = document.createElement("small");
-    note.className = "field-change";
+    note.className = "field-change visually-hidden";
     note.id = "change-" + field.name;
     note.hidden = true;
     field.setAttribute("aria-describedby", note.id);

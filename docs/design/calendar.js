@@ -425,7 +425,7 @@
         <input id="calendar-${name}" name="${name}" role="combobox" aria-expanded="false" aria-autocomplete="list"
           aria-controls="${name}-options" autocomplete="off" maxlength="5" inputmode="numeric" required>
       </div>
-      <div class="calendar-options" id="${name}-options" role="listbox" data-i18n-aria-label="${label}" hidden></div>
+      <div class="calendar-options combobox-options" id="${name}-options" role="listbox" data-i18n-aria-label="${label}" hidden></div>
     </div>`;
   }
   const editorForm = `
@@ -453,7 +453,7 @@
           <label for="calendar-place" data-i18n="calendar.meetingPlace"></label>
           <input name="place" id="calendar-place" maxlength="160" autocomplete="off" data-i18n-placeholder="calendar.placeHint"
             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="place-options">
-          <div class="calendar-options" id="place-options" role="listbox" data-i18n-aria-label="calendar.meetingPlace" hidden></div>
+          <div class="calendar-options combobox-options property-options" id="place-options" role="listbox" data-i18n-aria-label="calendar.meetingPlace" hidden></div>
           <small class="section-note" id="place-source" hidden></small>
         </div>
         <label class="calendar-field-wide" data-event-field="videoUrl" hidden><span data-i18n="calendar.videoUrl"></span><input name="videoUrl" type="url" autocapitalize="off" spellcheck="false"></label>
@@ -893,83 +893,14 @@
   }
 
   function comboBox(input, getOptions, choose) {
-    const list = document.getElementById(input.getAttribute("aria-controls"));
-    let cursor = -1;
-    let options = [];
-    let request;
-    function close() {
-      request?.abort();
-      list.hidden = true;
-      input.setAttribute("aria-expanded", "false");
-      input.removeAttribute("aria-activedescendant");
-      cursor = -1;
-    }
-    function highlight(index) {
-      list.children[cursor]?.removeAttribute("aria-selected");
-      cursor = index;
-      const row = list.children[index];
-      if (!row) return;
-      row.setAttribute("aria-selected", "true");
-      input.setAttribute("aria-activedescendant", row.id);
-      list.scrollTop = row.offsetTop - (list.clientHeight - row.offsetHeight) / 2;
-    }
-    async function show() {
-      close();
-      request = new AbortController();
-      const {signal} = request;
-      const matches = await getOptions(input.value.trim(), signal);
-      if (signal.aborted || !matches.length) return;
-      options = matches;
-      const rows = options.map(({title, detail}, index) => {
-        const row = document.createElement("div");
-        row.setAttribute("role", "option");
-        row.id = list.id + "-" + index;
-        row.textContent = title;
-        if (detail) {
-          const note = document.createElement("small");
-          note.textContent = detail;
-          row.append(note);
-        }
-        return row;
-      });
-      list.replaceChildren(...rows);
-      list.hidden = false;
-      input.setAttribute("aria-expanded", "true");
-      const current = options.findIndex(option => option.current);
-      if (current >= 0) highlight(current);
-      else list.scrollTop = 0;
-      const bounds = list.getBoundingClientRect();
-      const bottom = editor ? editor.getBoundingClientRect().bottom - form.querySelector("footer").offsetHeight : window.innerHeight;
-      if (bounds.bottom > bottom) (editor || window).scrollBy(0, bounds.bottom - bottom + 8);
-    }
-    function select(index) {
-      close();
-      choose(options[index]);
+    bindCombobox(input, getOptions, option => {
+      choose(option);
       clearError();
       updateDraft();
-    }
-    input.addEventListener("click", () => list.hidden ? show() : close());
-    input.addEventListener("input", show);
-    input.addEventListener("blur", close);
-    input.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !list.hidden) {
-        event.preventDefault();
-        event.stopPropagation();
-        close();
-      } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-        event.preventDefault();
-        if (list.hidden) show();
-        else highlight(Math.max(0, Math.min(options.length - 1, cursor + (event.key === "ArrowDown" ? 1 : -1))));
-      } else if (event.key === "Enter" && !list.hidden) {
-        event.preventDefault();
-        if (cursor === -1) close();
-        else select(cursor);
-      }
-    });
-    list.addEventListener("mousedown", event => event.preventDefault());
-    list.addEventListener("click", event => {
-      const row = event.target.closest("[role=option]");
-      if (row) select([...list.children].indexOf(row));
+    }, list => {
+      const bottom = editor ? editor.getBoundingClientRect().bottom - form.querySelector("footer").offsetHeight : window.innerHeight;
+      const overflow = list.getBoundingClientRect().bottom - bottom;
+      if (overflow > 0) (editor || window).scrollBy(0, overflow + 8);
     });
   }
   function validTime(value) {

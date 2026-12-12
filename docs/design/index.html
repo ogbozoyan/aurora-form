@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="screens.css">
+  <link rel="stylesheet" href="component-gallery.css">
   <script src="ru.js"></script>
   <script src="en.js"></script>
   <script src="i18n.js"></script>
@@ -21,6 +22,8 @@
   <script defer src="navigation.js"></script>
   <title data-i18n="guide.designSystemAuroraForm"></title>
   <script defer src="guide.js"></script>
+  <script defer src="combobox.js"></script>
+  <script defer src="component-gallery.js"></script>
   <script defer src="pwa.js"></script>
 </head>
 <body class="guide">
@@ -29,8 +32,17 @@
     <aside class="rail">
       <a class="wordmark" href="#main"><span data-i18n="guide.aurora"></span> <small data-i18n="guide.form"></small></a>
       <details id="guide-menu" open>
-        <summary data-i18n="guide.guideSections"></summary>
+        <summary data-i18n="guide.sections"></summary>
         <nav data-i18n-aria-label="guide.guideSections">
+          <span class="gallery-nav-label" data-i18n="gallery.library"></span>
+          <a href="#overlays" data-i18n="gallery.label.dialogsAndPanels"></a>
+          <a href="#actions" data-i18n="gallery.label.buttonsAndBadges"></a>
+          <a href="#forms" data-i18n="gallery.label.inputsAndForms"></a>
+          <a href="#navigation" data-i18n="gallery.label.navigation"></a>
+          <a href="#collections" data-i18n="gallery.label.tablesAndCards"></a>
+          <a href="#feedback" data-i18n="gallery.label.feedback"></a>
+          <a href="#product-components" data-i18n="gallery.label.productComponents"></a>
+          <span class="gallery-nav-label" data-i18n="gallery.reference"></span>
           <a href="#foundations" data-i18n="guide.colorPalette"></a>
           <a href="#typography" data-i18n="guide.typography"></a>
           <a href="#spacing" data-i18n="guide.sizingAndSpacing"></a>
@@ -49,19 +61,1873 @@
       <header class="guide-cover">
         <div class="cover-copy">
           <h1 data-i18n="guide.auroraFormDesignSystem"></h1>
-          <p class="lead" data-i18n="guide.theCardIndexDesignBringsBackofficeCrmAnd"></p>
-          <nav class="button-row" data-i18n-aria-label="guide.browseByProduct">
-            <a class="button primary" href="screens.html" data-i18n="prototype.openPrototype"></a>
-            <a class="button" href="screens.html?area=crm" data-i18n="guide.crmPrototypes"></a>
-            <a class="button" href="screens.html?area=platform" data-i18n="common.platformPrototypes"></a>
-            <a class="button" href="screens.html?area=site" data-i18n="guide.websitePrototypes"></a>
-          </nav>
+          <p class="lead" data-i18n="gallery.intro"></p>
+          <label class="gallery-search" for="gallery-search">
+            <span data-i18n="gallery.search"></span>
+            <input type="search" id="gallery-search" data-i18n-placeholder="gallery.searchHint">
+          </label>
+          <a href="screens.html" data-i18n="guide.allScreensAndScenarios"></a>
         </div>
         <a class="cover-example" href="site/01-agency-site/01.01-property.html">
           <img src="assets/af-1042-living.jpg" data-i18n-alt="guide.livingRoomOfTheSampleApartment" width="1750" height="1168">
           <span><small data-i18n="guide.171ApartmentDetails"></small><strong data-i18n="common.northParkApartments"></strong><b data-i18n="common.18400000"></b></span>
         </a>
       </header>
+
+      <div id="gallery">
+        <p id="gallery-matches" class="section-note" role="status"></p>
+        <div id="gallery-empty" hidden>
+          <strong data-i18n="gallery.empty"></strong>
+          <button type="button" class="button" id="gallery-reset" data-i18n="guide.reset"></button>
+        </div>
+        <section class="sample-group" id="overlays" aria-labelledby="overlays-title">
+          <header>
+            <h2 id="overlays-title" data-i18n="gallery.group.overlays"></h2>
+            <span class="sample-total">14</span>
+          </header>
+          <div class="sample-grid">
+            <article class="specimen" id="sample-drawer">
+              <h3 data-i18n="gallery.item.drawer"></h3>
+              <div class="sample-stage">
+                <div class="sample-window side">
+                  <div>
+                    <strong data-i18n="common.northParkApartments"></strong>
+                    <small class="identifier" data-i18n="guide.af1042"></small>
+                  </div>
+                </div>
+                <button type="button" class="button" data-dialog="dialog-drawer" data-i18n="gallery.label.openRecord"></button>
+              </div>
+              <a href="crm/02-objects/02.01-object-card.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-sheet">
+              <h3 data-i18n="gallery.item.sheet"></h3>
+              <div class="sample-stage">
+                <div class="sample-window bottom">
+                  <div>
+                    <strong data-i18n="gallery.label.viewing"></strong>
+                    <small data-i18n="gallery.label.today1400"></small>
+                  </div>
+                </div>
+                <button type="button" class="button" data-dialog="dialog-sheet" data-i18n="gallery.label.openSheet"></button>
+              </div>
+              <a href="crm/02-objects/02.01-object-card.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-editor">
+              <h3 data-i18n="gallery.item.editor"></h3>
+              <div class="sample-stage">
+                <div class="sample-window full">
+                  <div>
+                    <strong data-i18n="catalog.edit"></strong>
+                    <small class="identifier" data-i18n="guide.af1042"></small>
+                  </div>
+                </div>
+                <button type="button" class="button" data-dialog="dialog-editor" data-i18n="catalog.expand"></button>
+              </div>
+              <a href="crm/02-objects/02.03-object-edit.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-viewDialog">
+              <h3 data-i18n="gallery.item.viewDialog"></h3>
+              <div class="sample-stage">
+                <div class="sample-window">
+                  <div>
+                    <strong data-i18n="gallery.label.viewing"></strong>
+                    <small class="identifier" data-i18n="guide.af1042"></small>
+                  </div>
+                </div>
+                <button type="button" class="button" data-dialog="dialog-view" data-i18n="gallery.label.viewingDetails"></button>
+              </div>
+              <a href="crm/05-calendar/05.01-viewing-card.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-formDialog">
+              <h3 data-i18n="gallery.item.formDialog"></h3>
+              <div class="sample-stage">
+                <div class="sample-window">
+                  <div>
+                    <strong data-i18n="gallery.label.invite"></strong>
+                    <small data-i18n="common.email"></small>
+                  </div>
+                </div>
+                <button type="button" class="button" data-dialog="dialog-form" data-i18n="gallery.label.invite"></button>
+              </div>
+              <a href="crm/12-settings/12.02-invitation.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-confirm">
+              <h3 data-i18n="gallery.item.confirm"></h3>
+              <div class="sample-stage">
+                <div class="sample-window">
+                  <div>
+                    <strong data-i18n="gallery.label.confirmTheViewingQuestion"></strong>
+                    <small data-i18n="gallery.label.today1400"></small>
+                  </div>
+                </div>
+                <button type="button" class="button" data-dialog="dialog-confirm" data-i18n="gallery.label.viewing"></button>
+              </div>
+            </article>
+            <article class="specimen" id="sample-dangerDialog">
+              <h3 data-i18n="gallery.item.dangerDialog"></h3>
+              <div class="sample-stage">
+                <div class="sample-window destructive">
+                  <div>
+                    <strong data-i18n="gallery.label.deleteDraftQuestion"></strong>
+                    <small data-i18n="gallery.label.listingDraft"></small>
+                  </div>
+                </div>
+                <button type="button" class="button danger" data-dialog="dialog-dangerDialog" data-i18n="gallery.label.delete"></button>
+              </div>
+            </article>
+            <article class="specimen" id="sample-unsaved">
+              <h3 data-i18n="gallery.item.unsaved"></h3>
+              <div class="sample-stage">
+                <div class="sample-window">
+                  <div>
+                    <strong data-i18n="gallery.label.discardChangesQuestion"></strong>
+                    <small data-i18n="gallery.label.youHaveUnsavedChanges"></small>
+                  </div>
+                </div>
+                <button type="button" class="button" data-dialog="dialog-unsaved" data-i18n="gallery.label.closeEditor"></button>
+              </div>
+            </article>
+            <article class="specimen" id="sample-popover">
+              <h3 data-i18n="gallery.item.popover"></h3>
+              <div class="sample-stage">
+                <button type="button" class="button" popovertarget="pop-columns" data-i18n="catalog.columns"></button>
+                <div class="sample-pop" popover id="pop-columns">
+                  <div class="sample-stack">
+                    <label class="sample-check">
+                      <input type="checkbox" checked disabled>
+                      <span data-i18n="common.property"></span>
+                    </label>
+                    <label class="sample-check">
+                      <input type="checkbox" checked>
+                      <span data-i18n="common.address"></span>
+                    </label>
+                    <label class="sample-check">
+                      <input type="checkbox" checked>
+                      <span data-i18n="common.price"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <a href="crm/02-objects/02-objects.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-menu">
+              <h3 data-i18n="gallery.item.menu"></h3>
+              <div class="sample-stage">
+                <button type="button" class="button" popovertarget="pop-commands" data-i18n="gallery.label.more"></button>
+                <div class="sample-pop" popover id="pop-commands">
+                  <div class="sample-stack">
+                    <a href="crm/02-objects/02.03-object-edit.html" data-i18n="catalog.edit"></a>
+                    <a href="crm/02-objects/02.04-media.html" data-i18n="catalog.media"></a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-context">
+              <h3 data-i18n="gallery.item.context"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <img loading="lazy" src="assets/af-1042-thumb.webp" alt="" class="sample-thumb">
+                  <strong data-i18n="common.northParkApartments"></strong>
+                </div>
+                <button type="button" class="button" popovertarget="pop-context" data-i18n="gallery.label.recordActions"></button>
+                <div class="sample-pop" popover id="pop-context">
+                  <div class="sample-stack">
+                    <a href="crm/02-objects/02.03-object-edit.html" data-i18n="catalog.edit"></a>
+                    <a href="crm/02-objects/02.04-media.html" data-i18n="catalog.media"></a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-tooltip">
+              <h3 data-i18n="gallery.item.tooltip"></h3>
+              <div class="sample-stage">
+                <div class="sample-tooltip">
+                  <button type="button" class="button" aria-describedby="sample-tip" data-i18n="gallery.label.id"></button>
+                  <span role="tooltip" id="sample-tip" data-i18n="gallery.label.propertyIdentifier"></span>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-toast">
+              <h3 data-i18n="gallery.item.toast"></h3>
+              <div class="sample-stage">
+                <button type="button" class="button" data-archive data-i18n="gallery.label.archive"></button>
+                <div class="sample-snack" hidden>
+                  <span role="status" data-i18n="gallery.label.recordArchived"></span>
+                  <button type="button" class="button" data-undo data-i18n="gallery.label.undo"></button>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-lightbox">
+              <h3 data-i18n="gallery.item.lightbox"></h3>
+              <div class="sample-stage">
+                <img loading="lazy" src="assets/af-1042-living-780.webp" data-i18n-alt="guide.livingRoomOfTheSampleApartment" class="sample-picture">
+                <button type="button" class="button" data-dialog="dialog-photo" data-i18n="gallery.label.viewPhotos"></button>
+              </div>
+              <a href="crm/02-objects/02.04-media.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+          </div>
+        </section>
+        <section class="sample-group" id="actions" aria-labelledby="actions-title">
+          <header>
+            <h2 id="actions-title" data-i18n="gallery.group.actions"></h2>
+            <span class="sample-total">18</span>
+          </header>
+          <div class="sample-grid">
+            <article class="specimen" id="sample-primary">
+              <h3 data-i18n="gallery.item.primary"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <button type="button" class="button primary" data-save data-i18n="gallery.label.save"></button>
+                  <button type="button" class="button primary" disabled data-i18n="gallery.label.save"></button>
+                </div>
+                <a href="#components" data-i18n="gallery.label.buttonStates"></a>
+              </div>
+            </article>
+            <article class="specimen" id="sample-secondary">
+              <h3 data-i18n="gallery.item.secondary"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <button type="button" class="button" data-clear-field data-i18n="guide.reset"></button>
+                  <button type="button" class="button" disabled data-i18n="guide.reset"></button>
+                </div>
+                <label>
+                  <span data-i18n="common.property"></span>
+                  <input class="identifier" type="text" value="AF-1042">
+                </label>
+              </div>
+            </article>
+            <article class="specimen" id="sample-windowButtons">
+              <h3 data-i18n="gallery.item.windowButtons"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <button type="button" class="button sample-icon" data-close-preview data-i18n-aria-label="catalog.close" data-i18n="gallery.label.closeIcon"></button>
+                  <button type="button" class="button sample-icon" data-dialog="dialog-editor" data-i18n-aria-label="catalog.expand" data-i18n="gallery.label.expandIcon"></button>
+                </div>
+                <button type="button" class="button" data-reopen-preview hidden data-i18n="gallery.label.restore"></button>
+              </div>
+            </article>
+            <article class="specimen" id="sample-iconButton">
+              <h3 data-i18n="gallery.item.iconButton"></h3>
+              <div class="sample-stage">
+                <button type="button" class="button sample-icon" data-dialog="dialog-editor" data-i18n-aria-label="catalog.edit" data-i18n="gallery.label.editIcon"></button>
+              </div>
+            </article>
+            <article class="specimen" id="sample-dangerButton">
+              <h3 data-i18n="gallery.item.dangerButton"></h3>
+              <div class="sample-stage">
+                <button type="button" class="button danger sample-danger" data-dialog="dialog-dangerDialog" data-i18n="gallery.label.delete"></button>
+              </div>
+            </article>
+            <article class="specimen" id="sample-textButton">
+              <h3 data-i18n="gallery.item.textButton"></h3>
+              <div class="sample-stage">
+                <button type="button" class="sample-text" data-dialog="dialog-view" data-i18n="gallery.label.viewDetails"></button>
+              </div>
+            </article>
+            <article class="specimen" id="sample-textLink">
+              <h3 data-i18n="gallery.item.textLink"></h3>
+              <div class="sample-stage">
+                <a href="crm/02-objects/02.01-object-card.html" data-i18n="common.northParkApartments"></a>
+              </div>
+            </article>
+            <article class="specimen" id="sample-buttonGroup">
+              <h3 data-i18n="gallery.item.buttonGroup"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <button type="button" class="button primary" data-find-property data-i18n="gallery.label.find"></button>
+                  <button type="button" class="button" data-clear-field data-i18n="guide.reset"></button>
+                </div>
+                <label>
+                  <span data-i18n="common.property"></span>
+                  <input class="identifier" type="text" value="AF-1042">
+                </label>
+              </div>
+            </article>
+            <article class="specimen" id="sample-copy">
+              <h3 data-i18n="gallery.item.copy"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <code>AF-1042</code>
+                  <button type="button" class="button" data-copy data-i18n="gallery.label.copyId"></button>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-split">
+              <h3 data-i18n="gallery.item.split"></h3>
+              <div class="sample-stage">
+                <div class="sample-segment sample-split">
+                  <button type="button" class="button primary" data-dialog="dialog-editor" data-i18n="catalog.edit"></button>
+                  <button type="button" class="button split-toggle" popovertarget="pop-split" data-i18n-aria-label="gallery.label.options"></button>
+                </div>
+                <div class="sample-pop" popover id="pop-split">
+                  <div class="sample-stack">
+                    <a href="crm/02-objects/02.04-media.html" data-i18n="catalog.media"></a>
+                    <a href="crm/02-objects/02.07-price-history.html" data-i18n="screen.s2_7.title"></a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-badge">
+              <h3 data-i18n="gallery.item.badge"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <span class="status" data-status="published" data-i18n="guide.published"></span>
+                  <span class="status" data-status="review" data-i18n="common.inReview"></span>
+                  <span class="status" data-status="error" data-i18n="guide.error"></span>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-tag">
+              <h3 data-i18n="gallery.item.tag"></h3>
+              <div class="sample-stage">
+                <span class="sample-pill" data-i18n="gallery.label.apartment"></span>
+              </div>
+            </article>
+            <article class="specimen" id="sample-choice">
+              <h3 data-i18n="gallery.item.choice"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <button type="button" class="sample-pill" aria-pressed="false" data-i18n="gallery.label.studio"></button>
+                  <button type="button" class="sample-pill" aria-pressed="true" data-i18n="gallery.label.1"></button>
+                  <button type="button" class="sample-pill" aria-pressed="false" data-i18n="gallery.label.2"></button>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-filterChip">
+              <h3 data-i18n="gallery.item.filterChip"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <button type="button" class="sample-pill" data-remove data-i18n="gallery.label.2Rooms"></button>
+                  <button type="button" class="button" hidden data-restore data-i18n="gallery.label.restore"></button>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-valueChip">
+              <h3 data-i18n="gallery.item.valueChip"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <span data-i18n="calendar.participants"></span>
+                  <div class="sample-box">
+                    <div class="sample-row">
+                      <button type="button" class="sample-pill" data-remove data-i18n-aria-label="gallery.removeAnna" data-i18n="gallery.annaTag"></button>
+                      <button type="button" class="button" hidden data-restore data-i18n="gallery.label.restore"></button>
+                      <button type="button" class="sample-pill" data-remove data-i18n-aria-label="gallery.removeElena" data-i18n="gallery.elenaTag"></button>
+                      <button type="button" class="button" hidden data-restore data-i18n="gallery.label.restore"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-counterBadge">
+              <h3 data-i18n="gallery.item.counterBadge"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <a href="crm/01-overview/01.02-notifications.html" data-i18n="screen.s1_2.heading"></a>
+                  <b class="sample-count">3</b>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-segment">
+              <h3 data-i18n="gallery.item.segment"></h3>
+              <div class="sample-stage">
+                <div class="sample-segment">
+                  <button type="button" aria-pressed="true" data-i18n="gallery.label.inPerson"></button>
+                  <button type="button" aria-pressed="false" data-i18n="calendar.remote"></button>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-switch">
+              <h3 data-i18n="gallery.item.switch"></h3>
+              <div class="sample-stage">
+                <label class="sample-check">
+                  <input type="checkbox" role="switch" data-demo-opacity>
+                  <span data-i18n="guide.opaquePanels"></span>
+                </label>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="sample-group" id="forms" aria-labelledby="forms-title">
+          <header>
+            <h2 id="forms-title" data-i18n="gallery.group.forms"></h2>
+            <span class="sample-total">27</span>
+          </header>
+          <div class="sample-grid">
+            <article class="specimen" id="sample-textField">
+              <h3 data-i18n="gallery.item.textField"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="gallery.label.propertyName"></span>
+                  <input type="text" data-i18n-placeholder="common.northParkApartments">
+                </label>
+              </div>
+            </article>
+            <article class="specimen" id="sample-idLookup">
+              <h3 data-i18n="gallery.item.idLookup"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="guide.propertyId"></span>
+                  <input class="identifier" type="search" data-lookup value="AF-1042">
+                </label>
+                <output>
+                  <a href="crm/02-objects/02-objects.html#AF-1042" data-i18n="common.northParkApartments"></a>
+                </output>
+              </div>
+            </article>
+            <article class="specimen" id="sample-listSearch">
+              <h3 data-i18n="gallery.item.listSearch"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="catalog.searchProperties"></span>
+                  <input type="search" data-list-search>
+                </label>
+                <div class="sample-stack">
+                  <a href="crm/02-objects/02.01-object-card.html" data-i18n="common.northParkApartments"></a>
+                  <a href="crm/02-objects/02-objects.html" data-i18n="common.mayakQuarter"></a>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-textarea">
+              <h3 data-i18n="gallery.item.textarea"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="screen.s14_3.comment"></span>
+                  <textarea rows="2"></textarea>
+                </label>
+              </div>
+            </article>
+            <article class="specimen" id="sample-number">
+              <h3 data-i18n="gallery.item.number"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="screen.s2_16.rooms"></span>
+                  <input type="number" value="2" min="0" step="1">
+                </label>
+              </div>
+            </article>
+            <article class="specimen" id="sample-amount">
+              <h3 data-i18n="gallery.item.amount"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="gallery.label.price"></span>
+                  <input type="text" id="sample-price" inputmode="decimal" value="18 400 000" spellcheck="false" aria-errormessage="sample-price-error">
+                </label>
+                <small id="sample-price-error" class="sample-error" data-i18n="gallery.priceFormat" hidden></small>
+              </div>
+            </article>
+            <article class="specimen" id="sample-contactFields">
+              <h3 data-i18n="gallery.item.contactFields"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <label>
+                    <span data-i18n="common.email"></span>
+                    <input type="email" placeholder="name@example.com">
+                  </label>
+                  <label>
+                    <span data-i18n="screen.s3_2.phone"></span>
+                    <input type="tel" placeholder="+7 …">
+                  </label>
+                  <label>
+                    <span data-i18n="workspace.website"></span>
+                    <input type="url" placeholder="https://…">
+                  </label>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-password">
+              <h3 data-i18n="gallery.item.password"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="gallery.label.password"></span>
+                  <input type="password" autocomplete="new-password">
+                </label>
+                <label class="sample-check">
+                  <input type="checkbox" data-show-password data-no-draft>
+                  <span data-i18n="gallery.label.showPassword"></span>
+                </label>
+              </div>
+            </article>
+            <article class="specimen" id="sample-select">
+              <h3 data-i18n="gallery.item.select"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="gallery.label.propertyType"></span>
+                  <select>
+                    <option data-i18n="gallery.label.apartment"></option>
+                    <option data-i18n="screen.s12_5.house"></option>
+                  </select>
+                </label>
+              </div>
+            </article>
+            <article class="specimen" id="sample-combobox">
+              <h3 data-i18n="gallery.item.combobox"></h3>
+              <div class="sample-stage">
+                <label for="sample-property-input" data-i18n="common.property"></label>
+                <div class="sample-combobox">
+                  <div class="select-chevron">
+                    <input id="sample-property-input" type="text" role="combobox" aria-autocomplete="list"
+                      aria-controls="sample-property-options" aria-expanded="false" autocomplete="off" spellcheck="false">
+                  </div>
+                  <div class="combobox-options property-options" id="sample-property-options" role="listbox" data-i18n-aria-label="common.property" hidden></div>
+                </div>
+                <small id="sample-property-empty" role="status" hidden data-i18n="gallery.label.noMatchingProperty"></small>
+              </div>
+            </article>
+            <article class="specimen" id="sample-multiSelect">
+              <h3 data-i18n="gallery.item.multiSelect"></h3>
+              <div class="sample-stage">
+                <label for="sample-people" data-i18n="calendar.participants"></label>
+                <select id="sample-people" multiple size="2">
+                  <option selected data-i18n="gallery.label.anna"></option>
+                  <option data-i18n="gallery.label.elena"></option>
+                </select>
+              </div>
+            </article>
+            <article class="specimen" id="sample-checkboxes">
+              <h3 data-i18n="gallery.item.checkboxes"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <label class="sample-check">
+                    <input type="checkbox" checked>
+                    <span data-i18n="gallery.label.photos"></span>
+                  </label>
+                  <label class="sample-check">
+                    <input type="checkbox">
+                    <span data-i18n="screen.s2_4.floorPlan"></span>
+                  </label>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-mixed">
+              <h3 data-i18n="gallery.item.mixed"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <label class="sample-check">
+                    <input type="checkbox" data-all data-no-draft>
+                    <span data-i18n="gallery.label.selectAll"></span>
+                  </label>
+                  <label class="sample-check">
+                    <input type="checkbox" checked data-child>
+                    <span data-i18n="gallery.label.anna"></span>
+                  </label>
+                  <label class="sample-check">
+                    <input type="checkbox" data-child>
+                    <span data-i18n="gallery.label.elena"></span>
+                  </label>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-radio">
+              <h3 data-i18n="gallery.item.radio"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <label class="sample-check">
+                    <input type="radio" name="sample-deal" checked>
+                    <span data-i18n="gallery.label.forSale"></span>
+                  </label>
+                  <label class="sample-check">
+                    <input type="radio" name="sample-deal">
+                    <span data-i18n="gallery.label.forRent"></span>
+                  </label>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-slider">
+              <h3 data-i18n="gallery.item.slider"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="guide.zoom"></span>
+                  <input type="range" min="100" max="200" value="100" data-zoom aria-valuetext="100%">
+                </label>
+                <output>100%</output>
+              </div>
+            </article>
+            <article class="specimen" id="sample-range">
+              <h3 data-i18n="gallery.item.range"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <div class="sample-range">
+                    <input type="range" min="0" max="50" value="10" data-bound="min" data-i18n-aria-label="gallery.minPrice">
+                    <input type="range" min="0" max="50" value="35" data-bound="max" data-i18n-aria-label="gallery.maxPrice">
+                  </div>
+                  <output data-i18n="gallery.label.1035Million"></output>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-date">
+              <h3 data-i18n="gallery.item.date"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="finance.date"></span>
+                  <input type="date" value="2026-12-10">
+                </label>
+              </div>
+            </article>
+            <article class="specimen" id="sample-time">
+              <h3 data-i18n="gallery.item.time"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="screen.s6.time"></span>
+                  <input type="time" value="14:00">
+                </label>
+              </div>
+            </article>
+            <article class="specimen" id="sample-period">
+              <h3 data-i18n="gallery.item.period"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <label>
+                    <span data-i18n="gallery.label.from"></span>
+                    <input type="date" value="2026-12-10" data-start>
+                  </label>
+                  <label>
+                    <span data-i18n="gallery.label.to"></span>
+                    <input type="date" value="2026-12-17" data-end min="2026-12-10">
+                  </label>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-upload">
+              <h3 data-i18n="gallery.item.upload"></h3>
+              <div class="sample-stage">
+                <label class="sample-drop">
+                  <span data-i18n="gallery.label.chooseOrDropAPhoto"></span>
+                  <input type="file" accept="image/*" data-upload>
+                </label>
+                <output></output>
+              </div>
+            </article>
+            <article class="specimen" id="sample-attachment">
+              <h3 data-i18n="gallery.item.attachment"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <code>AF-1042.pdf</code>
+                  <span class="status" data-status="error" data-i18n="gallery.label.uploadFailed"></span>
+                </div>
+                <div class="sample-row">
+                  <button type="button" class="button" data-file-retry data-i18n="gallery.label.retry"></button>
+                  <button type="button" class="button danger" data-remove-file data-i18n="gallery.label.delete"></button>
+                  <button type="button" class="button" data-restore-file hidden data-i18n="gallery.label.restore"></button>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-hint">
+              <h3 data-i18n="gallery.item.hint"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="guide.propertyId"></span>
+                  <input class="identifier" type="text" data-id-format aria-invalid="true" aria-describedby="sample-format sample-format-error" value="1042">
+                </label>
+                <small id="sample-format" data-i18n="gallery.label.useTheFormatAf0000"></small>
+                <small id="sample-format-error" class="sample-error" data-i18n="gallery.label.enterTheFullId"></small>
+              </div>
+            </article>
+            <article class="specimen" id="sample-fieldset">
+              <h3 data-i18n="gallery.item.fieldset"></h3>
+              <div class="sample-stage">
+                <fieldset>
+                  <legend data-i18n="calendar.participants"></legend>
+                  <label class="sample-check">
+                    <input type="checkbox" checked>
+                    <span data-i18n="gallery.label.anna"></span>
+                  </label>
+                  <label class="sample-check">
+                    <input type="checkbox">
+                    <span data-i18n="gallery.label.elena"></span>
+                  </label>
+                </fieldset>
+              </div>
+            </article>
+            <article class="specimen" id="sample-errors">
+              <h3 data-i18n="gallery.item.errors"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <a href="#sample-required-name" data-i18n="gallery.label.enterAName"></a>
+                  <a href="#sample-required-email" data-i18n="gallery.label.enterAnEmailAddress"></a>
+                  <label>
+                    <span data-i18n="screen.s4_1.name"></span>
+                    <input type="text" id="sample-required-name" required>
+                  </label>
+                  <label>
+                    <span data-i18n="common.email"></span>
+                    <input type="email" id="sample-required-email" required>
+                  </label>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-readonly">
+              <h3 data-i18n="gallery.item.readonly"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="guide.propertyId"></span>
+                  <input class="identifier" type="text" value="AF-1042" readonly>
+                </label>
+              </div>
+            </article>
+            <article class="specimen" id="sample-diff">
+              <h3 data-i18n="gallery.item.diff"></h3>
+              <div class="sample-stage">
+                <dl class="sample-facts">
+                  <div>
+                    <dt data-i18n="catalog.before"></dt>
+                    <dd data-i18n="gallery.label.18000000"></dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="catalog.after"></dt>
+                    <dd data-i18n="common.18400000"></dd>
+                  </div>
+                </dl>
+              </div>
+              <a href="crm/02-objects/02.03-object-edit.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-stepper">
+              <h3 data-i18n="gallery.item.stepper"></h3>
+              <div class="sample-stage">
+                <ol class="sample-steps">
+                  <li data-i18n="common.property"></li>
+                  <li aria-current="step" data-i18n="catalog.media"></li>
+                  <li data-i18n="gallery.label.review"></li>
+                </ol>
+              </div>
+              <a href="crm/07-publishing/07.01-publish-check.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+          </div>
+        </section>
+        <section class="sample-group" id="navigation" aria-labelledby="navigation-title">
+          <header>
+            <h2 id="navigation-title" data-i18n="gallery.group.navigation"></h2>
+            <span class="sample-total">16</span>
+          </header>
+          <div class="sample-grid">
+            <article class="specimen" id="sample-sidebar">
+              <h3 data-i18n="gallery.item.sidebar"></h3>
+              <div class="sample-stage">
+                <nav class="sample-side">
+                  <a href="crm/01-overview/01-overview.html" data-i18n="gallery.label.overview"></a>
+                  <a href="crm/02-objects/02-objects.html" data-i18n="screen.s2.heading"></a>
+                  <a href="crm/05-calendar/05-calendar.html" data-i18n="screen.s5.heading"></a>
+                </nav>
+              </div>
+            </article>
+            <article class="specimen" id="sample-mobileMenu">
+              <h3 data-i18n="gallery.item.mobileMenu"></h3>
+              <div class="sample-stage">
+                <details>
+                  <summary data-i18n="gallery.label.sections"></summary>
+                  <div class="sample-stack">
+                    <a href="crm/01-overview/01-overview.html" data-i18n="gallery.label.overview"></a>
+                    <a href="crm/02-objects/02-objects.html" data-i18n="screen.s2.heading"></a>
+                    <a href="crm/05-calendar/05-calendar.html" data-i18n="screen.s5.heading"></a>
+                  </div>
+                </details>
+              </div>
+            </article>
+            <article class="specimen" id="sample-toolbar">
+              <h3 data-i18n="gallery.item.toolbar"></h3>
+              <div class="sample-stage">
+                <div class="glass-tools">
+                  <a href="crm/02-objects/02.03-object-edit.html" data-i18n="catalog.edit"></a>
+                  <a href="crm/02-objects/02.04-media.html" data-i18n="catalog.media"></a>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-profile">
+              <h3 data-i18n="gallery.item.profile"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <img loading="lazy" src="assets/avatar-anna.jpg" alt="" class="sample-avatar">
+                  <button type="button" class="button" data-dialog="dialog-profile" data-i18n="gallery.label.anna"></button>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-avatar">
+              <h3 data-i18n="gallery.item.avatar"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <img loading="lazy" src="assets/avatar-anna.jpg" alt="" class="sample-avatar">
+                  <img loading="lazy" src="assets/avatar-elena.jpg" alt="" class="sample-avatar">
+                  <img loading="lazy" src="assets/avatar-person.svg" data-i18n-alt="gallery.label.profileWithoutAPhoto" class="sample-avatar">
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-appBar">
+              <h3 data-i18n="gallery.item.appBar"></h3>
+              <div class="sample-stage">
+                <div class="sample-segment">
+                  <button type="button" data-app-context="crm" aria-pressed="true" data-i18n="screen.s1_4.auroraCrm"></button>
+                  <button type="button" data-app-context="platform" aria-pressed="false" data-i18n="gallery.backoffice"></button>
+                  <button type="button" data-app-context="site" aria-pressed="false" data-i18n="gallery.publicSite"></button>
+                </div>
+                <div class="sample-appbar">
+                  <strong data-i18n="screen.s1_4.auroraCrm"></strong>
+                  <a href="crm/01-overview/01-overview.html" data-i18n="gallery.label.overview"></a>
+                </div>
+              </div>
+              <a href="crm/01-overview/01-overview.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-workspace">
+              <h3 data-i18n="gallery.item.workspace"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="nav.workspace"></span>
+                  <select>
+                    <option data-i18n="common.northPark"></option>
+                    <option data-i18n="common.mayakQuarter"></option>
+                  </select>
+                </label>
+              </div>
+              <a href="platform/01-sign-in/01.01-workspaces.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-language">
+              <h3 data-i18n="gallery.item.language"></h3>
+              <div class="sample-stage">
+                <div data-sample-language></div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-tabs">
+              <h3 data-i18n="gallery.item.tabs"></h3>
+              <div class="sample-stage">
+                <div class="sample-tabs" role="tablist" data-i18n-aria-label="common.property">
+                  <button type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0" data-i18n="gallery.label.overview"></button>
+                  <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1" data-i18n="catalog.media"></button>
+                </div>
+                <div role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0">
+                  <dl class="sample-facts">
+                    <div>
+                      <dt data-i18n="common.property"></dt>
+                      <dd data-i18n="common.northParkApartments"></dd>
+                    </div>
+                  </dl>
+                </div>
+                <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" hidden>
+                  <img loading="lazy" src="assets/af-1042-living-780.webp" data-i18n-alt="guide.livingRoomOfTheSampleApartment" class="sample-picture">
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-breadcrumbs">
+              <h3 data-i18n="gallery.item.breadcrumbs"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <a href="crm/01-overview/01-overview.html" data-i18n="gallery.label.overview"></a>
+                  <span aria-hidden="true">/</span>
+                  <a href="crm/02-objects/02-objects.html" data-i18n="screen.s2.heading"></a>
+                  <span aria-hidden="true">/</span>
+                  <b class="identifier">AF-1042</b>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-pagination">
+              <h3 data-i18n="gallery.item.pagination"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <a href="crm/02-objects/02.01-object-card.html" data-i18n="common.northParkApartments"></a>
+                  <div hidden>
+                    <a href="crm/02-objects/02-objects.html" data-i18n="common.mayakQuarter"></a>
+                  </div>
+                  <button type="button" class="button" data-load-more data-i18n="gallery.label.showMore"></button>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-bottomNav">
+              <h3 data-i18n="gallery.item.bottomNav"></h3>
+              <div class="sample-stage">
+                <nav class="sample-bottom-nav">
+                  <a href="crm/01-overview/01-overview.html" data-i18n="gallery.label.overview"></a>
+                  <a href="crm/02-objects/02-objects.html" data-i18n="screen.s2.heading"></a>
+                  <a href="crm/05-calendar/05-calendar.html" data-i18n="screen.s5.heading"></a>
+                </nav>
+              </div>
+            </article>
+            <article class="specimen" id="sample-disclosure">
+              <h3 data-i18n="gallery.item.disclosure"></h3>
+              <div class="sample-stage">
+                <details>
+                  <summary data-i18n="gallery.label.specifications"></summary>
+                  <dl class="sample-facts">
+                    <div>
+                      <dt data-i18n="screen.s2_16.rooms"></dt>
+                      <dd data-i18n="gallery.label.2"></dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="gallery.label.areaM"></dt>
+                      <dd data-i18n="common.area648"></dd>
+                    </div>
+                  </dl>
+                </details>
+              </div>
+            </article>
+            <article class="specimen" id="sample-accordion">
+              <h3 data-i18n="gallery.item.accordion"></h3>
+              <div class="sample-stage">
+                <details name="sample-sections" open>
+                  <summary data-i18n="common.address"></summary>
+                  <span data-i18n="common.7ParkovayaStBuilding2"></span>
+                </details>
+                <details name="sample-sections">
+                  <summary data-i18n="common.price"></summary>
+                  <span data-i18n="common.18400000"></span>
+                </details>
+              </div>
+            </article>
+            <article class="specimen" id="sample-skip">
+              <h3 data-i18n="gallery.item.skip"></h3>
+              <div class="sample-stage">
+                <a href="#main" class="button" data-i18n="guide.skipToContent"></a>
+              </div>
+            </article>
+            <article class="specimen" id="sample-globalSearch">
+              <h3 data-i18n="gallery.item.globalSearch"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="gallery.label.searchCrm"></span>
+                  <input type="search" data-list-search>
+                </label>
+                <div class="sample-stack">
+                  <a href="crm/02-objects/02.01-object-card.html" data-i18n="common.northParkApartments"></a>
+                  <a href="crm/04-clients/04.01-client-card.html" data-i18n="gallery.label.elena"></a>
+                  <a href="crm/05-calendar/05.01-viewing-card.html" data-i18n="gallery.label.viewing"></a>
+                </div>
+              </div>
+              <a href="crm/01-overview/01.01-search.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+          </div>
+        </section>
+        <section class="sample-group" id="collections" aria-labelledby="collections-title">
+          <header>
+            <h2 id="collections-title" data-i18n="gallery.group.collections"></h2>
+            <span class="sample-total">17</span>
+          </header>
+          <div class="sample-grid">
+            <article class="specimen" id="sample-recordRow">
+              <h3 data-i18n="gallery.item.recordRow"></h3>
+              <div class="sample-stage">
+                <a href="platform/02-backoffice/02.02-company.html" class="sample-record" data-i18n="common.northPark"></a>
+                <small class="identifier">WS-001</small>
+              </div>
+              <a href="platform/02-backoffice/02-backoffice.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-catalogTable">
+              <h3 data-i18n="gallery.item.catalogTable"></h3>
+              <div class="sample-stage">
+                <table class="sample-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        <span data-i18n="common.property"></span>
+                      </th>
+                      <th scope="col">
+                        <span data-i18n="screen.s2_16.rooms"></span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="identifier">AF-1042</td>
+                      <td>2</td>
+                    </tr>
+                    <tr>
+                      <td class="identifier">AF-1031</td>
+                      <td>3</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <a href="crm/02-objects/02-objects.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-columns">
+              <h3 data-i18n="gallery.item.columns"></h3>
+              <div class="sample-stage">
+                <label class="sample-check">
+                  <input type="checkbox" checked data-columns>
+                  <span data-i18n="screen.s2_16.rooms"></span>
+                </label>
+                <table class="sample-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        <span data-i18n="common.property"></span>
+                      </th>
+                      <th scope="col">
+                        <span data-i18n="screen.s2_16.rooms"></span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="identifier">AF-1042</td>
+                      <td>2</td>
+                    </tr>
+                    <tr>
+                      <td class="identifier">AF-1031</td>
+                      <td>3</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <a href="crm/02-objects/02-objects.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-density">
+              <h3 data-i18n="gallery.item.density"></h3>
+              <div class="sample-stage">
+                <label class="sample-check">
+                  <input type="checkbox" role="switch" data-density>
+                  <span data-i18n="gallery.label.compactRows"></span>
+                </label>
+                <table class="sample-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        <span data-i18n="common.property"></span>
+                      </th>
+                      <th scope="col">
+                        <span data-i18n="screen.s2_16.rooms"></span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="identifier">AF-1042</td>
+                      <td>2</td>
+                    </tr>
+                    <tr>
+                      <td class="identifier">AF-1031</td>
+                      <td>3</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <a href="crm/02-objects/02-objects.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-sort">
+              <h3 data-i18n="gallery.item.sort"></h3>
+              <div class="sample-stage">
+                <table class="sample-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        <button type="button" data-sort data-i18n="gallery.label.sortId"></button>
+                      </th>
+                      <th scope="col">
+                        <span data-i18n="screen.s2_16.rooms"></span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="identifier">AF-1042</td>
+                      <td>2</td>
+                    </tr>
+                    <tr>
+                      <td class="identifier">AF-1031</td>
+                      <td>3</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <article class="specimen" id="sample-bulk">
+              <h3 data-i18n="gallery.item.bulk"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <label class="sample-check">
+                    <input type="checkbox" data-bulk>
+                    <span class="identifier" data-i18n="guide.af1042"></span>
+                  </label>
+                  <label class="sample-check">
+                    <input type="checkbox" data-bulk>
+                    <span class="identifier" data-i18n="gallery.label.af1031"></span>
+                  </label>
+                  <button type="button" class="button" data-bulk-action disabled data-i18n="gallery.label.archiveSelection"></button>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-filters">
+              <h3 data-i18n="gallery.item.filters"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="screen.s2_5.status"></span>
+                  <select>
+                    <option data-i18n="gallery.label.all"></option>
+                    <option data-i18n="guide.published"></option>
+                    <option data-i18n="common.inReview"></option>
+                  </select>
+                </label>
+                <div class="sample-stack">
+                  <span data-filter-row="1" data-i18n="common.northParkApartments"></span>
+                  <span data-filter-row="2" data-i18n="common.mayakQuarter"></span>
+                </div>
+              </div>
+              <a href="crm/02-objects/02-objects.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-savedView">
+              <h3 data-i18n="gallery.item.savedView"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="gallery.label.view"></span>
+                  <select>
+                    <option data-i18n="gallery.label.allProperties"></option>
+                    <option data-i18n="common.inReview"></option>
+                  </select>
+                </label>
+                <div class="sample-stack">
+                  <span data-view-row data-i18n="common.northParkApartments"></span>
+                  <span data-i18n="common.mayakQuarter"></span>
+                </div>
+              </div>
+              <a href="crm/02-objects/02.15-saved-view.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-propertyCard">
+              <h3 data-i18n="gallery.item.propertyCard"></h3>
+              <div class="sample-stage">
+                <a class="sample-listing" href="site/01-agency-site/01.01-property.html">
+                  <img loading="lazy" src="assets/af-1042-living-780.webp" data-i18n-alt="guide.livingRoomOfTheSampleApartment" class="sample-picture">
+                  <strong data-i18n="common.northParkApartments"></strong>
+                  <span data-i18n="common.18400000"></span>
+                </a>
+              </div>
+              <a href="crm/02-objects/02.01-object-card.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-personCard">
+              <h3 data-i18n="gallery.item.personCard"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <img loading="lazy" src="assets/avatar-anna.jpg" alt="" class="sample-avatar">
+                  <div class="sample-stack">
+                    <strong data-i18n="gallery.label.anna"></strong>
+                    <small data-i18n="gallery.label.realEstateAgent"></small>
+                  </div>
+                </div>
+              </div>
+              <a href="crm/04-clients/04.01-client-card.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-facts">
+              <h3 data-i18n="gallery.item.facts"></h3>
+              <div class="sample-stage">
+                <dl class="sample-facts">
+                  <div>
+                    <dt data-i18n="screen.s2_16.rooms"></dt>
+                    <dd data-i18n="gallery.label.2"></dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="gallery.label.areaM"></dt>
+                    <dd data-i18n="common.area648"></dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="common.price"></dt>
+                    <dd data-i18n="common.18400000"></dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+            <article class="specimen" id="sample-metric">
+              <h3 data-i18n="gallery.item.metric"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <small data-i18n="gallery.label.inquiriesThisWeek"></small>
+                  <b class="sample-figure">24</b>
+                  <span class="status" data-status="published" data-i18n="gallery.label.4VsLastWeek"></span>
+                </div>
+              </div>
+              <a href="crm/10-analytics/10-analytics.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-timeline">
+              <h3 data-i18n="gallery.item.timeline"></h3>
+              <div class="sample-stage">
+                <ol class="sample-timeline">
+                  <li>
+                    <time>14:30</time>
+                    <span data-i18n="gallery.label.viewingCompleted"></span>
+                  </li>
+                  <li>
+                    <time>15:00</time>
+                    <span data-i18n="gallery.label.selectionSent"></span>
+                  </li>
+                </ol>
+              </div>
+              <a href="crm/03-deals/03.01-deal-card.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-board">
+              <h3 data-i18n="gallery.item.board"></h3>
+              <div class="sample-stage">
+                <div class="sample-board">
+                  <div class="sample-stack">
+                    <small data-i18n="gallery.label.new"></small>
+                    <strong data-i18n="common.northParkApartments"></strong>
+                  </div>
+                  <div class="sample-stack">
+                    <small data-i18n="screen.s4_1.inProgress"></small>
+                    <strong data-i18n="common.mayakQuarter"></strong>
+                  </div>
+                </div>
+              </div>
+              <a href="crm/03-deals/03-deals.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-matrix">
+              <h3 data-i18n="gallery.item.matrix"></h3>
+              <div class="sample-stage">
+                <table class="sample-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        <span data-i18n="common.role"></span>
+                      </th>
+                      <th scope="col">
+                        <span data-i18n="gallery.label.read"></span>
+                      </th>
+                      <th scope="col">
+                        <span data-i18n="catalog.edit"></span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span data-i18n="common.agent"></span>
+                      </td>
+                      <td>
+                        <span data-i18n="gallery.label.yes"></span>
+                      </td>
+                      <td>
+                        <span data-i18n="gallery.label.yes"></span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span data-i18n="gallery.label.guest"></span>
+                      </td>
+                      <td>
+                        <span data-i18n="gallery.label.yes"></span>
+                      </td>
+                      <td>
+                        <span data-i18n="gallery.label.no"></span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <a href="crm/14-audit/14.02-role-matrix.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-tree">
+              <h3 data-i18n="gallery.item.tree"></h3>
+              <div class="sample-stage">
+                <details open>
+                  <summary data-i18n="common.northPark"></summary>
+                  <details open>
+                    <summary data-i18n="gallery.label.building2"></summary>
+                    <span data-i18n="gallery.label.apartment18"></span>
+                  </details>
+                </details>
+              </div>
+              <a href="crm/12-settings/12.01-org-structure.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-resultCount">
+              <h3 data-i18n="gallery.item.resultCount"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="gallery.label.searchById"></span>
+                  <input class="identifier" type="search" value="AF-" data-count-search>
+                </label>
+                <output data-i18n="gallery.label.propertiesFound2"></output>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="sample-group" id="feedback" aria-labelledby="feedback-title">
+          <header>
+            <h2 id="feedback-title" data-i18n="gallery.group.feedback"></h2>
+            <span class="sample-total">19</span>
+          </header>
+          <div class="sample-grid">
+            <article class="specimen" id="sample-fieldError">
+              <h3 data-i18n="gallery.item.fieldError"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="common.email"></span>
+                  <input type="email" value="anna@" data-email-error aria-invalid="true" aria-describedby="sample-email-error">
+                </label>
+                <small id="sample-email-error" class="sample-error" data-i18n="gallery.label.enterACompleteEmailAddress"></small>
+              </div>
+            </article>
+            <article class="specimen" id="sample-inlineResult">
+              <h3 data-i18n="gallery.item.inlineResult"></h3>
+              <div class="sample-stage">
+                <button type="button" class="button" data-copy data-i18n="gallery.label.copyId"></button>
+                <output data-i18n="gallery.label.idReadyToCopy"></output>
+              </div>
+            </article>
+            <article class="specimen" id="sample-saved">
+              <h3 data-i18n="gallery.item.saved"></h3>
+              <div class="sample-stage">
+                <span class="status" data-status="published" data-i18n="catalog.saved"></span>
+              </div>
+            </article>
+            <article class="specimen" id="sample-banner">
+              <h3 data-i18n="gallery.item.banner"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <span class="sample-banner " data-i18n="gallery.label.updateAvailable"></span>
+                  <span class="sample-banner good" data-i18n="gallery.label.fileUploaded"></span>
+                  <span class="sample-banner warn" data-i18n="gallery.label.checkThePrice"></span>
+                  <span class="sample-banner bad" data-i18n="gallery.label.fileUploadFailed"></span>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-offline">
+              <h3 data-i18n="gallery.item.offline"></h3>
+              <div class="sample-stage">
+                <span class="sample-banner warn" data-i18n="gallery.label.youAreOffline"></span>
+                <small data-i18n="gallery.label.weWillSendYourInquiryWhenYouReconnect"></small>
+              </div>
+              <a href="#pwa" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-install">
+              <h3 data-i18n="gallery.item.install"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <img loading="lazy" src="assets/app-192.png" alt="" width="40" height="40">
+                  <strong data-i18n="common.auroraPrototypes"></strong>
+                </div>
+                <a href="#pwa" class="button" data-i18n="gallery.label.checkOfflineAvailability"></a>
+              </div>
+            </article>
+            <article class="specimen" id="sample-emptySearch">
+              <h3 data-i18n="gallery.item.emptySearch"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <strong data-i18n="gallery.label.noMatchingProperty"></strong>
+                  <small data-i18n="gallery.label.tryAf1042"></small>
+                  <a href="#sample-idLookup" data-i18n="gallery.label.searchById"></a>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-firstUse">
+              <h3 data-i18n="gallery.item.firstUse"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <strong data-i18n="gallery.label.noPropertiesYet"></strong>
+                  <a href="crm/02-objects/02.02-object-create.html" data-i18n="gallery.label.addAProperty"></a>
+                </div>
+              </div>
+              <a href="crm/01-overview/01.04-new-workspace.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-emptyFilters">
+              <h3 data-i18n="gallery.item.emptyFilters"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <strong data-i18n="gallery.label.noMatches"></strong>
+                  <button type="button" class="button" data-clear-filters data-i18n="gallery.label.clearFilters"></button>
+                </div>
+              </div>
+              <a href="crm/02-objects/02.08-empty-results.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-busy">
+              <h3 data-i18n="gallery.item.busy"></h3>
+              <div class="sample-stage">
+                <button type="button" class="button primary" aria-busy="true" disabled data-i18n="gallery.label.saving"></button>
+              </div>
+            </article>
+            <article class="specimen" id="sample-spinner">
+              <h3 data-i18n="gallery.item.spinner"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <i aria-hidden="true" class="sample-spinner"></i>
+                  <span data-i18n="gallery.label.loadingProperties"></span>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-skeleton">
+              <h3 data-i18n="gallery.item.skeleton"></h3>
+              <div class="sample-stage">
+                <div class="sample-skeleton" aria-hidden="true">
+                  <i></i>
+                  <span></span>
+                  <span></span>
+                </div>
+                <small data-i18n="gallery.label.loadingRecord"></small>
+              </div>
+            </article>
+            <article class="specimen" id="sample-progress">
+              <h3 data-i18n="gallery.item.progress"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="gallery.label.propertyImport"></span>
+                  <progress max="100" value="65">65%</progress>
+                </label>
+                <output>65%</output>
+              </div>
+            </article>
+            <article class="specimen" id="sample-retry">
+              <h3 data-i18n="gallery.item.retry"></h3>
+              <div class="sample-stage">
+                <span class="sample-banner bad" data-i18n="gallery.label.couldNotLoadProperties"></span>
+                <button type="button" class="button" data-retry data-i18n="gallery.label.retry"></button>
+              </div>
+            </article>
+            <article class="specimen" id="sample-denied">
+              <h3 data-i18n="gallery.item.denied"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <strong data-i18n="gallery.label.accessRestricted"></strong>
+                  <a href="platform/01-sign-in/01.01-workspaces.html" data-i18n="gallery.label.switchWorkspace"></a>
+                </div>
+              </div>
+              <a href="platform/02-backoffice/02.08-access-denied.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-expired">
+              <h3 data-i18n="gallery.item.expired"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <strong data-i18n="gallery.label.sessionExpired"></strong>
+                  <a href="platform/01-sign-in/01-sign-in.html" data-i18n="gallery.label.signInAgain"></a>
+                </div>
+              </div>
+              <a href="platform/02-backoffice/02.09-session-expired.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-conflict">
+              <h3 data-i18n="gallery.item.conflict"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <strong data-i18n="gallery.label.recordAlreadyUpdated"></strong>
+                  <a href="platform/02-backoffice/02.05-conflict.html" data-i18n="gallery.label.compareVersions"></a>
+                </div>
+              </div>
+              <a href="platform/02-backoffice/02.05-conflict.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-missing">
+              <h3 data-i18n="gallery.item.missing"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <b class="sample-figure">404</b>
+                  <strong data-i18n="gallery.label.recordNotFound"></strong>
+                  <a href="crm/02-objects/02-objects.html" data-i18n="screen.s2.heading"></a>
+                </div>
+              </div>
+            </article>
+            <article class="specimen" id="sample-notifications">
+              <h3 data-i18n="gallery.item.notifications"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <strong data-i18n="screen.s10_1.newInquiry"></strong>
+                  <small data-i18n="gallery.label.viewing1400"></small>
+                  <label class="sample-check">
+                    <input type="checkbox">
+                    <span data-i18n="gallery.label.markRead"></span>
+                  </label>
+                </div>
+              </div>
+              <a href="crm/01-overview/01.02-notifications.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+          </div>
+        </section>
+        <section class="sample-group" id="product-components" aria-labelledby="product-components-title">
+          <header>
+            <h2 id="product-components-title" data-i18n="gallery.group.product-components"></h2>
+            <span class="sample-total">17</span>
+          </header>
+          <div class="sample-grid">
+            <article class="specimen" id="sample-calendar">
+              <h3 data-i18n="gallery.item.calendar"></h3>
+              <div class="sample-stage">
+                <div class="sample-segment">
+                  <button type="button" data-calendar="day" aria-pressed="true" data-i18n="gallery.day"></button>
+                  <button type="button" data-calendar="week" aria-pressed="false" data-i18n="gallery.week"></button>
+                  <button type="button" data-calendar="month" aria-pressed="false" data-i18n="gallery.month"></button>
+                </div>
+                <div data-calendar-grid></div></div>
+              <a href="crm/05-calendar/05-calendar.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-event">
+              <h3 data-i18n="gallery.item.event"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <span class="status" data-status="review" data-i18n="common.viewing"></span>
+                  <strong data-i18n="common.northParkApartments"></strong>
+                  <small data-i18n="gallery.label.14001430"></small>
+                  <div class="sample-row">
+                    <span class="status" data-status="published" data-i18n="calendar.meeting"></span>
+                    <span class="status" data-status="review" data-i18n="gallery.label.call"></span>
+                  </div>
+                </div>
+              </div>
+              <a href="crm/05-calendar/05.01-viewing-card.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-slot">
+              <h3 data-i18n="gallery.item.slot"></h3>
+              <div class="sample-stage">
+                <label>
+                  <span data-i18n="gallery.label.timeSlot"></span>
+                  <select>
+                    <option data-i18n="gallery.label.1400"></option>
+                    <option data-i18n="gallery.label.1500"></option>
+                  </select>
+                </label>
+                <span class="sample-banner warn" data-i18n="gallery.label.overlapsAViewing"></span>
+              </div>
+              <a href="crm/05-calendar/05.03-viewing-conflict.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-chart">
+              <h3 data-i18n="gallery.item.chart"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <strong data-i18n="gallery.label.inquiriesByChannel"></strong>
+                  <label for="sample-chart-site" data-i18n="gallery.label.website18"></label>
+                  <meter id="sample-chart-site" min="0" max="24" value="18">18/24</meter>
+                  <label for="sample-chart-phone" data-i18n="gallery.label.phone6"></label>
+                  <meter id="sample-chart-phone" min="0" max="24" value="6">6/24</meter>
+                  <small data-i18n="gallery.label.scale024Inquiries"></small>
+                </div>
+              </div>
+              <a href="crm/10-analytics/10.02-channels.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-finance">
+              <h3 data-i18n="gallery.item.finance"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <strong data-i18n="gallery.label.commission120000"></strong>
+                  <dl class="sample-facts">
+                    <div>
+                      <dt data-i18n="finance.agency"></dt>
+                      <dd data-i18n="gallery.label.72000"></dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="common.agent"></dt>
+                      <dd data-i18n="gallery.label.48000"></dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+              <a href="crm/11-finance/11.01-commission.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-cover">
+              <h3 data-i18n="gallery.item.cover"></h3>
+              <div class="sample-stage">
+                <div class="sample-photos">
+                  <button type="button" aria-pressed="true" data-cover data-i18n-aria-label="gallery.label.coverLivingRoom">
+                    <img loading="lazy" src="assets/af-1042-thumb.webp" alt="">
+                  </button>
+                  <button type="button" aria-pressed="false" data-cover data-i18n-aria-label="gallery.label.coverDiningRoom">
+                    <img loading="lazy" src="assets/af-1031-thumb.webp" alt="">
+                  </button>
+                </div>
+                <output data-i18n="gallery.label.coverLivingRoom"></output>
+              </div>
+              <a href="crm/02-objects/02.04-media.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-listing">
+              <h3 data-i18n="gallery.item.listing"></h3>
+              <div class="sample-stage">
+                <a class="sample-listing" href="site/01-agency-site/01.01-property.html">
+                  <img loading="lazy" src="assets/af-1042-living-780.webp" data-i18n-alt="guide.livingRoomOfTheSampleApartment" class="sample-picture">
+                  <strong data-i18n="common.northParkApartments"></strong>
+                  <span data-i18n="common.18400000"></span>
+                </a>
+              </div>
+              <a href="site/01-agency-site/01-agency-site.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-selection">
+              <h3 data-i18n="gallery.item.selection"></h3>
+              <div class="sample-stage">
+                <div class="sample-board">
+                  <a class="sample-listing" href="site/01-agency-site/01.04-public-selection.html">
+                    <img loading="lazy" src="assets/af-1042-thumb.webp" alt="">
+                    <span data-i18n="common.northParkApartments"></span>
+                  </a>
+                  <a class="sample-listing" href="site/01-agency-site/01.04-public-selection.html">
+                    <img loading="lazy" src="assets/af-1038-thumb.webp" alt="">
+                    <span data-i18n="common.mayakQuarter"></span>
+                  </a>
+                </div>
+              </div>
+              <a href="site/01-agency-site/01.04-public-selection.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-inquiry">
+              <h3 data-i18n="gallery.item.inquiry"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <span class="status" data-status="review" data-i18n="screen.s10_1.newInquiry"></span>
+                  <strong data-i18n="gallery.label.elena"></strong>
+                  <small data-i18n="gallery.label.wouldLikeToBookAViewing"></small>
+                </div>
+              </div>
+              <a href="crm/04-clients/04.05-site-inquiry.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-conversation">
+              <h3 data-i18n="gallery.item.conversation"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <img loading="lazy" src="assets/avatar-elena.jpg" alt="" class="sample-avatar">
+                  <div class="sample-stack">
+                    <a href="crm/06-communications/06.01-conversation.html" data-i18n="gallery.label.elena"></a>
+                    <small data-i18n="gallery.label.wouldThursdayWorkQuestion"></small>
+                  </div>
+                </div>
+              </div>
+              <a href="crm/06-communications/06-communications.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-chat">
+              <h3 data-i18n="gallery.item.chat"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <span class="sample-bubble" data-i18n="gallery.label.wouldThursdayWorkQuestion"></span>
+                  <form data-chat>
+                    <label>
+                      <span data-i18n="gallery.label.message"></span>
+                      <input type="text" required maxlength="300">
+                    </label>
+                    <button class="button" data-i18n="gallery.label.send"></button>
+                  </form>
+                </div>
+              </div>
+              <a href="crm/06-communications/06.01-conversation.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-publicForm">
+              <h3 data-i18n="gallery.item.publicForm"></h3>
+              <div class="sample-stage">
+                <form data-inquiry>
+                  <label>
+                    <span data-i18n="screen.s3_2.phone"></span>
+                    <input type="tel" required>
+                  </label>
+                  <button class="button primary" data-i18n="gallery.label.bookAViewing"></button>
+                </form>
+                <output></output>
+              </div>
+              <a href="site/01-agency-site/01.02-inquiry.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-document">
+              <h3 data-i18n="gallery.item.document"></h3>
+              <div class="sample-stage">
+                <div class="sample-paper">
+                  <small data-i18n="gallery.label.pdf11"></small>
+                  <strong data-i18n="screen.s9.viewingReport"></strong>
+                  <span data-i18n="common.northParkApartments"></span>
+                </div>
+              </div>
+              <a href="crm/09-documents/09.02-document-preview.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-publishCheck">
+              <h3 data-i18n="gallery.item.publishCheck"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <span class="status" data-status="published" data-i18n="gallery.label.photosAdded"></span>
+                  <span class="status" data-status="review" data-i18n="gallery.label.priceRequired"></span>
+                  <a href="crm/07-publishing/07.01-publish-check.html" data-i18n="gallery.label.reviewListing"></a>
+                </div>
+              </div>
+              <a href="crm/07-publishing/07.02-publish-errors.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-connection">
+              <h3 data-i18n="gallery.item.connection"></h3>
+              <div class="sample-stage">
+                <div class="sample-row">
+                  <img loading="lazy" src="assets/telegram.svg" alt="" width="32" height="32">
+                  <strong data-i18n="common.telegram"></strong>
+                </div>
+                <span class="status" data-status="published" data-i18n="gallery.label.connected"></span>
+              </div>
+              <a href="crm/06-communications/06.03-channel-connection.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-invitation">
+              <h3 data-i18n="gallery.item.invitation"></h3>
+              <div class="sample-stage">
+                <div class="sample-stack">
+                  <strong data-i18n="common.northPark"></strong>
+                  <small data-i18n="screen.s15_2.heading"></small>
+                  <a href="platform/01-sign-in/01.02-invitation.html" data-i18n="guide.openInvitation"></a>
+                </div>
+              </div>
+              <a href="platform/01-sign-in/01.01-workspaces.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+            <article class="specimen" id="sample-duplicate">
+              <h3 data-i18n="gallery.item.duplicate"></h3>
+              <div class="sample-stage">
+                <table class="sample-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        <span data-i18n="gallery.label.inCrm"></span>
+                      </th>
+                      <th scope="col">
+                        <span data-i18n="gallery.label.import"></span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span data-i18n="common.northParkApartments"></span>
+                      </td>
+                      <td>
+                        <span data-i18n="common.northParkApartments"></span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="identifier">AF-1042</td>
+                      <td class="identifier">EXT-042</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="crm/13-owner-feed/13.02-match-duplicate.html" data-i18n="gallery.label.matchRecords"></a>
+              </div>
+              <a href="crm/13-owner-feed/13.02-match-duplicate.html" class="sample-source" data-i18n="gallery.label.openPrototype"></a>
+            </article>
+          </div>
+        </section>
+        <div id="gallery-dialogs">
+          <dialog class="sample-dialog side" id="dialog-drawer" aria-labelledby="dialog-drawer-title">
+            <form method="dialog">
+              <h2 id="dialog-drawer-title" data-i18n="common.northParkApartments"></h2>
+              <div class="sample-stack">
+                <img loading="lazy" src="assets/af-1042-living-780.webp" data-i18n-alt="guide.livingRoomOfTheSampleApartment" class="sample-picture">
+                <strong data-i18n="common.northParkApartments"></strong>
+                <dl class="sample-facts">
+                  <div>
+                    <dt data-i18n="common.address"></dt>
+                    <dd data-i18n="common.7ParkovayaStBuilding2"></dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="common.price"></dt>
+                    <dd data-i18n="common.18400000"></dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="sample-row">
+                <button class="button" value="cancel" formnovalidate data-i18n="catalog.close"></button>
+              </div>
+            </form>
+          </dialog>
+          <dialog class="sample-dialog bottom" id="dialog-sheet" aria-labelledby="dialog-sheet-title">
+            <form method="dialog">
+              <h2 id="dialog-sheet-title" data-i18n="gallery.label.viewing"></h2>
+              <div class="sample-stack">
+                <img loading="lazy" src="assets/af-1042-living-780.webp" data-i18n-alt="guide.livingRoomOfTheSampleApartment" class="sample-picture">
+                <strong data-i18n="common.northParkApartments"></strong>
+                <dl class="sample-facts">
+                  <div>
+                    <dt data-i18n="common.address"></dt>
+                    <dd data-i18n="common.7ParkovayaStBuilding2"></dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="common.price"></dt>
+                    <dd data-i18n="common.18400000"></dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="sample-row">
+                <button class="button" value="cancel" formnovalidate data-i18n="catalog.close"></button>
+              </div>
+            </form>
+          </dialog>
+          <dialog class="sample-dialog full" id="dialog-editor" aria-labelledby="dialog-editor-title">
+            <form method="dialog">
+              <h2 id="dialog-editor-title" data-i18n="catalog.edit"></h2>
+              <label>
+                <span data-i18n="common.address"></span>
+                <input type="text" data-i18n-value="common.7ParkovayaStBuilding2" required>
+              </label>
+              <div class="sample-row">
+                <button class="button" type="button" data-cancel-dialog data-i18n="screen.s16_1.cancel"></button>
+                <button class="button primary" value="accept" data-i18n="gallery.label.save"></button>
+              </div>
+            </form>
+          </dialog>
+          <dialog class="sample-dialog" id="dialog-view" aria-labelledby="dialog-view-title">
+            <form method="dialog">
+              <h2 id="dialog-view-title" data-i18n="gallery.label.viewing"></h2>
+              <div class="sample-stack">
+                <strong data-i18n="common.northParkApartments"></strong>
+                <small data-i18n="gallery.label.14001430"></small>
+              </div>
+              <div class="sample-row">
+                <button class="button" value="cancel" formnovalidate data-i18n="catalog.close"></button>
+              </div>
+            </form>
+          </dialog>
+          <dialog class="sample-dialog" id="dialog-form" aria-labelledby="dialog-form-title">
+            <form method="dialog">
+              <h2 id="dialog-form-title" data-i18n="gallery.label.invite"></h2>
+              <div class="sample-stack">
+                <label>
+                  <span data-i18n="screen.s4_1.name"></span>
+                  <input type="text" required>
+                </label>
+                <label>
+                  <span data-i18n="common.email"></span>
+                  <input type="email" required>
+                </label>
+              </div>
+              <div class="sample-row">
+                <button class="button" type="button" data-cancel-dialog data-i18n="screen.s16_1.cancel"></button>
+                <button class="button primary" value="accept" data-i18n="gallery.label.invite"></button>
+              </div>
+            </form>
+          </dialog>
+          <dialog class="sample-dialog" id="dialog-confirm" aria-labelledby="dialog-confirm-title">
+            <form method="dialog">
+              <h2 id="dialog-confirm-title" data-i18n="gallery.label.confirmTheViewingQuestion"></h2>
+              <small data-i18n="gallery.label.today1400"></small>
+              <div class="sample-row">
+                <button class="button" value="cancel" formnovalidate data-i18n="screen.s16_1.cancel"></button>
+                <button class="button primary" value="accept" data-i18n="gallery.label.confirm"></button>
+              </div>
+            </form>
+          </dialog>
+          <dialog class="sample-dialog destructive" id="dialog-dangerDialog" aria-labelledby="dialog-dangerDialog-title">
+            <form method="dialog">
+              <h2 id="dialog-dangerDialog-title" data-i18n="gallery.label.deleteDraftQuestion"></h2>
+              <small data-i18n="gallery.label.listingDraft"></small>
+              <div class="sample-row">
+                <button class="button" value="cancel" formnovalidate data-i18n="screen.s16_1.cancel"></button>
+                <button class="button danger" value="accept" data-i18n="gallery.label.delete"></button>
+              </div>
+            </form>
+          </dialog>
+          <dialog class="sample-dialog" id="dialog-unsaved" aria-labelledby="dialog-unsaved-title">
+            <form method="dialog">
+              <h2 id="dialog-unsaved-title" data-i18n="gallery.label.discardChangesQuestion"></h2>
+              <small data-i18n="gallery.label.youHaveUnsavedChanges"></small>
+              <div class="sample-row">
+                <button class="button" value="cancel" formnovalidate data-i18n="gallery.label.keepEditing"></button>
+                <button class="button danger" value="accept" data-i18n="gallery.label.discardChanges"></button>
+              </div>
+            </form>
+          </dialog>
+          <dialog class="sample-dialog lightbox" id="dialog-photo" aria-labelledby="dialog-photo-title">
+            <form method="dialog">
+              <h2 id="dialog-photo-title" data-i18n="catalog.media"></h2>
+              <div class="sample-stack">
+                <img class="lightbox-photo" src="assets/af-1042-living-780.webp" data-i18n-alt="guide.livingRoomOfTheSampleApartment">
+                <div class="sample-row">
+                  <button type="button" class="button" data-photo="-1" data-i18n="gallery.label.previous"></button>
+                  <output>1 / 3</output>
+                  <button type="button" class="button" data-photo="1" data-i18n="gallery.label.next"></button>
+                </div>
+              </div>
+              <div class="sample-row">
+                <button class="button" value="cancel" formnovalidate data-i18n="catalog.close"></button>
+              </div>
+            </form>
+          </dialog>
+          <dialog class="sample-dialog" id="dialog-profile" aria-labelledby="dialog-profile-title">
+            <form method="dialog">
+              <h2 id="dialog-profile-title" data-i18n="nav.profile"></h2>
+              <dl class="sample-facts">
+                <div>
+                  <dt data-i18n="screen.s4_1.name"></dt>
+                  <dd data-i18n="gallery.label.anna"></dd>
+                </div>
+                <div>
+                  <dt data-i18n="common.role"></dt>
+                  <dd data-i18n="common.agent"></dd>
+                </div>
+              </dl>
+              <div class="sample-row">
+                <button class="button" value="cancel" formnovalidate data-i18n="catalog.close"></button>
+              </div>
+            </form>
+          </dialog>
+        </div>
+      </div>
 
       <section class="section" id="foundations" aria-labelledby="foundations-title">
         <div class="section-head">
@@ -71,6 +1937,8 @@
         <ul class="palette" data-i18n-aria-label="guide.interfaceColors">
           <li style="--swatch:var(--ink)"><i aria-hidden="true"></i><strong data-i18n="guide.textAndNavigation"></strong><code>--ink</code><span data-token="ink">#17243D</span></li>
           <li style="--swatch:var(--action)"><i aria-hidden="true"></i><strong data-i18n="guide.action"></strong><code>--action</code><span data-token="action">#2658DF</span></li>
+          <li style="--swatch:var(--primary-fill)"><i aria-hidden="true"></i><strong data-i18n="gallery.item.primary"></strong><code>--primary-fill</code><span data-token="primary-fill">#A8D6FF</span></li>
+          <li style="--swatch:var(--danger-fill)"><i aria-hidden="true"></i><strong data-i18n="gallery.item.dangerButton"></strong><code>--danger-fill</code><span data-token="danger-fill">#FFBEC5</span></li>
           <li style="--swatch:var(--selected)"><i aria-hidden="true"></i><strong data-i18n="guide.selection"></strong><code>--selected</code><span data-token="selected">#E9EFFF</span></li>
           <li style="--swatch:var(--canvas)"><i aria-hidden="true"></i><strong data-i18n="guide.pageBackground"></strong><code>--canvas</code><span data-token="canvas">#F5F7FB</span></li>
           <li style="--swatch:var(--surface)"><i aria-hidden="true"></i><strong data-i18n="guide.surface"></strong><code>--surface</code><span data-token="surface">#FFFFFF</span></li>
@@ -81,9 +1949,27 @@
           <span class="status" data-status="error" data-i18n="guide.error"></span>
           <span class="section-note" data-i18n="guide.eachStatusIncludesATextLabel"></span>
         </div>
-        <div class="material-settings">
-          <div><h3 data-i18n="guide.frostedToolbar"></h3><p data-i18n="guide.theWhiteToolbarHas82OpacityAndA"></p></div>
-          <label><input type="checkbox" id="opaque-panels"> <span data-i18n="guide.opaquePanels"></span></label>
+        <div class="component-lab" id="glass">
+          <div class="glass-preview">
+            <img id="preview-photo" src="assets/af-1031.webp" alt="">
+            <select id="preview-scene" data-i18n-aria-label="guide.previewScene">
+              <option value="af-1031" data-i18n="guide.diningRoom"></option>
+              <option value="af-1038" data-i18n="guide.building"></option>
+              <option value="af-1018" data-i18n="guide.stairs"></option>
+            </select>
+            <div class="zoom-tools">
+              <label for="preview-zoom" class="visually-hidden" data-i18n="guide.zoom"></label>
+              <input type="range" id="preview-zoom" min="100" max="200" step="5" value="100">
+              <output for="preview-zoom">100%</output>
+              <button class="button" type="button" id="preview-reset" data-i18n="guide.reset"></button>
+            </div>
+          </div>
+          <div class="demo-workspace material-settings">
+            <h3 data-i18n="guide.frostedToolbar"></h3>
+            <p data-i18n="guide.theWhiteToolbarHas82OpacityAndA"></p>
+            <p data-i18n="guide.glassInteraction"></p>
+            <label><input type="checkbox" role="switch" id="opaque-panels"> <span data-i18n="guide.opaquePanels"></span></label>
+          </div>
         </div>
         <details class="token-details">
           <summary data-i18n="guide.textBorderAndStateTokens"></summary>
@@ -116,7 +2002,10 @@
             <li><span class="spec-label" data-i18n="guide.typeRow"></span><span class="property-name" data-i18n="common.mayakQuarter"></span></li>
             <li><span class="spec-label" data-i18n="guide.typeButton"></span><span class="button" data-i18n="catalog.saveChanges"></span></li>
             <li><span class="spec-label" data-i18n="guide.typeCaption"></span><span class="spec-label" data-i18n="guide.propertyIdAf1042"></span></li>
+            <li><span class="spec-label" data-i18n="guide.editorialFont"></span><span class="sample-h2 editorial" data-i18n="common.apartmentsNearThePark"></span></li>
+            <li><span class="spec-label" data-i18n="guide.identifierFont"></span><code>AF-1042</code></li>
           </ul>
+          <p class="section-note" data-i18n="guide.systemFonts"></p>
         </section>
         <section class="section" id="spacing" aria-labelledby="spacing-title">
           <h2 id="spacing-title" data-i18n="guide.sizingAndSpacing"></h2>
@@ -145,7 +2034,7 @@
             <h3 data-i18n="guide.propertyLookup"></h3>
             <form id="lookup-form" novalidate>
               <label for="object-number" data-i18n="guide.propertyId"></label>
-              <input id="object-number" name="id" data-i18n-placeholder="guide.af1042" maxlength="24" required aria-describedby="object-hint" autocomplete="off" spellcheck="false">
+              <input class="identifier" id="object-number" name="id" data-i18n-placeholder="guide.af1042" maxlength="24" required aria-describedby="object-hint" autocomplete="off" spellcheck="false">
               <p class="field-hint" id="object-hint" data-i18n="guide.theSampleCatalogIncludesAf1042AndAf"></p>
               <p class="field-error" id="object-error" role="alert" hidden></p>
               <div class="button-row">
@@ -182,7 +2071,7 @@
         <div class="component-lab">
           <div class="demo-workspace">
             <h3 data-i18n="guide.agencyRow"></h3>
-            <a class="entry-example" href="platform/02-backoffice/02.02-company.html"><strong data-i18n="common.northPark"></strong><small>WS-001</small><span data-i18n="guide.auroraCrmWebsite"></span></a>
+            <a class="entry-example" href="platform/02-backoffice/02.02-company.html"><strong data-i18n="common.northPark"></strong><small class="identifier">WS-001</small><span data-i18n="guide.auroraCrmWebsite"></span></a>
             <p data-i18n="guide.onAPhoneTappingTheCardOpensThe"></p>
           </div>
           <div class="demo-workspace">
@@ -229,6 +2118,7 @@
 
       <section class="section" id="motion" aria-labelledby="motion-title">
         <h2 id="motion-title" data-i18n="guide.motion"></h2>
+        <p data-i18n="guide.controlMotion"></p>
         <div class="surface motion-demo">
           <div class="motion-copy">
             <h3 data-i18n="guide.openingAProperty"></h3>
@@ -252,6 +2142,12 @@
 
       <section class="section" id="product" aria-labelledby="product-title">
         <h2 id="product-title" data-i18n="guide.whereEachRoleWorks"></h2>
+          <nav class="button-row" data-i18n-aria-label="guide.browseByProduct">
+            <a class="button primary" href="screens.html" data-i18n="prototype.openPrototype"></a>
+            <a class="button" href="screens.html?area=crm" data-i18n="guide.crmPrototypes"></a>
+            <a class="button" href="screens.html?area=platform" data-i18n="common.platformPrototypes"></a>
+            <a class="button" href="screens.html?area=site" data-i18n="guide.websitePrototypes"></a>
+          </nav>
         <div class="product-surfaces">
           <article><h3><a href="platform/02-backoffice/02-backoffice.html" data-i18n="guide.platformAuroraForm"></a></h3><p data-i18n="guide.theOperatorUsesTheCompanyRegisterToCreate"></p></article>
           <article><h3><a href="platform/01-sign-in/01.01-workspaces.html" data-i18n="guide.workspaceAuroraCrm"></a></h3><p data-i18n="guide.staffSelectAnAgencyTheyBelongToNavigation"></p></article>

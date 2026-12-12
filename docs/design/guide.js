@@ -83,6 +83,26 @@ if (document.querySelector("#screen-list")) {
     document.getElementById(previous?.anchor || fragment)?.scrollIntoView();
   }
 } else {
+  const scene = document.getElementById("preview-scene");
+  const photo = document.getElementById("preview-photo");
+  const zoom = document.getElementById("preview-zoom");
+  const percentage = document.querySelector('output[for="preview-zoom"]');
+  function updateZoom() {
+    photo.style.scale = zoom.valueAsNumber / 100;
+    zoom.style.setProperty("--range-fill", (zoom.valueAsNumber - zoom.min) / (zoom.max - zoom.min) * 100 + "%");
+    percentage.value = zoom.value + "%";
+    zoom.setAttribute("aria-valuetext", percentage.value);
+  }
+  scene.addEventListener("change", () => {
+    photo.src = "assets/" + scene.value + ".webp";
+  });
+  zoom.addEventListener("input", updateZoom);
+  document.getElementById("preview-reset").addEventListener("click", () => {
+    zoom.value = zoom.min;
+    updateZoom();
+  });
+  updateZoom();
+
   const samplePanel = document.querySelector("#sample-panel");
   document.querySelector("#replay-motion").addEventListener("click", () => {
     samplePanel.classList.remove("play");
@@ -107,6 +127,11 @@ if (document.querySelector("#screen-list")) {
   window.addEventListener("hashchange", markSection);
   guideMenu.addEventListener("click", event => {
     if (narrow.matches && event.target.closest("a")) guideMenu.open = false;
+  });
+  guideMenu.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !narrow.matches || !guideMenu.open || event.defaultPrevented) return;
+    guideMenu.open = false;
+    guideMenu.querySelector("summary").focus();
   });
 
   const paletteStyle = getComputedStyle(document.documentElement);
